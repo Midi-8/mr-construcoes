@@ -26,11 +26,13 @@
  *   --max-edge <px>    Lado maior alvo entre 1600 e 2000 (omissão: 1800)
  *   --quality <q>      Qualidade inicial WebP entre 86 e 90 (omissão: 88)
  *   --max-kb <kb>      Limite de peso antes de reduzir até q=86 (omissão: 600)
+ *   --allow-native     Re-codifica na resolução nativa do original se <1600 px (nunca faz upscale)
  *   --dry-run          Simula a conversão e imprime a tabela sem gravar
  *   --no-backup        Não cria pasta de backup local (confiar no histórico git)
  */
 
 import fs from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,6 +60,7 @@ function parseArgs(argv) {
     maxEdge: 1800,
     quality: 88,
     maxKb: 600,
+    allowNative: false,
     dryRun: false,
     backup: true,
   };
@@ -72,12 +75,14 @@ function parseArgs(argv) {
       args.quality = Number(argv[++i]);
     } else if (a === '--max-kb' && argv[i + 1]) {
       args.maxKb = Number(argv[++i]);
+    } else if (a === '--allow-native') {
+      args.allowNative = true;
     } else if (a === '--dry-run') {
       args.dryRun = true;
     } else if (a === '--no-backup') {
       args.backup = false;
     } else if (a === '--help' || a === '-h') {
-      console.log('Uso: node scripts/optimize-images.mjs --source <pasta-originais> [--max-edge 1800] [--quality 88] [--dry-run]');
+      console.log('Uso: node scripts/optimize-images.mjs --source <pasta-originais> [--max-edge 1800] [--quality 88] [--allow-native] [--dry-run]');
       process.exit(0);
     }
   }
@@ -102,32 +107,42 @@ async function loadSharp() {
     const mod = await import('sharp');
     return mod.default || mod;
   } catch {
-    console.error('Dependência "sharp" não encontrada. Instale temporariamente com:');
-    console.error('  npm install --no-save sharp');
-    process.exit(1);
+    try {
+      const req = createRequire(import.meta.url);
+      return req('sharp');
+    } catch {
+      console.error('Dependência "sharp" não encontrada. Instale temporariamente com:');
+      console.error('  npm install --no-save sharp');
+      process.exit(1);
+    }
   }
 }
 
 async function findOriginal(sourceDir, targetName) {
   const base = path.parse(targetName).name.toLowerCase();
   const entries = await fs.readdir(sourceDir, { withFileTypes: true });
-  for (const ext of SOURCE_EXTENSIONS) {
-    const match = entries.find(
-      (e) => e.isFile() && e.name.toLowerCase() === `${base}${ext}`
-    );
-    if (match) return path.join(sourceDir, match.name);
+  for (const prefix of ['', 'orig-']) {
+    for (const ext of SOURCE_EXTENSIONS) {
+      const match = entries.find(
+        (e) => e.isFile() && e.name.toLowerCase() === `${prefix}${base}${ext}`
+      );
+      if (match) return path.join(sourceDir, match.name);
+    }
   }
   return null;
 }
 
-function computeTargetDimensions(curW, curH, origW, origH, desiredMaxEdge) {
+function computeTargetDimensions(curW, curH, origW, origH, desiredMaxEdge, allowNative) {
   const isLandscape = curW >= curH;
   const origLongEdge = Math.max(origW, origH);
   const curLongEdge = Math.max(curW, curH);
 
   // Nunca fazer upscale: o lado maior de saída não pode ultrapassar o original
   const maxLongEdge = Math.min(desiredMaxEdge, origLongEdge);
-  if (maxLongEdge <= curLongEdge || maxLongEdge < 1600) {
+  if (!allowNative && (maxLongEdge <= curLongEdge || maxLongEdge < 1600)) {
+    return null;
+  }
+  if (allowNative && origLongEdge < curLongEdge) {
     return null;
   }
 
@@ -149,7 +164,7 @@ function computeTargetDimensions(curW, curH, origW, origH, desiredMaxEdge) {
     outH = Math.floor(outH * scale);
   }
 
-  if (Math.max(outW, outH) <= curLongEdge || Math.max(outW, outH) < 1600) {
+  if (!allowNative && (Math.max(outW, outH) <= curLongEdge || Math.max(outW, outH) < 1600)) {
     return null;
   }
 
@@ -184,6 +199,7 @@ async function encodeWebpWithLimit(sharp, sourcePath, width, height, startQualit
 async function main() {
   const args = parseArgs(process.argv);
   const sharp = await loadSharp();
+  sharp.cache(false);
   const sourceDir = path.resolve(args.source);
 
   const backupDir = args.backup && !args.dryRun
@@ -196,12 +212,12 @@ async function main() {
 
   for (const filename of TARGET_FILES) {
     const targetPath = path.join(IMAGES_DIR, filename);
-    const curStat = await fs.stat(targetPath);
-    const curMeta = await sharp(targetPath).metadata();
+    const curBuf = await fs.readFile(targetPath);
+    const curMeta = await sharp(curBuf).metadata();
     const curW = curMeta.width;
     const curH = curMeta.height;
     const curRatio = (curW / curH).toFixed(4);
-    const curKb = curStat.size / 1024;
+    const curKb = curBuf.length / 1024;
     totalBeforeKb += curKb;
 
     const origPath = await findOriginal(sourceDir, filename);
@@ -226,7 +242,7 @@ async function main() {
     const origW = swapped ? rawMeta.height : rawMeta.width;
     const origH = swapped ? rawMeta.width : rawMeta.height;
 
-    const dims = computeTargetDimensions(curW, curH, origW, origH, args.maxEdge);
+    const dims = computeTargetDimensions(curW, curH, origW, origH, args.maxEdge, args.allowNative);
     if (!dims) {
       totalAfterKb += curKb;
       rows.push({
