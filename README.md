@@ -28,6 +28,10 @@ mr-construcoes/
 │   └── inter-latin-ext.woff2   Extensão latina da tipografia Inter
 ├── imagens/                    Fotografias otimizadas em WebP, ícones PWA e miniaturas Open Graph (JPEG 1200x630)
 ├── videos/                     Registos reais em obra na Alemanha (MP4 H.264 otimizados com fast-start)
+├── docs/
+│   └── formspree-setup.md      Guia passo a passo de configuração Formspree, anti-spam e emails (SPF/DKIM/DMARC)
+├── scripts/
+│   └── optimize-images.mjs     Script reutilizável de otimização WebP a partir de originais de alta resolução (sharp)
 ├── robots.txt                  Diretivas de indexação para motores de busca
 ├── sitemap.xml                 Mapa XML das páginas ativas
 └── site.webmanifest            Manifesto PWA e metadados móveis
@@ -75,7 +79,7 @@ npm run build:map
 
 ## Configuração Antes de Produção
 
-1. **Endpoints dos Formulários (Formspree)**: Em `js/site.js`, substituir os identificadores provisórios em `FORM_ENDPOINT_ORCAMENTO` e `FORM_ENDPOINT_CANDIDATURA` pelos endpoints reais criados no Formspree. Enquanto não estiverem configurados, os formulários utilizam fallback seguro via `mailto:`.
+1. **Endpoints dos Formulários (Formspree)**: Em `js/site.js`, substituir os identificadores provisórios em `FORM_ENDPOINT_ORCAMENTO` e `FORM_ENDPOINT_CANDIDATURA` pelos endpoints reais criados no Formspree (ver guia completo em [docs/formspree-setup.md](docs/formspree-setup.md)). Enquanto não estiverem configurados, os formulários utilizam fallback seguro via `mailto:`.
 2. **Ativação do Domínio Próprio (`marcoribeiroconstrucoes.pt`)**: Substituir todas as ocorrências marcadas com `SEO_BASE_URL` (`https://midi-8.github.io/mr-construcoes` -> `https://marcoribeiroconstrucoes.pt`) nos ficheiros HTML, `robots.txt` e `sitemap.xml`.
 3. **Cabeçalhos HTTP de Segurança**: Ao associar o domínio próprio (recomendado via Cloudflare), configurar cabeçalhos HTTP `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e `Permissions-Policy`.
 

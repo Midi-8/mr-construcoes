@@ -775,6 +775,14 @@
   var lb = $('#lb');
   if (lb && lb.showModal) {
     var lbImg = $('img', lb), lbCap = $('.lb-cap', lb), lbCount = $('.lb-count', lb);
+    function clearLbImgDims() {
+      if (!lbImg) return;
+      lbImg.removeAttribute('width');
+      lbImg.removeAttribute('height');
+      lbImg.style.removeProperty('width');
+      lbImg.style.removeProperty('height');
+    }
+    clearLbImgDims();
     var seen = {};
     var projects = $$('a.prj-card:not(.prj-clone), a.de-photo-card:not(.prj-clone)').filter(function (el) {
       var id = el.getAttribute('data-idx');
@@ -787,11 +795,12 @@
     var lbIdx = 0;
 
     function renderLb(i) {
-      if (!projects.length) return;
+      if (!projects.length || !lbImg) return;
       lbIdx = (i + projects.length) % projects.length;
       var a = projects[lbIdx];
       var title = $('h3', a) ? $('h3', a).textContent.trim() : '';
       var meta = $('.micro', a) ? $('.micro', a).textContent.trim() : '';
+      clearLbImgDims();
       lbImg.src = a.getAttribute('href');
       lbImg.alt = a.getAttribute('data-alt') || title;
       lbCap.textContent = title && meta ? title + ' - ' + meta : title;
@@ -896,15 +905,70 @@
   function bindForm(form, statusEl, cfg) {
     if (!form || !statusEl) return;
     var btn = $('button[type=submit]', form);
-    var setStatus = function (k, cls) { statusEl.className = 'status ' + (cls || ''); statusEl.textContent = k ? t(k) : ''; };
+    var submitting = false;
+
+    if (!statusEl.hasAttribute('tabindex')) statusEl.setAttribute('tabindex', '-1');
+
+    // Garante compatibilidade nativa com o honeypot _gotcha do Formspree sem alterar o HTML
+    if (!$('[name=_gotcha]', form)) {
+      var gotcha = doc.createElement('input');
+      gotcha.type = 'text';
+      gotcha.name = '_gotcha';
+      gotcha.className = 'hp';
+      gotcha.tabIndex = -1;
+      gotcha.autocomplete = 'off';
+      gotcha.setAttribute('aria-hidden', 'true');
+      form.insertBefore(gotcha, form.firstChild);
+    }
+
+    var setStatus = function (k, cls, focusStatus) {
+      statusEl.className = 'status ' + (cls || '');
+      statusEl.setAttribute('role', cls === 'err' ? 'alert' : 'status');
+      statusEl.setAttribute('aria-live', cls === 'err' ? 'assertive' : 'polite');
+      statusEl.textContent = k ? t(k) : '';
+      if (focusStatus && k) {
+        try { statusEl.focus({ preventScroll: true }); } catch (err) { statusEl.focus(); }
+      }
+    };
+
+    form.addEventListener('input', function (e) {
+      if (e.target && e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
+    });
+    form.addEventListener('change', function (e) {
+      if (e.target && e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
+      var group = e.target && e.target.closest ? e.target.closest('[data-multi-group]') : null;
+      if (group && $$('input[type=checkbox]:checked', group).length) {
+        group.removeAttribute('aria-invalid');
+      }
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if ($('[name=_honey]', form).value) return;
-      if (!form.checkValidity()) { form.reportValidity(); setStatus('a.val', 'err'); return; }
+      if (submitting) return;
+
+      var hpHoney = $('[name=_honey]', form);
+      var hpGotcha = $('[name=_gotcha]', form);
+      if ((hpHoney && hpHoney.value) || (hpGotcha && hpGotcha.value)) return;
+
+      $$('input[required], textarea[required]', form).forEach(function (el) {
+        if (el.type !== 'checkbox' && el.type !== 'radio' && el.type !== 'file' && !el.value.trim()) {
+          el.value = '';
+        }
+      });
+
+      if (!form.checkValidity()) {
+        $$(':invalid', form).forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+        var firstInvalid = $(':invalid', form);
+        if (firstInvalid) firstInvalid.focus();
+        form.reportValidity();
+        setStatus('a.val', 'err', false);
+        return;
+      }
+
       var multi = $('[data-multi-group]', form);
       if (multi && !$$('input[type=checkbox]:checked', multi).length) {
-        setStatus('a.val', 'err');
+        multi.setAttribute('aria-invalid', 'true');
+        setStatus('a.val', 'err', false);
         var first = $('input[type=checkbox]', multi);
         if (first) first.focus();
         return;
@@ -912,31 +976,69 @@
 
       var fd = new FormData(form), data = {};
       fd.forEach(function (v, k) {
-        if (k === '_honey') return;
+        if (k === '_honey' || k === '_gotcha') return;
+        if (typeof File !== 'undefined' && v instanceof File) return;
         var val = String(v).trim();
         if (!val) return;
         data[k] = data[k] ? data[k] + ', ' + val : val;
       });
       data.origem = cfg.origin;
       data._subject = cfg.subject(data);
+      if (data.email) data._replyto = data.email;
       data.politica_privacidade = 'Aceite';
 
       if (cfg.endpoint.indexOf('SEU_ID') !== -1) {
         var lines = Object.keys(data).filter(function (k) { return k[0] !== '_'; }).map(function (k) { return k + ': ' + data[k]; });
-        setStatus('a.mail', 'ok');
+        setStatus('a.mail', 'ok', false);
         location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(lines.join('\n'));
         return;
       }
 
-      btn.disabled = true;
-      var label = btn.firstElementChild;
-      label.textContent = t('a.sending');
-      setStatus('');
-      fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
-        .then(function () { form.reset(); setStatus(cfg.okKey, 'ok'); })
-        .catch(function () { setStatus('a.err', 'err'); })
-        .then(function () { btn.disabled = false; label.textContent = t(cfg.sendKey); });
+      data._gotcha = '';
+
+      submitting = true;
+      var label = btn ? (btn.firstElementChild || btn) : null;
+      if (btn) {
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+      }
+      if (label) label.textContent = t('a.sending');
+      setStatus('', '', false);
+
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : 0;
+
+      fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (payload) {
+            if (!r.ok || (payload && payload.errors && payload.errors.length)) {
+              throw new Error(String(r.status || 'server'));
+            }
+            return payload;
+          });
+        })
+        .then(function () {
+          form.reset();
+          $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+          setStatus(cfg.okKey, 'ok', false);
+        })
+        .catch(function () {
+          setStatus('a.err', 'err', true);
+        })
+        .then(function () {
+          if (timer) clearTimeout(timer);
+          submitting = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.removeAttribute('aria-busy');
+          }
+          if (label) label.textContent = t(cfg.sendKey);
+        });
     });
   }
 
@@ -944,7 +1046,7 @@
   bindForm($('#quote-form'), $('#quote-status'), {
     endpoint: FORM_ENDPOINT_ORCAMENTO,
     origin: 'Pedido de orçamento - página principal',
-    subject: function (d) { return 'Pedido de orçamento - site: ' + (d.tipo_obra || 'Geral') + ' (' + d.nome + ')'; },
+    subject: function (d) { return 'Pedido de orçamento - site: ' + (d.tipo_obra || 'Geral') + ' (' + (d.nome || 'Sem nome') + ')'; },
     okKey: 'c.ok',
     sendKey: 'c.send'
   });
@@ -953,7 +1055,7 @@
   bindForm($('#apply-form'), $('#apply-status'), {
     endpoint: FORM_ENDPOINT_CANDIDATURA,
     origin: 'Candidatura - recrutamento',
-    subject: function (d) { return 'Candidatura - site: ' + d.especialidade + ' (' + d.nome + ')'; },
+    subject: function (d) { return 'Candidatura - site: ' + (d.especialidade || 'Geral') + ' (' + (d.nome || 'Sem nome') + ')'; },
     okKey: 'a.ok',
     sendKey: 'a.send'
   });
