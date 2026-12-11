@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-PT" class="no-js">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>404 — MR Construções</title>
+    <meta name="description"
+        content="Página não encontrada · Page not found — MR Construções (Marco Paulo Ribeiro Unipessoal, Lda.).">
+    <meta name="robots" content="noindex, follow">
+    <meta name="author" content="MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.">
+    <meta name="theme-color" content="#F6F4EF">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io mailto:; base-uri 'self'; object-src 'none';">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/imagens/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/imagens/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+    <style>
+        .err-sec {
+            padding: clamp(124px, 14vw, 176px) var(--m) clamp(80px, 10vw, 132px);
+            min-height: calc(100svh - 220px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .err-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: clamp(20px, 4vw, 56px);
+            align-items: end;
+            padding-bottom: clamp(36px, 5vw, 56px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .err-copy {
+            display: grid;
+            gap: 16px;
+            justify-items: start;
+        }
+
+        .err-kicker {
+            color: var(--orange);
+        }
+
+        .err-code {
+            font-family: var(--f);
+            font-weight: 300;
+            font-size: clamp(4.5rem, 12vw, 9.5rem);
+            line-height: .88;
+            letter-spacing: -.05em;
+            color: var(--ink);
+            opacity: .14;
+            user-select: none;
+        }
+
+        .err-sub-bi {
+            font-size: .92rem;
+            line-height: 1.6;
+            color: var(--muted);
+            max-width: 58ch;
+        }
+
+        .err-actions {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .err-links {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .err-row {
+            display: grid;
+            grid-template-columns: 52px minmax(0, 280px) minmax(0, 1fr) auto;
+            gap: 10px var(--gap);
+            padding: clamp(20px, 2.6vw, 30px) 0;
+            border-top: 1px solid var(--line);
+            align-items: center;
+            transition: background .25s var(--ease);
+        }
+
+        .err-row:first-child {
+            border-top: 0;
+        }
+
+        .err-row .micro {
+            color: var(--orange);
+        }
+
+        .err-row strong {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--ink);
+            letter-spacing: -.01em;
+        }
+
+        .err-row span.err-desc {
+            font-size: .93rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .err-row .ico-ar {
+            color: var(--ink);
+            transition: transform .35s var(--ease);
+        }
+
+        .err-row:hover .ico-ar,
+        .err-row:focus-visible .ico-ar {
+            transform: translateX(4px);
+        }
+
+        .err-row:hover strong,
+        .err-row:focus-visible strong {
+            text-decoration: underline;
+            text-decoration-color: var(--orange);
+            text-underline-offset: 4px;
+        }
+
+        /* Alternância multilingue sincronizada com html[lang] gerido por js/site.js */
+        .l-en,
+        .l-de {
+            display: none;
+        }
+
+        html[lang="en"] .l-pt,
+        html[lang="en"] .l-de {
+            display: none;
+        }
+
+        html[lang="en"] .l-en {
+            display: inline;
+        }
+
+        html[lang="de"] .l-pt,
+        html[lang="de"] .l-en {
+            display: none;
+        }
+
+        html[lang="de"] .l-de {
+            display: inline;
+        }
+
+        @media (max-width: 900px) {
+            .err-head {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .err-code {
+                order: -1;
+                font-size: clamp(3.6rem, 16vw, 5.5rem);
+            }
+
+            .err-row {
+                grid-template-columns: 36px minmax(0, 1fr) auto;
+            }
+
+            .err-row span.err-desc {
+                grid-column: 2 / 4;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .err-actions {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .err-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <script src="/js/site.js" defer></script>
+</head>
+
+<body data-page="not-found">
+    <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+    <!-- NAVEGAÇÃO -->
+    <header class="nav solid">
+        <a class="brand" href="/#inicio" aria-label="MR Construções - início">
+            <img src="/imagens/logo-mr-96.webp" width="28" height="28" alt="" decoding="async">
+            <i class="brand-sep" aria-hidden="true"></i>
+            <span>MR Construções</span>
+        </a>
+        <nav style="display:contents" aria-label="Navegação principal" data-i18n-aria="menu.aria">
+            <ul class="menu" id="menu">
+                <li><a href="/#empresa"><span data-i18n="n.empresa">Empresa</span></a></li>
+                <li><a href="/#servicos"><span data-i18n="n.servicos">Serviços</span></a></li>
+                <li><a href="/#projetos"><span data-i18n="n.projetos">Projetos</span></a></li>
+                <li><a href="/alemanha.html"><span data-i18n="n.alemanha">Alemanha</span></a></li>
+                <li><a href="/recrutamento.html"><span data-i18n="n.emprego">Recrutamento</span></a></li>
+                <li><a href="/#orcamento"><span data-i18n="n.orcamento">Orçamento</span></a></li>
+            </ul>
+        </nav>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button><span aria-hidden="true">/</span>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </header>
+
+    <main id="conteudo">
+        <section class="err-sec wrap" aria-labelledby="err-title">
+            <div class="err-head">
+                <div class="err-copy">
+                    <span class="micro err-kicker">
+                        <span class="l-pt">Erro 404 · Página não encontrada</span>
+                        <span class="l-en">Error 404 · Page not found</span>
+                        <span class="l-de">Fehler 404 · Seite nicht gefunden</span>
+                    </span>
+
+                    <h1 class="t-xl" id="err-title">
+                        <span class="l-pt">Esta página não existe ou foi movida.</span>
+                        <span class="l-en">This page doesn’t exist or has been moved.</span>
+                        <span class="l-de">Diese Seite existiert nicht oder wurde verschoben.</span>
+                    </h1>
+
+                    <p class="body body--ink">
+                        <span class="l-pt">O endereço que procura pode ter sido alterado ou escrito incorretamente. Utilize uma das ligações abaixo para continuar a explorar a MR Construções.</span>
+                        <span class="l-en">The address you requested may have changed or been mistyped. Use one of the links below to continue exploring MR Construções.</span>
+                        <span class="l-de">Die gesuchte Adresse wurde möglicherweise geändert oder falsch eingegeben. Nutzen Sie einen der folgenden Links, um MR Construções weiter zu entdecken.</span>
+                    </p>
+
+                    <p class="err-sub-bi">
+                        <span class="l-pt">Page not found — return to the homepage or choose a section below.</span>
+                        <span class="l-en">Página não encontrada — regresse à página inicial ou escolha uma secção abaixo.</span>
+                        <span class="l-de">Página não encontrada · Page not found — kehren Sie zur Startseite zurück.</span>
+                    </p>
+
+                    <div class="err-actions">
+                        <a class="btn" href="/">
+                            <span data-i18n="priv.back">Voltar ao site</span>
+                            <svg class="ico-ar ar" viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5h11M9 1.5L12.5 5 9 8.5"/></svg>
+                        </a>
+                        <a class="btn btn--ghost" href="/#orcamento">
+                            <span data-i18n="c.send">Pedir orçamento</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="err-code" aria-hidden="true">404</div>
+            </div>
+
+            <div class="err-links" aria-label="Atalhos principais">
+                <a class="err-row" href="/#projetos">
+                    <span class="micro">01</span>
+                    <strong data-i18n="n.projetos">Projetos</strong>
+                    <span class="err-desc">
+                        <span class="l-pt">Construção de raiz, reabilitação e acabamentos em Portugal.</span>
+                        <span class="l-en">New builds, rehabilitation and finishes in Portugal.</span>
+                        <span class="l-de">Neubau, Sanierung und Ausbau in Portugal.</span>
+                    </span>
+                    <svg class="ico-ar" viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5h11M9 1.5L12.5 5 9 8.5"/></svg>
+                </a>
+
+                <a class="err-row" href="/alemanha.html">
+                    <span class="micro">02</span>
+                    <strong data-i18n="n.alemanha">Alemanha</strong>
+                    <span class="err-desc">
+                        <span class="l-pt">Carpintaria de cofragem e estruturas em betão armado.</span>
+                        <span class="l-en">Formwork carpentry and reinforced concrete structures.</span>
+                        <span class="l-de">Schalungsbau und Stahlbetonkonstruktionen.</span>
+                    </span>
+                    <svg class="ico-ar" viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5h11M9 1.5L12.5 5 9 8.5"/></svg>
+                </a>
+
+                <a class="err-row" href="/recrutamento.html">
+                    <span class="micro">03</span>
+                    <strong data-i18n="n.emprego">Recrutamento</strong>
+                    <span class="err-desc">
+                        <span class="l-pt">Candidaturas para equipas em Portugal e na Alemanha.</span>
+                        <span class="l-en">Applications for our teams in Portugal and Germany.</span>
+                        <span class="l-de">Bewerbungen für unsere Teams in Portugal und Deutschland.</span>
+                    </span>
+                    <svg class="ico-ar" viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5h11M9 1.5L12.5 5 9 8.5"/></svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="foot-top">
+            <div class="foot-brand">
+                <a class="brand" href="/#inicio" aria-label="MR Construções - início">
+                    <img src="/imagens/logo-mr-96.webp" width="24" height="24" alt="" loading="lazy" decoding="async">
+                    <i class="brand-sep" aria-hidden="true"></i>
+                    <span>MR Construções</span>
+                </a>
+                <p class="foot-tag" data-i18n="h.tag">Construir com rigor. Criar com propósito.</p>
+                <span class="micro" data-i18n="e.id2v">Portugal · Alemanha</span>
+            </div>
+
+            <div class="foot-col">
+                <span class="micro foot-h" data-i18n="f.nav">Navegação</span>
+                <ul>
+                    <li><a href="/#empresa" data-i18n="n.empresa">Empresa</a></li>
+                    <li><a href="/#servicos" data-i18n="n.servicos">Serviços</a></li>
+                    <li><a href="/#projetos" data-i18n="n.projetos">Projetos</a></li>
+                    <li><a href="/alemanha.html" data-i18n="n.alemanha">Alemanha</a></li>
+                    <li><a href="/recrutamento.html" data-i18n="n.emprego">Recrutamento</a></li>
+                    <li><a href="/#orcamento" data-i18n="n.orcamento">Orçamento</a></li>
+                </ul>
+            </div>
+
+            <div class="foot-col">
+                <span class="micro foot-h" data-i18n="f.ct">Contactos</span>
+                <ul>
+                    <li><a href="tel:+351915680947">+351 915 680 947</a></li>
+                    <li><a data-wa href="https://wa.me/351915680947" target="_blank" rel="noopener noreferrer" data-i18n="c.wa">WhatsApp</a></li>
+                    <li><a href="mailto:geral@marcoribeiroconstrucoes.pt">geral@marcoribeiroconstrucoes.pt</a></li>
+                    <li><a href="mailto:mr@marcoribeiroconstrucoes.pt">mr@marcoribeiroconstrucoes.pt</a></li>
+                    <li><a href="https://www.instagram.com/_mr_construcoes_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/p/MR-Constru%C3%A7%C3%B5es-100077550159685/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                </ul>
+            </div>
+
+            <div class="foot-col">
+                <span class="micro foot-h" data-i18n="f.legal">Dados legais</span>
+                <ul>
+                    <li class="foot-co">Marco Paulo Ribeiro Unipessoal, Lda.</li>
+                    <li>NIF / NIPC 516590022</li>
+                    <li>Alvará IMPIC 113987</li>
+                    <li data-i18n="f.seat">Sede: Rua do Casino n.º 94 E, 4765-063 Bairro, V. N. Famalicão</li>
+                    <li class="foot-gap"><a href="/privacidade.html" data-i18n="f.priv">Política de Privacidade</a></li>
+                    <li><a href="/termos.html" data-i18n="f.terms">Termos e Condições</a></li>
+                    <li><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" data-i18n="f.compl">Livro de Reclamações Eletrónico</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="foot-bot">
+            <span>© <span id="year">2026</span> MR Construções. <span data-i18n="f.rights">Todos os direitos reservados.</span></span>
+            <span class="foot-credit"><span data-i18n="f.credit">Desenvolvido por</span> <a href="https://midi8.pt" target="_blank" rel="noopener noreferrer">midi8</a></span>
+            <a class="top" href="#conteudo"><span data-i18n="f.top">Topo</span><svg class="ico-ar ico-ar--v" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 12.5V1.5M1.5 5L5 1.5 8.5 5"/></svg></a>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a class="whatsapp-float" data-wa href="https://wa.me/351915680947" target="_blank" rel="noopener noreferrer" aria-label="Contactar via WhatsApp" data-i18n-aria="wa.float.aria">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.5-.6-6.4-1.7l-.5-.3-4.3 1.1 1.2-4.2-.3-.5A11.5 11.5 0 1 1 27.5 16 11.5 11.5 0 0 1 16 27.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.2s-.9 1.1-1.1 1.3-.4.2-.7.1a9.2 9.2 0 0 1-5.4-4.7c-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.8-2-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1.1.5s-1.5 1.5-1.5 3.6 1.5 4.1 1.7 4.4c.2.3 3 4.6 7.4 6.4 1 .4 1.9.7 2.5.9 1.1.3 2 .3 2.8.2.8-.1 2.5-1 2.8-2 .4-.9.4-1.8.3-2 0-.2-.3-.3-.6-.5z"/></svg>
+    </a>
+</body>
+
+</html>

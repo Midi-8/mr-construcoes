@@ -15,6 +15,7 @@ mr-construcoes/
 ├── recrutamento.html           Canal de recrutamento (Hero + competências valorizadas + formulário de candidatura)
 ├── privacidade.html            Política de Privacidade (RGPD)
 ├── termos.html                 Termos e Condições, Aviso Legal e Resolução Alternativa de Litígios (RAL)
+├── 404.html                    Página de erro 404 bilingue/multilingue alinhada com o sistema visual
 ├── css/
 │   ├── site.css                Sistema visual principal (tokens, layout, animações, responsivo, @font-face local)
 │   └── germany-map.css         Estilos compilados do componente de mapa da Alemanha
@@ -34,7 +35,8 @@ mr-construcoes/
 │   └── optimize-images.mjs     Script reutilizável de otimização WebP a partir de originais de alta resolução (sharp)
 ├── robots.txt                  Diretivas de indexação para motores de busca
 ├── sitemap.xml                 Mapa XML das páginas ativas
-└── site.webmanifest            Manifesto PWA e metadados móveis
+├── site.webmanifest            Manifesto PWA e metadados móveis
+└── vercel.json                 Configuração de deploy estático na Vercel, redirecionamentos, cache e segurança HTTP
 ```
 
 ---
@@ -80,8 +82,8 @@ npm run build:map
 ## Configuração Antes de Produção
 
 1. **Endpoints dos Formulários (Formspree)**: Em `js/site.js`, substituir os identificadores provisórios em `FORM_ENDPOINT_ORCAMENTO` e `FORM_ENDPOINT_CANDIDATURA` pelos endpoints reais criados no Formspree (ver guia completo em [docs/formspree-setup.md](docs/formspree-setup.md)). Enquanto não estiverem configurados, os formulários utilizam fallback seguro via `mailto:`.
-2. **Ativação do Domínio Próprio (`marcoribeiroconstrucoes.pt`)**: Substituir todas as ocorrências marcadas com `SEO_BASE_URL` (`https://midi-8.github.io/mr-construcoes` -> `https://marcoribeiroconstrucoes.pt`) nos ficheiros HTML, `robots.txt` e `sitemap.xml`.
-3. **Cabeçalhos HTTP de Segurança**: Ao associar o domínio próprio (recomendado via Cloudflare), configurar cabeçalhos HTTP `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e `Permissions-Policy`.
+2. **Ativação do Domínio Próprio (`marcoribeiroconstrucoes.pt`)**: As URLs de SEO (`canonical`, `hreflang`, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml`) já apontam para `https://marcoribeiroconstrucoes.pt`. Falta apenas apontar os registos DNS (`A` e `CNAME` `www`) para a Vercel e submeter `sitemap.xml` no Google Search Console.
+3. **Cabeçalhos HTTP de Segurança e Cache**: Já configurados em `vercel.json` (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e cache longa para `fonts/`, `imagens/` e `videos/`).
 
 ---
 
