@@ -1,0 +1,40 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/** Vídeo sem som que toca só enquanto está visível. Não arranca sozinho com movimento reduzido. */
+export function Film({ src, poster, caption, play, pause }: { src: string; poster: string; caption: string; play: string; pause: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const stopped = useRef(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current!;
+    stopped.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!stopped.current) video.play().catch(() => {});
+    }, { threshold: 0.35 });
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
+  const toggle = () => {
+    const video = ref.current!;
+    stopped.current = !video.paused;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
+
+  return (
+    <figure className="photo film">
+      <div className="frame" data-rv="">
+        <video ref={ref} src={src} poster={poster} width={640} height={364} muted loop playsInline preload="none" aria-label={caption} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <button type="button" onClick={toggle} aria-label={playing ? pause : play}>
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={playing ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8z'} /></svg>
+        </button>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}

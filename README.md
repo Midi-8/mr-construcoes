@@ -4,15 +4,50 @@ Website institucional da **MR Construções** (*Marco Paulo Ribeiro Unipessoal, 
 
 Projeto estático de elevada performance, multilingue (**PT / EN / DE**), sem cookies de rastreio e com tipografia alojada localmente em conformidade com o RGPD.
 
+O repositório tem duas versões:
+
+- **Raiz**: site estático, publicado no GitHub Pages a partir de `main`.
+- **`web/`**: nova versão em Next.js, preparada para a Vercel. Substitui a da raiz quando for aprovada.
+
 ---
 
-## Arquitetura e Estrutura
+## Nova versão (`web/`)
+
+Next.js (App Router), React e TypeScript, sem biblioteca de componentes nem de animação. Todas as páginas são estáticas.
+
+| Página | Português | Inglês | Alemão |
+| --- | --- | --- | --- |
+| Empresa | `/` | `/en` | `/de` |
+| Alemanha | `/alemanha` | `/en/alemanha` | `/de/alemanha` |
+| Recrutamento | `/recrutamento` | `/en/recrutamento` | `/de/recrutamento` |
+| Orçamento | `/orcamento` | `/en/orcamento` | `/de/orcamento` |
+
+Existem também `/privacidade` e `/termos`, nas três línguas.
+
+```bash
+cd web
+npm install
+npm run dev
+npm test
+npm run build
+```
+
+- **Textos**: `web/src/i18n/pt.json`, `en.json` e `de.json`, com as mesmas chaves nos três.
+- **Contactos e menu**: `web/src/lib/site.ts`.
+- **Cor de cada área**: classes `.a-empresa`, `.a-alemanha`, `.a-recrutamento` e `.a-orcamento` em `web/src/app/globals.css`.
+- **Transição entre páginas**: `web/src/components/Curtain.tsx`, com os desenhos em `sketches.ts`.
+- **Formulários**: substituir `SEU_ID_AQUI` em `web/src/lib/form.ts` pelos endereços do Formspree. Até lá, o envio abre o programa de email.
+- **Vercel**: definir `web` como *Root Directory* e `NEXT_PUBLIC_SITE_URL` com o endereço final.
+
+---
+
+## Arquitetura e Estrutura (versão estática)
 
 ```text
 mr-construcoes/
-├── index.html                  Página principal (Hero responsivo, Empresa, Serviços, Mural de Projetos, Orçamento)
-├── alemanha.html               Atuação na Alemanha (Serviços, Mapa 2D interativo, Mural contínuo de obra, B2B)
-├── recrutamento.html           Canal de recrutamento (Hero + competências valorizadas + formulário de candidatura)
+├── index.html                  Página única com quatro capítulos (Empresa, Alemanha, Recrutamento, Orçamento)
+├── alemanha.html               Redirecionamento para index.html#alemanha (ligações antigas)
+├── recrutamento.html           Redirecionamento para index.html#recrutamento (ligações antigas)
 ├── privacidade.html            Política de Privacidade (RGPD)
 ├── termos.html                 Termos e Condições, Aviso Legal e Resolução Alternativa de Litígios (RAL)
 ├── css/
@@ -42,11 +77,13 @@ mr-construcoes/
 ## Principais Características
 
 ### Experiência e Design
-- **Hero Responsivo Dedicado**: Fotografia arquitetónica em formato panorâmico para desktop (`moradia-minimalista.webp`) e versão vertical dedicada a ecrãs em retrato (`moradia-minimalista-mobile.webp`, `4:9`: casa e muro são a fotografia real, o céu acima do telhado foi prolongado com IA) via `<picture>`.
-- **Comparador Antes / Depois**: Controlo direto por toque, rato e teclado com inércia suave e revelação progressiva sincronizada com o scroll.
-- **Murais Contínuos Infinitos**: Carrosséis horizontais multi-linha em loop contínuo (Portugal na página inicial; 2 linhas de fotos e vídeos reais na página Alemanha), com suporte para arrasto, trackpad, scroll e ampliação em Lightbox acessível (`<dialog>`).
-- **Mapa Interativo 2D da Alemanha**: Desenvolvido em React, TypeScript, `d3-geo` (`geoMercator`) e Framer Motion, com as 6 zonas reais de atuação (Hamburgo, Berlim, Munique, Düsseldorf, Dortmund e Brémen), arcos animados, coordenadas precisas e sincronização bidirecional com a lista lateral e o seletor de idioma.
-- **Internacionalização (PT / EN / DE)**: Tradução integral de conteúdos, atributos ARIA, metadados e links contextuais de WhatsApp/email, com persistência técnica via `localStorage` e parâmetro `?lang=`.
+- **Hero**: Fotografia de obra real, horizontal (`hero-obra-alemanha.webp`) e vertical para ecrãs em retrato (`hero-obra-alemanha-mobile.webp`) via `<picture>`, com um título curto e um só botão, "Pedir orçamento".
+- **Cor por capítulo**: Uma cor por área, tirada do logótipo (azul: início, Empresa e páginas legais; laranja: Alemanha; verde: Recrutamento; castanho: Orçamento), através dos tokens `--accent`, `--bright`, `--tint` e `--rule` em `css/site.css`.
+- **Regras visuais**: Cantos retos (exceção: botão WhatsApp), sem sombras, fundo branco, texto sem maiúsculas espaçadas, ícones `.ico` em grelha 24 com traço 2.
+- **Comparador Antes / Depois**: Controlo direto por toque, rato e teclado com inércia suave.
+- **Murais Contínuos Infinitos**: Carrosséis horizontais multi-linha em loop contínuo (Portugal no capítulo Empresa; 2 linhas de fotos e vídeos reais no capítulo Alemanha), com suporte para arrasto, trackpad, scroll e ampliação em Lightbox acessível (`<dialog>`).
+- **Mapa Interativo 2D da Alemanha**: Desenvolvido em React, TypeScript, `d3-geo` (`geoMercator`) e Framer Motion, com as 6 zonas reais de atuação (Hamburgo, Berlim, Munique, Düsseldorf, Dortmund e Brémen), arcos entre cidades e sincronização bidirecional com a lista lateral e o seletor de idioma. O bundle só carrega quando a secção se aproxima do ecrã.
+- **Internacionalização (PT / EN / DE)**: Tradução integral de conteúdos, atributos ARIA, metadados e links contextuais de WhatsApp/email, com persistência técnica via `localStorage` e parâmetro `?lang=`. Cada texto existe em dois sítios: português no HTML e objeto `T` (pt, en, de) em `js/site.js`; alterar sempre ambos.
 
 ### Performance, Segurança e Conformidade
 - **Tipografia Local (Zero Pedidos Externos)**: Fonte `Inter` servida localmente em `.woff2`, eliminando chamadas a servidores externos de fontes (maior velocidade LCP e conformidade estrita com o RGPD em Portugal e na Alemanha).
