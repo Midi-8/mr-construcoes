@@ -2744,28 +2744,31 @@ body.dlg-open .whatsapp-float {
   }
 }
 
-/* Hero em ecrãs verticais: fotografia 9:16 com a casa inteira.
-   205vw é a altura máxima antes de o recorte lateral cortar a casa;
-   o título assenta no muro, logo abaixo da casa (60% da imagem). */
+/* Hero em ecrãs verticais: fotografia alinhada ao fundo (casa inteira, pouco muro).
+   O telhado começa a 78.2vw do fundo da imagem; o título centra-se no céu acima dele. */
 @media (max-aspect-ratio: 11/10) {
-  .hero {
-    --hero-img-h: min(max(100svh, 540px), 205vw);
-  }
-
-  .hero-img {
-    inset: 0 0 auto;
-    height: var(--hero-img-h);
-    -webkit-mask-image: linear-gradient(#000 82%, transparent);
-    mask-image: linear-gradient(#000 82%, transparent);
-  }
-
   .hero-img img {
-    object-position: 71% 57.5%;
+    object-position: 50% 100%;
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, rgba(8, 8, 8, .6) 0%, rgba(8, 8, 8, .42) 46%, rgba(8, 8, 8, .14) 66%, rgba(8, 8, 8, .26) 88%, rgba(8, 8, 8, .72) 100%);
+  }
+
+  .hero::after {
+    background: radial-gradient(130% 80% at 50% 62%, transparent 40%, rgba(8, 8, 8, .5) 100%);
   }
 
   .hero-core {
     align-self: start;
-    margin-top: calc(var(--hero-img-h) * .635);
+    display: grid;
+    align-content: safe center;
+    height: calc(100% - 78.2vw);
+    padding-top: 80px;
+  }
+
+  .hero-tag {
+    color: rgba(244, 242, 236, .94);
   }
 }
 

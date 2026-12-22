@@ -42,7 +42,7 @@ mr-construcoes/
 ## Principais Características
 
 ### Experiência e Design
-- **Hero Responsivo Dedicado**: Fotografia arquitetónica em formato panorâmico para desktop (`moradia-minimalista.webp`) e versão vertical `9:16` dedicada a mobile (`moradia-minimalista-mobile.webp`) via `<picture>`.
+- **Hero Responsivo Dedicado**: Fotografia arquitetónica em formato panorâmico para desktop (`moradia-minimalista.webp`) e versão vertical dedicada a ecrãs em retrato (`moradia-minimalista-mobile.webp`, `4:9`: casa e muro são a fotografia real, o céu acima do telhado foi prolongado com IA) via `<picture>`.
 - **Comparador Antes / Depois**: Controlo direto por toque, rato e teclado com inércia suave e revelação progressiva sincronizada com o scroll.
 - **Murais Contínuos Infinitos**: Carrosséis horizontais multi-linha em loop contínuo (Portugal na página inicial; 2 linhas de fotos e vídeos reais na página Alemanha), com suporte para arrasto, trackpad, scroll e ampliação em Lightbox acessível (`<dialog>`).
 - **Mapa Interativo 2D da Alemanha**: Desenvolvido em React, TypeScript, `d3-geo` (`geoMercator`) e Framer Motion, com as 6 zonas reais de atuação (Hamburgo, Berlim, Munique, Düsseldorf, Dortmund e Brémen), arcos animados, coordenadas precisas e sincronização bidirecional com a lista lateral e o seletor de idioma.
