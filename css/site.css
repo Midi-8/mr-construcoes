@@ -56,6 +56,11 @@
   --gap: clamp(14px, 1.8vw, 28px);
   --sec: clamp(72px, 9.5vw, 136px);
   --ease: cubic-bezier(.22, .7, .1, 1);
+
+  /* botão flutuante WhatsApp: o footer usa estas medidas para lhe reservar espaço */
+  --wa-size: 48px;
+  --wa-off: 20px;
+  --wa-lane: calc(var(--wa-off) + var(--wa-size) + 16px + env(safe-area-inset-right, 0px));
 }
 
 /* 2 — BASE --------------------------------------------------------------- */
@@ -2080,6 +2085,7 @@ body[data-page="germany"] .b2b-box {
 .foot-bot {
   border-top: 1px solid var(--line-d);
   padding-top: 22px;
+  padding-right: max(0px, calc(var(--wa-lane) - var(--m)));
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
@@ -2245,13 +2251,13 @@ dialog::backdrop {
 /* Botão flutuante WhatsApp (canto inferior direito, sempre visível) */
 .whatsapp-float {
   position: fixed;
-  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  right: calc(22px + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--wa-off) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--wa-off) + env(safe-area-inset-right, 0px));
   z-index: 90;
-  width: 48px;
-  height: 48px;
+  width: var(--wa-size);
+  height: var(--wa-size);
   border-radius: 50%;
-  background: #157A3C;
+  background: #1CA75F;
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -2261,7 +2267,7 @@ dialog::backdrop {
 }
 
 .whatsapp-float:hover {
-  background: #116632;
+  background: #178A4F;
   transform: scale(1.06);
   box-shadow: 0 6px 22px rgba(0, 0, 0, .3);
   color: #FFFFFF;
@@ -2273,8 +2279,8 @@ dialog::backdrop {
 
 .whatsapp-float svg {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
 }
 
 body.menu-open .whatsapp-float,
@@ -2370,7 +2376,7 @@ body.dlg-open .whatsapp-float {
 
 @media (max-width: 900px) {
   .foot {
-    padding: 42px var(--m) 28px;
+    padding: 42px var(--m) calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
   .foot-top {
@@ -2438,64 +2444,62 @@ body.dlg-open .whatsapp-float {
     border-top: 1px solid rgba(244, 242, 236, .1);
   }
 
+  /* idiomas e topo em cima; direitos e crédito em baixo, à esquerda do botão WhatsApp */
   .foot-bot {
-    padding-top: 20px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px 0;
+    padding-top: 10px;
+    padding-right: 0;
+    grid-template-columns: auto 1fr;
+    gap: 0;
     font-size: 11.5px;
   }
 
-  .foot-rights {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    line-height: 1.45;
-    color: rgba(244, 242, 236, .66);
-  }
-
-  .foot-bot .top {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-    white-space: nowrap;
-    padding: 7px 14px;
-    border: 1px solid var(--line-d);
-    border-radius: 999px;
-    background: rgba(244, 242, 236, .04);
-    font-size: 10px;
-    letter-spacing: .16em;
-  }
-
-  .foot-credit {
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: stretch;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 14px 12px 0 0;
-    border-top: 1px solid rgba(244, 242, 236, .12);
-    color: rgba(244, 242, 236, .52);
-  }
-
   .foot-lang {
-    grid-column: 2;
-    grid-row: 3;
-    justify-self: end;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    padding: 14px 0 0 12px;
-    border-top: 1px solid rgba(244, 242, 236, .12);
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin-left: -12px;
   }
 
   .foot-lang button {
-    padding: 4px 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .foot-bot .top {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 44px;
+    padding-left: 20px;
+    white-space: nowrap;
+  }
+
+  .foot-rights,
+  .foot-credit {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    padding-right: max(0px, calc(var(--wa-lane) - var(--m)));
+    line-height: 1.45;
+  }
+
+  .foot-rights {
+    grid-row: 2;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(244, 242, 236, .12);
+    color: rgba(244, 242, 236, .66);
+  }
+
+  .foot-credit {
+    grid-row: 3;
+    margin-top: 6px;
   }
 
   .burger {
     display: block;
+    flex-shrink: 0;
   }
 
   .nav {
@@ -2836,6 +2840,38 @@ body.dlg-open .whatsapp-float {
 
   .btn {
     width: 100%;
+  }
+}
+
+/* Ecrãs estreitos: logótipo, idiomas e menu têm de caber na mesma linha */
+@media (max-width: 400px) {
+  .nav {
+    gap: 10px;
+  }
+
+  .nav .lang {
+    gap: 0;
+    margin-right: 0;
+  }
+
+  .nav .lang button {
+    padding-inline: 4px;
+  }
+
+  /* títulos legais em alemão ("Nutzungsbedingungen") não cabem a 32px */
+  .priv-head .t-xl {
+    font-size: min(8.2vw, 2rem);
+  }
+}
+
+@media (max-width: 345px) {
+  .nav .brand-sep {
+    display: none;
+  }
+
+  .nav .brand span {
+    letter-spacing: .12em;
+    margin-right: -.12em;
   }
 }
 
