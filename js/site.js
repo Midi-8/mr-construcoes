@@ -1,6 +1,6 @@
 /**
  * MR CONSTRUÇÕES - Script unificado (js/site.js)
- * Sem dependências: i18n PT/EN/DE (4 páginas), navegação, comparador antes/depois,
+ * Sem dependências: i18n PT/EN/DE, navegação, comparador antes/depois,
  * carrossel interativo de projetos (auto + dedo + rato + trackpad), lightbox,
  * mapa interativo da Alemanha e formulários (Orçamento + Emprego).
  */
@@ -22,61 +22,57 @@
   var T = {
     pt: {
       'meta.home.title': 'MR Construções',
-      'meta.home.desc': 'MR Construções - construção de habitações unifamiliares e reabilitação em Portugal; carpintaria de cofragem na Alemanha. Construir com rigor. Criar com propósito.',
-      'meta.germany.title': 'MR Construções',
-      'meta.germany.desc': 'Equipas especializadas em carpintaria de cofragem e estruturas em betão armado na Alemanha: Dortmund, Munique, Berlim, Hamburgo, Brémen e Düsseldorf.',
-      'meta.jobs.title': 'MR Construções',
-      'meta.jobs.desc': 'Recrutamento MR Construções. Candidate-se para integrar as nossas equipas de construção em Portugal ou de carpintaria de cofragem na Alemanha.',
+      'meta.home.desc': 'Construção e reabilitação de moradias em Portugal e carpintaria de cofragem na Alemanha. MR Construções, Vila Nova de Famalicão, alvará IMPIC n.º 113987.',
       'meta.privacy.title': 'MR Construções',
       'meta.privacy.desc': 'Política de Privacidade e tratamento de dados pessoais da MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'meta.terms.title': 'MR Construções',
       'meta.terms.desc': 'Termos e Condições de utilização, aviso legal e Resolução Alternativa de Litígios (RAL) da MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'n.empresa': 'Empresa', 'n.servicos': 'Serviços', 'n.projetos': 'Projetos', 'n.alemanha': 'Alemanha', 'n.emprego': 'Recrutamento', 'n.orcamento': 'Orçamento',
       'burger': 'Abrir menu', 'burger.x': 'Fechar menu', 'menu.aria': 'Navegação principal',
-      'h.tag': 'Construir com rigor. Criar com propósito.', 'h.scroll': 'Scroll',
-      'e.title': 'Construímos mais do que estruturas.', 'e.sub': 'Solidez construtiva e acompanhamento próximo, do primeiro passo à entrega.',
-      'e.body': 'Obras executadas com rigor, proximidade e atenção a cada detalhe. Do primeiro passo à entrega das chaves - em Portugal e na Alemanha.',
-      'e.id1': 'Desde', 'e.id2': 'Atuação', 'e.id2v': 'Portugal · Alemanha', 'e.id3': 'Alvará IMPIC', 'e.id4': 'Coordenadas',
-      'e.de': 'Conhecer atuação na Alemanha',
-      'ba.aria': 'Comparar antes e depois', 'ba.cap': 'Reabilitação de Moradia · V. N. Famalicão',
-      's.title': 'O que fazemos.', 's.sub': 'Da construção de raiz à reabilitação integral, com rigor em cada fase da obra.',
+      'h.title': 'Moradias em Portugal. Cofragem na Alemanha.',
+      'h.tag': 'Construir com rigor. Criar com propósito.',
+      'e.title': 'Construção e reabilitação de moradias', 'e.sub': 'Acompanhamos a obra do primeiro passo à entrega das chaves.',
+      'e.body': 'Temos sede em Vila Nova de Famalicão. Em Portugal, construímos de raiz e reabilitamos moradias. Na Alemanha, integramos equipas de carpintaria de cofragem em obras de betão armado.',
+      'e.id1': 'Desde', 'e.id2': 'Atuação', 'e.id2v': 'Portugal e Alemanha', 'e.id3': 'Alvará IMPIC',
+      'e.de': 'Ver o trabalho na Alemanha',
+      'ba.aria': 'Comparar antes e depois', 'ba.cap': 'Reabilitação de moradia em Vila Nova de Famalicão. Arraste para ver o antes e o depois.',
+      's.title': 'Serviços',
       's1.n': 'Construção de raiz', 's1.d': 'Moradias unifamiliares completas, do primeiro passo à entrega das chaves.',
       's2.n': 'Reabilitação e remodelação', 's2.d': 'Recuperação e renovação de edifícios e habitações existentes.',
       's3.n': 'Estruturas e construção civil', 's3.d': 'Execução estrutural em betão armado e trabalhos gerais de construção civil.',
       's4.n': 'Fachadas e isolamento térmico', 's4.d': 'Sistemas ETICS, revestimentos e proteção da envolvente exterior.',
       's5.n': 'Acabamentos e revestimentos', 's5.d': 'Alvenarias, revestimentos cerâmicos, pinturas e trabalhos complementares.',
       's6.n': 'Espaços exteriores', 's6.d': 'Piscinas, pavimentos cerâmicos ou em pedra e arranjos exteriores.',
-      'p.title': 'Trabalho que permanece.', 'p.sub': 'Uma seleção de obras executadas em Portugal e na Alemanha.',
-      'p1.n': 'Reabilitação de Fachadas', 'p2.n': 'Aplicação de sistema ETICS', 'p3.n': 'Reabilitação Integral de Moradia', 'p4.n': 'Reabilitação de Instalação Sanitária', 'p5.n': 'Piscina e Pavimentação Exterior', 'p6.n': 'Fachada e Isolamento Térmico', 'p7.n': 'Acabamentos e Revestimentos', 'p8.n': 'Reabilitação Exterior de Moradia', 'p9.n': 'Estruturas e Cofragem em Betão', 'p9.m': 'Alemanha',
-      'p.more': 'Cada obra reflete o mesmo compromisso com o rigor construtivo e o detalhe, em Portugal e na Alemanha.', 'p.close': 'Fechar', 'p.lb.aria': 'Fotografia ampliada', 'p.prev': 'Projeto anterior', 'p.next': 'Próximo projeto',
-      'c.title': 'Peça o seu orçamento.', 'c.lead': 'Fale connosco sobre o seu projeto de construção ou reabilitação em Portugal.',
+      'p.title': 'Obras em Portugal e na Alemanha', 'p.sub': 'Arraste para o lado para ver mais. Toque numa fotografia para a ampliar.',
+      'p1.n': 'Reabilitação de fachadas', 'p2.n': 'Aplicação de sistema ETICS', 'p3.n': 'Reabilitação integral de moradia', 'p4.n': 'Reabilitação de instalação sanitária', 'p5.n': 'Piscina e pavimentação exterior', 'p6.n': 'Fachada e isolamento térmico', 'p7.n': 'Acabamentos e revestimentos', 'p8.n': 'Reabilitação exterior de moradia', 'p9.n': 'Estruturas e cofragem em betão', 'p9.m': 'Alemanha',
+      'p.close': 'Fechar', 'p.lb.aria': 'Fotografia ampliada', 'p.prev': 'Projeto anterior', 'p.next': 'Próximo projeto',
+      'c.title': 'Peça o seu orçamento', 'c.lead': 'Diga-nos onde fica a obra e o que pretende fazer.',
       'c.tel': 'Telefone', 'c.mail': 'Email', 'c.loc': 'Localização', 'c.soc': 'Redes', 'c.addr': 'Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão', 'c.wa': 'WhatsApp',
-      'c.fk': 'Pedido de orçamento', 'c.place': 'Localização da obra', 'c.subj': 'Tipo de intervenção',
+      'c.place': 'Localização da obra', 'c.subj': 'Tipo de intervenção',
       'c.s1': 'Construção de raiz', 'c.s2': 'Reabilitação e remodelação', 'c.s3': 'Fachadas e isolamento térmico', 'c.s5': 'Outro',
       'c.msg': 'Descrição do projeto', 'c.send': 'Pedir orçamento', 'c.ok': 'Pedido enviado. Entraremos em contacto brevemente.',
-      'de.kicker': 'Alemanha · Carpintaria de Cofragem',
-      'd1.title': 'Além-fronteiras.', 'd1.lead': 'Carpintaria de cofragem na Alemanha. Equipas especializadas, integradas em obras de estruturas em betão armado de diferentes dimensões e exigências técnicas.',
+      'd1.title': 'Equipas de cofragem para obras na Alemanha', 'd1.lead': 'Integramos as nossas equipas em obras de estruturas em betão armado, de diferentes dimensões e exigências técnicas.',
       'd1.1': 'Carpintaria de cofragem', 'd1.2': 'Execução de cofragem em obra', 'd1.3': 'Estruturas em betão armado', 'd1.4': 'Serviços a empresas e parceiros do setor',
-      'd2.title': 'Uma presença que constrói.', 'd2.lead': 'Experiência operacional, coordenação em estaleiro e capacidade de integração em equipas de obra, contribuindo diariamente para a execução rigorosa de estruturas em betão armado.',
-      'de.map.title': 'Zonas onde atuamos.', 'de.map.desc': 'Equipas mobilizadas em vários polos construtivos da Alemanha, respondendo com flexibilidade às exigências de cada obra.',
-      'de.gal.title': 'Em obra na Alemanha.', 'de.gal.sub': 'Registos reais das nossas equipas em estaleiros de betão armado e cofragem.',
-      'de.gal.p1': 'Cofragem de Muro', 'de.gal.p2': 'Obra de Grande Escala', 'de.gal.p3': 'Estruturas em Betão Armado', 'de.gal.p4': 'Equipa MR em Obra', 'de.gal.p5': 'Estaleiro em Betão Armado', 'de.gal.more': 'Equipas preparadas para integrar projetos em qualquer ponto da Alemanha.',
+      'd2.title': 'O que fazemos em obra', 'd2.lead': 'Executamos cofragem, coordenamos o trabalho em estaleiro e integramos equipas que já estão em obra.',
+      'de.map.title': 'Onde trabalhamos na Alemanha', 'de.map.desc': 'Trabalhamos nestas seis cidades e podemos integrar obras em qualquer outro ponto do país.',
+      'de.gal.title': 'As nossas equipas em obra', 'de.gal.sub': 'Fotografias e vídeos de estaleiros de cofragem e betão armado na Alemanha.',
+      'de.gal.p1': 'Cofragem de muro', 'de.gal.p2': 'Obra de grande escala', 'de.gal.p3': 'Estruturas em betão armado', 'de.gal.p4': 'Equipa MR em obra', 'de.gal.p5': 'Estaleiro em betão armado',
       'city.dortmund': 'Dortmund', 'city.munich': 'Munique', 'city.berlin': 'Berlim', 'city.hamburg': 'Hamburgo', 'city.bremen': 'Brémen', 'city.dusseldorf': 'Düsseldorf',
-      'reg.nrw': 'Renânia do Norte-Vestfália', 'reg.bavaria': 'Baviera', 'reg.berlin': 'Berlim', 'reg.hamburg': 'Hamburgo', 'reg.bremen': 'Brémen',
-      'de.b2b.kicker': 'Para empresas e parceiros', 'd1.b2b': 'Precisa de uma equipa de cofragem?', 'de.b2b.desc': 'Prestamos serviços de carpintaria de cofragem a empresas e parceiros do setor da construção na Alemanha. Fale connosco sobre o seu projeto.',
-      'd1.b2bl': 'Contactar para parcerias', 'de.b2b.email': 'Enviar email', 'b2b.subj': 'Parceria - Carpintaria de Cofragem na Alemanha',
+      'reg.nrw': 'Renânia do Norte-Vestfália', 'reg.bavaria': 'Baviera',
+      'd1.b2b': 'Precisa de uma equipa de cofragem?', 'de.b2b.desc': 'Trabalhamos com empresas de construção na Alemanha. Indique a cidade, as datas e o tipo de obra.',
+      'd1.b2bl': 'Pedir uma equipa', 'de.b2b.email': 'Enviar email', 'b2b.subj': 'Parceria - Carpintaria de Cofragem na Alemanha',
       'wa.b2b.text': 'Olá! Represento uma empresa e gostaria de falar sobre serviços de carpintaria de cofragem na Alemanha.',
       'de.jobs.link': 'Recrutamento',
-      'j.kicker': 'Recrutamento · Portugal & Alemanha', 'o.title': 'Constrói o teu futuro connosco.', 'j.lead': 'Procuramos profissionais dedicados para integrar as nossas equipas de construção em Portugal e de carpintaria de cofragem na Alemanha.',
-      'j.sk.aria': 'Competências humanas valorizadas em obra', 'j.sk.kicker': 'O que valorizamos', 'j.sk.list': 'Soft skills valorizadas', 'j.scroll.aria': 'Ir para o formulário de candidatura',
-      'j.sk1.t': 'Rigor no detalhe', 'j.sk1.d': 'Atenção a cada medida, alinhamento e acabamento - o padrão que define cada obra.',
-      'j.sk2.t': 'Espírito de equipa', 'j.sk2.d': 'Coordenação, entreajuda e respeito diário em estaleiro - nenhuma estrutura se levanta sozinha.',
-      'j.sk3.t': 'Compromisso e pontualidade', 'j.sk3.d': 'Seriedade, presença assídua e responsabilidade total pelo trabalho que se assume.',
-      'j.sk4.t': 'Segurança e método', 'j.sk4.d': 'Organização em obra, disciplina técnica e cuidado constante com toda a equipa.',
-      'j.sk5.t': 'Autonomia e iniciativa', 'j.sk5.d': 'Proatividade no terreno e capacidade prática para antecipar e resolver imprevistos.',
-      'j.sk6.t': 'Vontade de evoluir', 'j.sk6.d': 'Abertura para aprender novas técnicas e crescer connosco em Portugal e na Alemanha.',
-      'j.side.desc': 'Mesmo sem vaga específica aberta, analisamos todas as candidaturas espontâneas para futuras mobilizações.',
-      'a.kicker': 'Candidatura', 'a.title': 'Junta-te à equipa.',
+      'o.title': 'Trabalhe connosco em Portugal ou na Alemanha', 'j.lead': 'Procuramos profissionais para as equipas de construção em Portugal e de carpintaria de cofragem na Alemanha.',
+      'j.sk.aria': 'Competências humanas valorizadas em obra', 'j.sk.kicker': 'O que valorizamos', 'j.sk.list': 'Competências valorizadas',
+      'j.sk1.t': 'Rigor no detalhe', 'j.sk1.d': 'Medidas, alinhamentos e acabamentos verificados antes de avançar.',
+      'j.sk2.t': 'Espírito de equipa', 'j.sk2.d': 'Coordenação e entreajuda diária em estaleiro.',
+      'j.sk3.t': 'Compromisso e pontualidade', 'j.sk3.d': 'Presença assídua e responsabilidade pelo trabalho assumido.',
+      'j.sk4.t': 'Segurança e método', 'j.sk4.d': 'Obra organizada e cuidado constante com toda a equipa.',
+      'j.sk5.t': 'Autonomia e iniciativa', 'j.sk5.d': 'Capacidade prática para antecipar e resolver imprevistos.',
+      'j.sk6.t': 'Vontade de evoluir', 'j.sk6.d': 'Abertura para aprender novas técnicas.',
+      'j.side.desc': 'Analisamos todas as candidaturas, mesmo sem vaga aberta.',
+      'a.title': 'Envie a sua candidatura',
       'a.name': 'Nome', 'a.phone': 'Telefone / WhatsApp', 'a.spec': 'Especialidade', 'a.res': 'Local de residência',
       'a.exp': 'Anos de experiência', 'a.exp.1': 'Menos de 1 ano', 'a.exp.2': '1-3 anos', 'a.exp.3': '3-5 anos', 'a.exp.4': '5-10 anos', 'a.exp.5': '10+ anos',
       'a.av': 'Disponibilidade para início', 'a.av.1': 'Imediata', 'a.av.2': 'Até 1 mês', 'a.av.3': 'Mais de 1 mês',
@@ -84,10 +80,10 @@
       'a.deexp': 'Já trabalhou na Alemanha?', 'a.yes': 'Sim', 'a.no': 'Não', 'a.notes': 'Notas / Experiência (opcional)',
       'a.c1': 'Usamos os seus dados apenas para responder a este pedido, nos termos da', 'a.c2': '.', 'a.send': 'Enviar candidatura', 'a.sending': 'A enviar…',
       'a.ok': 'Candidatura enviada. Entraremos em contacto brevemente.', 'a.err': 'Não foi possível enviar. Tente por WhatsApp ou geral@marcoribeiroconstrucoes.pt.',
-      'a.val': 'Preencha todos os campos obrigatórios.', 'a.mail': 'Formulário ainda sem endpoint: a abrir o seu cliente de email.',
+      'a.val': 'Preencha todos os campos obrigatórios.', 'a.mail': 'O seu email vai abrir com o pedido preenchido. Falta só enviar.',
       'f.nav': 'Navegação', 'f.ct': 'Contactos', 'f.legal': 'Dados legais', 'f.seat': 'Sede: Rua do Casino n.º 94 E, 4765-063 Bairro, V. N. Famalicão', 'f.priv': 'Política de Privacidade', 'f.terms': 'Termos e Condições', 'f.compl': 'Livro de Reclamações Eletrónico', 'f.rights': 'Todos os direitos reservados.', 'f.credit': 'Desenvolvido por', 'f.top': 'Topo',
       'wa.text': 'Olá! Gostaria de falar com a MR Construções.', 'wa.float.aria': 'Contactar via WhatsApp',
-      'priv.back': 'Voltar ao site', 'priv.kicker': 'Proteção de Dados · RGPD', 'priv.title': 'Política de Privacidade',
+      'priv.back': 'Voltar ao site', 'priv.title': 'Política de Privacidade',
       'priv.lead': 'Esta Política de Privacidade explica como a Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções) recolhe e trata os dados pessoais submetidos através deste website, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).',
       'priv.s1.title': 'Responsável pelo tratamento', 'priv.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., NIF / NIPC 516590022, titular do Alvará IMPIC n.º 113987, com sede na Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Contacto para questões de privacidade: geral@marcoribeiroconstrucoes.pt.',
       'priv.s2.title': 'Finalidades do tratamento', 'priv.s2.body': 'Os dados pessoais recolhidos através dos formulários do website destinam-se exclusivamente a: (a) analisar e responder a pedidos de orçamento e contacto comercial; (b) avaliar e dar seguimento a candidaturas para integração nas nossas equipas em Portugal ou na Alemanha.',
@@ -98,7 +94,7 @@
       'priv.s7.title': 'Direitos dos titulares dos dados', 'priv.s7.body': 'O titular pode exercer a qualquer momento os direitos de acesso, retificação, apagamento, limitação do tratamento, portabilidade, oposição e retirada do consentimento (sem comprometer a licitude do tratamento efetuado até então), enviando pedido para geral@marcoribeiroconstrucoes.pt.',
       'priv.s8.title': 'Autoridade de controlo', 'priv.s8.body': 'Caso considere que o tratamento dos seus dados viola o RGPD, assiste-lhe o direito de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (CNPD), através de www.cnpd.pt.',
       'priv.s9.title': 'Cookies e armazenamento local', 'priv.s9.body': 'Este website não utiliza cookies de analítica, estatística, publicidade ou rastreio de terceiros, e aloja localmente a sua tipografia sem ligações a servidores externos de fontes. Apenas é utilizado armazenamento técnico local do navegador (localStorage) para memorizar a preferência de idioma (PT, EN ou DE) escolhida pelo visitante.',
-      'terms.kicker': 'Aviso Legal · Utilização', 'terms.title': 'Termos e Condições',
+      'terms.title': 'Termos e Condições',
       'terms.lead': 'Estes Termos e Condições regulam o acesso e a utilização do website institucional da Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções), bem como a informação legal obrigatória aplicável.',
       'terms.s1.title': 'Identificação da entidade', 'terms.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., com a marca comercial MR Construções, NIF / NIPC 516590022, titular do Alvará de Empreiteiro de Obras Particulares IMPIC n.º 113987, com sede na Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Contactos: +351 915 680 947 e geral@marcoribeiroconstrucoes.pt.',
       'terms.s2.title': 'Conteúdos e pedidos de orçamento', 'terms.s2.body': 'A informação, fotografias e vídeos apresentados neste website têm carácter estritamente informativo e demonstrativo da atividade da MR Construções. O envio de pedidos de orçamento ou contactos não constitui proposta vinculativa nem celebração de contrato, ficando qualquer execução de obra sujeita a análise técnica, medição e acordo escrito entre as partes.',
@@ -110,72 +106,68 @@
     },
     en: {
       'meta.home.title': 'MR Construções',
-      'meta.home.desc': 'MR Construções - single-family homes and rehabilitation in Portugal; formwork carpentry in Germany. Build with rigour. Create with purpose.',
-      'meta.germany.title': 'MR Construções',
-      'meta.germany.desc': 'Specialised formwork carpentry and reinforced concrete teams across Germany: Dortmund, Munich, Berlin, Hamburg, Bremen and Düsseldorf.',
-      'meta.jobs.title': 'MR Construções',
-      'meta.jobs.desc': 'MR Construções careers channel. Apply to join our construction teams in Portugal or formwork carpentry teams in Germany.',
+      'meta.home.desc': 'Home building and renovation in Portugal, formwork carpentry in Germany. MR Construções, Vila Nova de Famalicão, IMPIC licence no. 113987.',
       'meta.privacy.title': 'MR Construções',
       'meta.privacy.desc': 'Privacy Policy and personal data processing of MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'meta.terms.title': 'MR Construções',
       'meta.terms.desc': 'Terms and Conditions of use, legal notice and Alternative Dispute Resolution (ADR) of MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'n.empresa': 'Company', 'n.servicos': 'Services', 'n.projetos': 'Projects', 'n.alemanha': 'Germany', 'n.emprego': 'Careers', 'n.orcamento': 'Quote',
       'burger': 'Open menu', 'burger.x': 'Close menu', 'menu.aria': 'Main navigation',
-      'h.tag': 'Build with rigour. Create with purpose.', 'h.scroll': 'Scroll',
-      'e.title': 'We build more than structures.', 'e.sub': 'Structural solidity and close follow-up, from the first step to handover.',
-      'e.body': 'Works delivered with rigour, proximity and attention to every detail. From the first step to the handover of the keys - in Portugal and Germany.',
-      'e.id1': 'Since', 'e.id2': 'Operating in', 'e.id2v': 'Portugal · Germany', 'e.id3': 'IMPIC licence', 'e.id4': 'Coordinates',
-      'e.de': 'Explore our work in Germany',
-      'ba.aria': 'Compare before and after', 'ba.cap': 'House Rehabilitation · V. N. Famalicão',
-      's.title': 'What we do.', 's.sub': 'From new builds to full rehabilitation, with rigour at every stage of the project.',
+      'h.title': 'Homes in Portugal. Formwork in Germany.',
+      'h.tag': 'Build with rigour. Create with purpose.',
+      'e.title': 'Home building and renovation', 'e.sub': 'We follow the job from the first step to handing over the keys.',
+      'e.body': 'We are based in Vila Nova de Famalicão. In Portugal we build and renovate homes. In Germany our formwork carpentry crews work on reinforced concrete sites.',
+      'e.id1': 'Since', 'e.id2': 'Operating in', 'e.id2v': 'Portugal and Germany', 'e.id3': 'IMPIC licence',
+      'e.de': 'See our work in Germany',
+      'ba.aria': 'Compare before and after', 'ba.cap': 'House renovation in Vila Nova de Famalicão. Drag to see before and after.',
+      's.title': 'Services',
       's1.n': 'New build', 's1.d': 'Complete single-family homes, from the first step to the handover of the keys.',
-      's2.n': 'Rehabilitation and remodelling', 's2.d': 'Restoration and renovation of existing buildings and homes.',
-      's3.n': 'Structures and civil construction', 's3.d': 'Reinforced concrete structures and general civil construction works.',
-      's4.n': 'Facades and thermal insulation', 's4.d': 'ETICS systems, claddings and protection of the building envelope.',
-      's5.n': 'Finishes and coverings', 's5.d': 'Masonry, ceramic tiling, painting and complementary works.',
+      's2.n': 'Renovation and remodelling', 's2.d': 'Restoration and renovation of existing buildings and homes.',
+      's3.n': 'Structures and building works', 's3.d': 'Reinforced concrete structures and general building works.',
+      's4.n': 'Façades and thermal insulation', 's4.d': 'ETICS systems, claddings and protection of the building envelope.',
+      's5.n': 'Finishes and coverings', 's5.d': 'Masonry, ceramic tiling, painting and related works.',
       's6.n': 'Outdoor spaces', 's6.d': 'Swimming pools, ceramic or stone paving and exterior landscaping.',
-      'p.title': 'Work that remains.', 'p.sub': 'A selection of projects delivered in Portugal and Germany.',
-      'p1.n': 'Facade Rehabilitation', 'p2.n': 'ETICS System Application', 'p3.n': 'Full House Rehabilitation', 'p4.n': 'Sanitary Facility Rehabilitation', 'p5.n': 'Swimming Pool and Exterior Paving', 'p6.n': 'Facade and Thermal Insulation', 'p7.n': 'Finishes and Coverings', 'p8.n': 'Exterior House Rehabilitation', 'p9.n': 'Concrete Structures & Formwork', 'p9.m': 'Germany',
-      'p.more': 'Every project reflects the same commitment to structural rigour and detail, in Portugal and Germany.', 'p.close': 'Close', 'p.lb.aria': 'Enlarged photograph', 'p.prev': 'Previous project', 'p.next': 'Next project',
-      'c.title': 'Request your quote.', 'c.lead': 'Tell us about your construction or rehabilitation project in Portugal.',
+      'p.title': 'Projects in Portugal and Germany', 'p.sub': 'Drag sideways to see more. Tap a photo to enlarge it.',
+      'p1.n': 'Façade renovation', 'p2.n': 'ETICS system application', 'p3.n': 'Full house renovation', 'p4.n': 'Bathroom renovation', 'p5.n': 'Swimming pool and exterior paving', 'p6.n': 'Façade and thermal insulation', 'p7.n': 'Finishes and coverings', 'p8.n': 'Exterior house renovation', 'p9.n': 'Concrete structures & formwork', 'p9.m': 'Germany',
+      'p.close': 'Close', 'p.lb.aria': 'Enlarged photograph', 'p.prev': 'Previous project', 'p.next': 'Next project',
+      'c.title': 'Request your quote', 'c.lead': 'Tell us where the site is and what you want done.',
       'c.tel': 'Phone', 'c.mail': 'Email', 'c.loc': 'Location', 'c.soc': 'Social', 'c.addr': 'Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal', 'c.wa': 'WhatsApp',
-      'c.fk': 'Quote request', 'c.place': 'Project location', 'c.subj': 'Type of work',
-      'c.s1': 'New build', 'c.s2': 'Rehabilitation and remodelling', 'c.s3': 'Facades and thermal insulation', 'c.s5': 'Other',
+      'c.place': 'Project location', 'c.subj': 'Type of work',
+      'c.s1': 'New build', 'c.s2': 'Renovation and remodelling', 'c.s3': 'Façades and thermal insulation', 'c.s5': 'Other',
       'c.msg': 'Project description', 'c.send': 'Request a quote', 'c.ok': 'Request sent. We will be in touch shortly.',
-      'de.kicker': 'Germany · Formwork Carpentry',
-      'd1.title': 'Beyond borders.', 'd1.lead': 'Formwork carpentry in Germany. Specialised teams integrated into reinforced concrete structure projects of different scales and technical demands.',
-      'd1.1': 'Formwork carpentry', 'd1.2': 'On-site formwork execution', 'd1.3': 'Reinforced concrete structures', 'd1.4': 'Services to companies and sector partners',
-      'd2.title': 'A presence that builds.', 'd2.lead': 'Operational experience, site coordination and seamless integration into construction teams, contributing daily to rigorous reinforced concrete execution.',
-      'de.map.title': 'Areas where we operate.', 'de.map.desc': 'Teams mobilised across key construction hubs in Germany, responding flexibly to the demands of each site.',
-      'de.gal.title': 'On site in Germany.', 'de.gal.sub': 'Real footage and photography of our teams on reinforced concrete and formwork sites.',
-      'de.gal.p1': 'Wall Formwork', 'de.gal.p2': 'Large-Scale Structure', 'de.gal.p3': 'Reinforced Concrete Structures', 'de.gal.p4': 'MR Team on Site', 'de.gal.p5': 'Reinforced Concrete Site', 'de.gal.more': 'Teams ready to integrate into projects across Germany.',
+      'd1.title': 'Formwork crews for sites in Germany', 'd1.lead': 'Our crews join reinforced concrete projects of different sizes and technical demands.',
+      'd1.1': 'Formwork carpentry', 'd1.2': 'Formwork on site', 'd1.3': 'Reinforced concrete structures', 'd1.4': 'Services to companies and sector partners',
+      'd2.title': 'What we do on site', 'd2.lead': 'We build formwork, coordinate the work on site and join crews already working there.',
+      'de.map.title': 'Where we work in Germany', 'de.map.desc': 'We work in these six cities and can join projects anywhere else in the country.',
+      'de.gal.title': 'Our crews on site', 'de.gal.sub': 'Photos and videos from formwork and reinforced concrete sites in Germany.',
+      'de.gal.p1': 'Wall formwork', 'de.gal.p2': 'Large-scale structure', 'de.gal.p3': 'Reinforced concrete structures', 'de.gal.p4': 'MR team on site', 'de.gal.p5': 'Reinforced concrete site',
       'city.dortmund': 'Dortmund', 'city.munich': 'Munich', 'city.berlin': 'Berlin', 'city.hamburg': 'Hamburg', 'city.bremen': 'Bremen', 'city.dusseldorf': 'Düsseldorf',
-      'reg.nrw': 'North Rhine-Westphalia', 'reg.bavaria': 'Bavaria', 'reg.berlin': 'Berlin', 'reg.hamburg': 'Hamburg', 'reg.bremen': 'Bremen',
-      'de.b2b.kicker': 'For companies & partners', 'd1.b2b': 'Need a formwork team?', 'de.b2b.desc': 'We provide formwork carpentry services to construction companies and partners in Germany. Talk to us about your project.',
-      'd1.b2bl': 'Contact us for partnerships', 'de.b2b.email': 'Send email', 'b2b.subj': 'Partnership - Formwork Carpentry in Germany',
+      'reg.nrw': 'North Rhine-Westphalia', 'reg.bavaria': 'Bavaria',
+      'd1.b2b': 'Need a formwork crew?', 'de.b2b.desc': 'We work with construction companies in Germany. Tell us the city, the dates and the type of job.',
+      'd1.b2bl': 'Request a crew', 'de.b2b.email': 'Send email', 'b2b.subj': 'Partnership - Formwork Carpentry in Germany',
       'wa.b2b.text': 'Hello! I represent a company and would like to discuss formwork carpentry services in Germany.',
-      'de.jobs.link': 'Recruitment',
-      'j.kicker': 'Recruitment · Portugal & Germany', 'o.title': 'Build your future with us.', 'j.lead': 'We are looking for dedicated professionals to join our construction teams in Portugal and formwork carpentry teams in Germany.',
-      'j.sk.aria': 'Valued soft skills on site', 'j.sk.kicker': 'What we value', 'j.sk.list': 'Valued soft skills', 'j.scroll.aria': 'Scroll to application form',
-      'j.sk1.t': 'Attention to detail', 'j.sk1.d': 'Precision in every measurement, alignment and finish - the standard behind every build.',
-      'j.sk2.t': 'Team spirit', 'j.sk2.d': 'Coordination, mutual support and daily respect on site - no structure is built alone.',
-      'j.sk3.t': 'Commitment & punctuality', 'j.sk3.d': 'Reliability, consistent presence and full ownership of every task undertaken.',
-      'j.sk4.t': 'Safety & method', 'j.sk4.d': 'Site organisation, technical discipline and constant care for everyone around you.',
-      'j.sk5.t': 'Autonomy & initiative', 'j.sk5.d': 'Proactive mindset on site with the practical judgement to solve challenges early.',
-      'j.sk6.t': 'Drive to grow', 'j.sk6.d': 'Openness to learn new techniques and grow with our teams in Portugal and Germany.',
-      'j.side.desc': 'Even when no specific position is listed, we review every spontaneous application for upcoming mobilisations.',
-      'a.kicker': 'Application', 'a.title': 'Join the team.',
+      'de.jobs.link': 'Careers',
+      'o.title': 'Work with us in Portugal or Germany', 'j.lead': 'We are looking for people for our construction crews in Portugal and our formwork carpentry crews in Germany.',
+      'j.sk.aria': 'Valued soft skills on site', 'j.sk.kicker': 'What we value', 'j.sk.list': 'Valued soft skills',
+      'j.sk1.t': 'Attention to detail', 'j.sk1.d': 'Measurements, alignment and finishes checked before moving on.',
+      'j.sk2.t': 'Team spirit', 'j.sk2.d': 'Coordinating and helping each other on site every day.',
+      'j.sk3.t': 'Commitment & punctuality', 'j.sk3.d': 'Turning up on time and owning the work you take on.',
+      'j.sk4.t': 'Safety & method', 'j.sk4.d': 'A tidy site and constant care for the whole crew.',
+      'j.sk5.t': 'Autonomy & initiative', 'j.sk5.d': 'Spotting problems early and solving them on site.',
+      'j.sk6.t': 'Drive to grow', 'j.sk6.d': 'Willing to learn new techniques.',
+      'j.side.desc': 'We read every application, even when no position is open.',
+      'a.title': 'Send your application',
       'a.name': 'Name', 'a.phone': 'Phone / WhatsApp', 'a.spec': 'Trade / specialty', 'a.res': 'Place of residence',
       'a.exp': 'Years of experience', 'a.exp.1': 'Under 1 year', 'a.exp.2': '1-3 years', 'a.exp.3': '3-5 years', 'a.exp.4': '5-10 years', 'a.exp.5': '10+ years',
       'a.av': 'Availability to start', 'a.av.1': 'Immediate', 'a.av.2': 'Within 1 month', 'a.av.3': 'More than 1 month',
       'a.mk': 'Market of interest', 'a.mk.1': 'Portugal', 'a.mk.2': 'Germany', 'a.mk.3': 'Either', 'a.sel': 'Select',
       'a.deexp': 'Worked in Germany before?', 'a.yes': 'Yes', 'a.no': 'No', 'a.notes': 'Notes / Experience (optional)',
-      'a.c1': 'We use your details only to respond to this inquiry, under our', 'a.c2': '.', 'a.send': 'Send application', 'a.sending': 'Sending…',
+      'a.c1': 'We use your details only to respond to this enquiry, under our', 'a.c2': '.', 'a.send': 'Send application', 'a.sending': 'Sending…',
       'a.ok': 'Application sent. We will be in touch shortly.', 'a.err': 'Could not send. Please try WhatsApp or geral@marcoribeiroconstrucoes.pt.',
-      'a.val': 'Please fill in all required fields.', 'a.mail': 'Form endpoint not configured yet: opening your email client.',
+      'a.val': 'Please fill in all required fields.', 'a.mail': 'Your email app will open with the message filled in. You only need to send it.',
       'f.nav': 'Navigation', 'f.ct': 'Contact', 'f.legal': 'Legal information', 'f.seat': 'Registered office: Rua do Casino n.º 94 E, 4765-063 Bairro, V. N. Famalicão', 'f.priv': 'Privacy Policy', 'f.terms': 'Terms & Conditions', 'f.compl': 'Electronic Complaints Book', 'f.rights': 'All rights reserved.', 'f.credit': 'Developed by', 'f.top': 'Top',
       'wa.text': 'Hello! I would like to talk to MR Construções.', 'wa.float.aria': 'Contact via WhatsApp',
-      'priv.back': 'Back to website', 'priv.kicker': 'Data Protection · GDPR', 'priv.title': 'Privacy Policy',
+      'priv.back': 'Back to website', 'priv.title': 'Privacy Policy',
       'priv.lead': 'This Privacy Policy explains how Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções) collects and processes personal data submitted through this website, in accordance with the General Data Protection Regulation (GDPR).',
       'priv.s1.title': 'Data Controller', 'priv.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., Tax ID (NIF/NIPC) 516590022, IMPIC License No. 113987, headquartered at Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Privacy contact: geral@marcoribeiroconstrucoes.pt.',
       'priv.s2.title': 'Purposes of Processing', 'priv.s2.body': 'Personal data collected through website forms are used exclusively to: (a) analyze and respond to quote and business inquiries; (b) evaluate and follow up on applications to join our teams in Portugal or Germany.',
@@ -186,7 +178,7 @@
       'priv.s7.title': 'Data Subject Rights', 'priv.s7.body': 'You may at any time exercise your rights of access, rectification, erasure, restriction, portability, objection and withdrawal of consent (without affecting the lawfulness of prior processing) by emailing geral@marcoribeiroconstrucoes.pt.',
       'priv.s8.title': 'Supervisory Authority', 'priv.s8.body': 'If you believe the processing of your data infringes the GDPR, you have the right to lodge a complaint with the Portuguese Data Protection Authority (CNPD) at www.cnpd.pt.',
       'priv.s9.title': 'Cookies and Local Storage', 'priv.s9.body': 'This website does not use third-party analytics, advertising or tracking cookies, and self-hosts its typography locally with zero requests to external font servers. Only browser local storage (localStorage) is used technically to remember the visitor’s selected language (PT, EN or DE).',
-      'terms.kicker': 'Legal Notice · Usage', 'terms.title': 'Terms & Conditions',
+      'terms.title': 'Terms & Conditions',
       'terms.lead': 'These Terms and Conditions govern access to and use of the institutional website of Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções), along with mandatory legal disclosures.',
       'terms.s1.title': 'Company identification', 'terms.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., trading as MR Construções, Tax ID (NIF/NIPC) 516590022, IMPIC Construction License No. 113987, registered office at Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Contact: +351 915 680 947 and geral@marcoribeiroconstrucoes.pt.',
       'terms.s2.title': 'Content and quote requests', 'terms.s2.body': 'All information, photography and video shown on this website are strictly informative and showcase MR Construções’ work. Submitting a quote inquiry does not constitute a binding offer or contract; all works are subject to technical evaluation, site inspection and written agreement.',
@@ -198,72 +190,68 @@
     },
     de: {
       'meta.home.title': 'MR Construções',
-      'meta.home.desc': 'MR Construções - Neubau und Sanierung von Wohnhäusern in Portugal; Schalungsbau in Deutschland. Mit Präzision bauen. Mit Haltung gestalten.',
-      'meta.germany.title': 'MR Construções',
-      'meta.germany.desc': 'Spezialisierte Schalungsbauteams in Deutschland: Dortmund, München, Berlin, Hamburg, Bremen und Düsseldorf.',
-      'meta.jobs.title': 'MR Construções',
-      'meta.jobs.desc': 'Karriereportal von MR Construções. Bewerben Sie sich für unsere Bauteams in Portugal oder Schalungsbauteams in Deutschland.',
+      'meta.home.desc': 'Wohnhausbau und Sanierung in Portugal, Schalungsbau in Deutschland. MR Construções, Vila Nova de Famalicão, IMPIC-Zulassung Nr. 113987.',
       'meta.privacy.title': 'MR Construções',
       'meta.privacy.desc': 'Datenschutzerklärung und Verarbeitung personenbezogener Daten von MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'meta.terms.title': 'MR Construções',
       'meta.terms.desc': 'Nutzungsbedingungen, rechtliche Hinweise und Streitbeilegung von MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.',
       'n.empresa': 'Unternehmen', 'n.servicos': 'Leistungen', 'n.projetos': 'Projekte', 'n.alemanha': 'Deutschland', 'n.emprego': 'Karriere', 'n.orcamento': 'Angebot',
       'burger': 'Menü öffnen', 'burger.x': 'Menü schließen', 'menu.aria': 'Hauptnavigation',
-      'h.tag': 'Mit Präzision bauen. Mit Haltung gestalten.', 'h.scroll': 'Scroll',
-      'e.title': 'Wir bauen mehr als Strukturen.', 'e.sub': 'Konstruktive Solidität und persönliche Begleitung vom ersten Schritt bis zur Übergabe.',
-      'e.body': 'Bauprojekte, ausgeführt mit Präzision, Nähe und Liebe zum Detail. Vom ersten Schritt bis zur Schlüsselübergabe - in Portugal und in Deutschland.',
-      'e.id1': 'Seit', 'e.id2': 'Tätig in', 'e.id2v': 'Portugal · Deutschland', 'e.id3': 'IMPIC-Zulassung', 'e.id4': 'Koordinaten',
-      'e.de': 'Unsere Arbeit in Deutschland entdecken',
-      'ba.aria': 'Vorher und Nachher vergleichen', 'ba.cap': 'Haussanierung · V. N. Famalicão',
-      's.title': 'Was wir tun.', 's.sub': 'Vom Neubau bis zur Komplettsanierung - präzise Ausführung in jeder Bauphase.',
+      'h.title': 'Wohnhäuser in Portugal. Schalungen in Deutschland.',
+      'h.tag': 'Mit Präzision bauen. Mit Haltung gestalten.',
+      'e.title': 'Wohnhausbau und Sanierung', 'e.sub': 'Wir begleiten den Bau vom ersten Schritt bis zur Schlüsselübergabe.',
+      'e.body': 'Unser Sitz ist in Vila Nova de Famalicão. In Portugal bauen und sanieren wir Wohnhäuser. In Deutschland arbeiten unsere Schalungsteams auf Stahlbetonbaustellen.',
+      'e.id1': 'Seit', 'e.id2': 'Tätig in', 'e.id2v': 'Portugal und Deutschland', 'e.id3': 'IMPIC-Zulassung',
+      'e.de': 'Unsere Arbeit in Deutschland',
+      'ba.aria': 'Vorher und Nachher vergleichen', 'ba.cap': 'Haussanierung in Vila Nova de Famalicão. Ziehen, um Vorher und Nachher zu sehen.',
+      's.title': 'Leistungen',
       's1.n': 'Neubau', 's1.d': 'Komplette Einfamilienhäuser, vom ersten Schritt bis zur Schlüsselübergabe.',
       's2.n': 'Sanierung und Umbau', 's2.d': 'Instandsetzung und Erneuerung bestehender Gebäude und Wohnhäuser.',
       's3.n': 'Rohbau und Hochbau', 's3.d': 'Stahlbetonbau und allgemeine Hochbauarbeiten.',
-      's4.n': 'Fassaden und Wärmedämmung', 's4.d': 'WDVS-Systeme (ETICS), Verkleidungen und Schutz der Gebäudehülle.',
-      's5.n': 'Ausbau und Beläge', 's5.d': 'Mauerwerk, Fliesenarbeiten, Malerarbeiten und ergänzende Ausbauarbeiten.',
+      's4.n': 'Fassaden und Wärmedämmung', 's4.d': 'WDVS (ETICS), Verkleidungen und Schutz der Gebäudehülle.',
+      's5.n': 'Ausbau und Beläge', 's5.d': 'Mauerwerk, Fliesenarbeiten, Malerarbeiten und ergänzende Arbeiten.',
       's6.n': 'Außenanlagen', 's6.d': 'Pools, Keramik- oder Natursteinbeläge und Gestaltung des Außenbereichs.',
-      'p.title': 'Arbeit, die bleibt.', 'p.sub': 'Eine Auswahl realisierter Projekte in Portugal und Deutschland.',
+      'p.title': 'Projekte in Portugal und Deutschland', 'p.sub': 'Seitlich ziehen, um mehr zu sehen. Foto antippen, um es zu vergrößern.',
       'p1.n': 'Fassadensanierung', 'p2.n': 'WDVS-Fassadendämmung (ETICS)', 'p3.n': 'Komplettsanierung eines Wohnhauses', 'p4.n': 'Sanierung einer Sanitäranlage', 'p5.n': 'Poolbau und Außenpflasterung', 'p6.n': 'Fassade und Wärmedämmung', 'p7.n': 'Ausbau und Beläge', 'p8.n': 'Außensanierung eines Wohnhauses', 'p9.n': 'Stahlbeton & Schalungsbau', 'p9.m': 'Deutschland',
-      'p.more': 'Jedes Projekt spiegelt denselben Anspruch an bauliche Präzision und Detailtreue wider - in Portugal und in Deutschland.', 'p.close': 'Schließen', 'p.lb.aria': 'Vergrößerte Aufnahme', 'p.prev': 'Vorheriges Projekt', 'p.next': 'Nächstes Projekt',
-      'c.title': 'Fordern Sie Ihr Angebot an.', 'c.lead': 'Sprechen Sie mit uns über Ihr Bau- oder Sanierungsprojekt in Portugal.',
+      'p.close': 'Schließen', 'p.lb.aria': 'Vergrößerte Aufnahme', 'p.prev': 'Vorheriges Projekt', 'p.next': 'Nächstes Projekt',
+      'c.title': 'Fordern Sie Ihr Angebot an', 'c.lead': 'Sagen Sie uns, wo die Baustelle liegt und was gemacht werden soll.',
       'c.tel': 'Telefon', 'c.mail': 'E-Mail', 'c.loc': 'Standort', 'c.soc': 'Soziale Medien', 'c.addr': 'Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal', 'c.wa': 'WhatsApp',
-      'c.fk': 'Angebotsanfrage', 'c.place': 'Bauort', 'c.subj': 'Art der Maßnahme',
+      'c.place': 'Bauort', 'c.subj': 'Art der Maßnahme',
       'c.s1': 'Neubau', 'c.s2': 'Sanierung und Umbau', 'c.s3': 'Fassaden und Wärmedämmung', 'c.s5': 'Sonstiges',
       'c.msg': 'Projektbeschreibung', 'c.send': 'Angebot anfragen', 'c.ok': 'Anfrage gesendet. Wir melden uns in Kürze.',
-      'de.kicker': 'Deutschland · Schalungsbau',
-      'd1.title': 'Über Grenzen hinweg.', 'd1.lead': 'Schalungsbau in Deutschland. Spezialisierte Teams, eingebunden in Stahlbetonbauprojekte unterschiedlicher Größe und technischer Anforderungen.',
+      'd1.title': 'Schalungsteams für Baustellen in Deutschland', 'd1.lead': 'Unsere Teams arbeiten auf Stahlbetonbaustellen unterschiedlicher Größe und technischer Anforderung.',
       'd1.1': 'Schalungsbau', 'd1.2': 'Schalungsarbeiten auf der Baustelle', 'd1.3': 'Stahlbetonkonstruktionen', 'd1.4': 'Leistungen für Unternehmen und Partner der Branche',
-      'd2.title': 'Eine Präsenz, die baut.', 'd2.lead': 'Operative Erfahrung, Baustellenkoordination und reibungslose Integration in Projektteams für präzise Stahlbetonarbeiten.',
-      'de.map.title': 'Unsere Einsatzgebiete.', 'de.map.desc': 'Flexible Teams im Einsatz in zentralen Bauregionen Deutschlands - angepasst an die Anforderungen jedes Projekts.',
-      'de.gal.title': 'Im Einsatz in Deutschland.', 'de.gal.sub': 'Reale Einblicke unserer Teams auf Stahlbeton- und Schalungsbaustellen.',
-      'de.gal.p1': 'Wandschalung', 'de.gal.p2': 'Großprojekt im Hochbau', 'de.gal.p3': 'Stahlbetonkonstruktionen', 'de.gal.p4': 'MR-Team im Einsatz', 'de.gal.p5': 'Stahlbeton-Baustelle', 'de.gal.more': 'Teams bereit für den Einsatz in Projekten in ganz Deutschland.',
+      'd2.title': 'Was wir auf der Baustelle machen', 'd2.lead': 'Wir schalen, koordinieren die Arbeit auf der Baustelle und verstärken vorhandene Teams.',
+      'de.map.title': 'Wo wir in Deutschland arbeiten', 'de.map.desc': 'Wir arbeiten in diesen sechs Städten und können Projekte im ganzen Land unterstützen.',
+      'de.gal.title': 'Unsere Teams auf der Baustelle', 'de.gal.sub': 'Fotos und Videos von Schalungs- und Stahlbetonbaustellen in Deutschland.',
+      'de.gal.p1': 'Wandschalung', 'de.gal.p2': 'Großprojekt im Hochbau', 'de.gal.p3': 'Stahlbetonkonstruktionen', 'de.gal.p4': 'MR-Team im Einsatz', 'de.gal.p5': 'Stahlbetonbaustelle',
       'city.dortmund': 'Dortmund', 'city.munich': 'München', 'city.berlin': 'Berlin', 'city.hamburg': 'Hamburg', 'city.bremen': 'Bremen', 'city.dusseldorf': 'Düsseldorf',
-      'reg.nrw': 'Nordrhein-Westfalen', 'reg.bavaria': 'Bayern', 'reg.berlin': 'Berlin', 'reg.hamburg': 'Hamburg', 'reg.bremen': 'Bremen',
-      'de.b2b.kicker': 'Für Unternehmen & Partner', 'd1.b2b': 'Benötigen Sie ein Schalungsteam?', 'de.b2b.desc': 'Wir bieten Schalungsbauleistungen für Bauunternehmen und Partner in Deutschland. Sprechen Sie mit uns über Ihr Projekt.',
-      'd1.b2bl': 'Kontakt für Partnerschaften', 'de.b2b.email': 'E-Mail senden', 'b2b.subj': 'Partnerschaft - Schalungsbau in Deutschland',
+      'reg.nrw': 'Nordrhein-Westfalen', 'reg.bavaria': 'Bayern',
+      'd1.b2b': 'Benötigen Sie ein Schalungsteam?', 'de.b2b.desc': 'Wir arbeiten mit Bauunternehmen in Deutschland. Nennen Sie uns Stadt, Termine und Art des Projekts.',
+      'd1.b2bl': 'Team anfragen', 'de.b2b.email': 'E-Mail senden', 'b2b.subj': 'Partnerschaft - Schalungsbau in Deutschland',
       'wa.b2b.text': 'Hallo! Ich vertrete ein Unternehmen und möchte über Schalungsbauleistungen in Deutschland sprechen.',
-      'de.jobs.link': 'Karriereportal',
-      'j.kicker': 'Karriere · Rekrutierung', 'o.title': 'Baue deine Zukunft mit uns.', 'j.lead': 'Wir suchen engagierte Fachkräfte für unsere Bauteams in Portugal sowie für unsere Schalungsbauteams in Deutschland.',
-      'j.sk.aria': 'Geschätzte Soft Skills auf der Baustelle', 'j.sk.kicker': 'Was wir schätzen', 'j.sk.list': 'Geschätzte Soft Skills', 'j.scroll.aria': 'Zum Bewerbungsformular scrollen',
-      'j.sk1.t': 'Präzision im Detail', 'j.sk1.d': 'Sorgfalt bei jedem Maß, jeder Ausrichtung und jedem Finish - unser Anspruch auf jeder Baustelle.',
-      'j.sk2.t': 'Teamgeist auf der Baustelle', 'j.sk2.d': 'Koordination, Zusammenhalt und täglicher Respekt - kein Bauwerk entsteht allein.',
-      'j.sk3.t': 'Verlässlichkeit & Pünktlichkeit', 'j.sk3.d': 'Zuverlässigkeit, Verbindlichkeit und volle Verantwortung für die übernommene Arbeit.',
-      'j.sk4.t': 'Sicherheit & Struktur', 'j.sk4.d': 'Ordnung am Arbeitsplatz, methodisches Vorgehen und ständige Achtsamkeit im Team.',
-      'j.sk5.t': 'Eigeninitiative vor Ort', 'j.sk5.d': 'Selbstständiges Handeln auf der Baustelle und pragmatische Lösungen im richtigen Moment.',
-      'j.sk6.t': 'Wille zur Weiterentwicklung', 'j.sk6.d': 'Offenheit für neue Techniken und gemeinsame Entwicklung in Portugal und Deutschland.',
-      'j.side.desc': 'Auch ohne ausgeschriebene Stelle prüfen wir jede Initiativbewerbung für kommende Projekte.',
-      'a.kicker': 'Bewerbung', 'a.title': 'Werde Teil des Teams.',
+      'de.jobs.link': 'Karriere',
+      'o.title': 'Arbeiten Sie mit uns in Portugal oder Deutschland', 'j.lead': 'Wir suchen Fachkräfte für unsere Bauteams in Portugal und unsere Schalungsteams in Deutschland.',
+      'j.sk.aria': 'Geschätzte Soft Skills auf der Baustelle', 'j.sk.kicker': 'Was wir schätzen', 'j.sk.list': 'Geschätzte Soft Skills',
+      'j.sk1.t': 'Präzision im Detail', 'j.sk1.d': 'Maße, Ausrichtung und Oberflächen prüfen, bevor es weitergeht.',
+      'j.sk2.t': 'Teamgeist auf der Baustelle', 'j.sk2.d': 'Sich täglich abstimmen und sich auf der Baustelle gegenseitig helfen.',
+      'j.sk3.t': 'Verlässlichkeit & Pünktlichkeit', 'j.sk3.d': 'Pünktlich da sein und für die eigene Arbeit einstehen.',
+      'j.sk4.t': 'Sicherheit & Struktur', 'j.sk4.d': 'Eine geordnete Baustelle und Rücksicht auf das ganze Team.',
+      'j.sk5.t': 'Eigeninitiative vor Ort', 'j.sk5.d': 'Probleme früh erkennen und vor Ort lösen.',
+      'j.sk6.t': 'Wille zur Weiterentwicklung', 'j.sk6.d': 'Bereit, neue Techniken zu lernen.',
+      'j.side.desc': 'Wir prüfen jede Bewerbung, auch wenn keine Stelle offen ist.',
+      'a.title': 'Senden Sie Ihre Bewerbung',
       'a.name': 'Name', 'a.phone': 'Telefon / WhatsApp', 'a.spec': 'Fachgebiet / Beruf', 'a.res': 'Wohnort',
       'a.exp': 'Jahre Berufserfahrung', 'a.exp.1': 'Unter 1 Jahr', 'a.exp.2': '1-3 Jahre', 'a.exp.3': '3-5 Jahre', 'a.exp.4': '5-10 Jahre', 'a.exp.5': '10+ Jahre',
-      'a.av': 'Verfügbar ab', 'a.av.1': 'Sofort', 'a.av.2': 'Innerhalb 1 Monats', 'a.av.3': 'Mehr als 1 Monat',
+      'a.av': 'Verfügbarkeit', 'a.av.1': 'Sofort', 'a.av.2': 'Innerhalb eines Monats', 'a.av.3': 'Mehr als 1 Monat',
       'a.mk': 'Gewünschter Markt', 'a.mk.1': 'Portugal', 'a.mk.2': 'Deutschland', 'a.mk.3': 'Egal', 'a.sel': 'Auswählen',
       'a.deexp': 'Bereits in Deutschland gearbeitet?', 'a.yes': 'Ja', 'a.no': 'Nein', 'a.notes': 'Hinweise / Erfahrung (optional)',
       'a.c1': 'Wir verwenden Ihre Angaben ausschließlich zur Beantwortung dieser Anfrage gemäß unserer', 'a.c2': '.', 'a.send': 'Bewerbung senden', 'a.sending': 'Wird gesendet…',
       'a.ok': 'Bewerbung gesendet. Wir melden uns in Kürze.', 'a.err': 'Senden nicht möglich. Bitte WhatsApp oder geral@marcoribeiroconstrucoes.pt nutzen.',
-      'a.val': 'Bitte füllen Sie alle Pflichtfelder aus.', 'a.mail': 'Formular-Endpunkt noch nicht konfiguriert: Ihr E-Mail-Programm wird geöffnet.',
+      'a.val': 'Bitte füllen Sie alle Pflichtfelder aus.', 'a.mail': 'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Nachricht. Sie müssen sie nur noch senden.',
       'f.nav': 'Navigation', 'f.ct': 'Kontakt', 'f.legal': 'Rechtliche Angaben', 'f.seat': 'Sitz: Rua do Casino n.º 94 E, 4765-063 Bairro, V. N. Famalicão', 'f.priv': 'Datenschutzerklärung', 'f.terms': 'Nutzungsbedingungen & Impressum', 'f.compl': 'Elektronisches Beschwerdebuch', 'f.rights': 'Alle Rechte vorbehalten.', 'f.credit': 'Entwickelt von', 'f.top': 'Oben',
       'wa.text': 'Hallo! Ich möchte mit MR Construções sprechen.', 'wa.float.aria': 'Über WhatsApp kontaktieren',
-      'priv.back': 'Zurück zur Website', 'priv.kicker': 'Datenschutz · DSGVO', 'priv.title': 'Datenschutzerklärung',
+      'priv.back': 'Zurück zur Website', 'priv.title': 'Datenschutzerklärung',
       'priv.lead': 'Diese Datenschutzerklärung erläutert, wie die Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções) personenbezogene Daten über diese Website gemäß der Datenschutz-Grundverordnung (DSGVO) erhebt und verarbeitet.',
       'priv.s1.title': 'Verantwortlicher', 'priv.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., Steuernummer (NIF/NIPC) 516590022, IMPIC-Zulassung Nr. 113987, mit Sitz in der Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Kontakt für Datenschutzfragen: geral@marcoribeiroconstrucoes.pt.',
       'priv.s2.title': 'Zwecke der Verarbeitung', 'priv.s2.body': 'Die über die Formulare dieser Website erhobenen personenbezogenen Daten dienen ausschließlich: (a) der Bearbeitung und Beantwortung von Angebots- und Geschäftsanfragen; (b) der Prüfung und Bearbeitung von Bewerbungen für unsere Teams in Portugal oder Deutschland.',
@@ -274,7 +262,7 @@
       'priv.s7.title': 'Rechte der betroffenen Personen', 'priv.s7.body': 'Sie können jederzeit Ihre Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch sowie Widerruf der Einwilligung (ohne die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung zu berühren) per E-Mail an geral@marcoribeiroconstrucoes.pt ausüben.',
       'priv.s8.title': 'Aufsichtsbehörde', 'priv.s8.body': 'Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstößt, haben Sie das Recht auf Beschwerde bei der portugiesischen Datenschutzbehörde (CNPD) unter www.cnpd.pt.',
       'priv.s9.title': 'Cookies und lokale Speicherung', 'priv.s9.body': 'Diese Website verwendet keine Analyse-, Statistik-, Werbe- oder Tracking-Cookies von Drittanbietern und hostet ihre Schriftarten lokal ohne Verbindung zu externen Schriftservern. Es wird lediglich technisch der lokale Browser-Speicher (localStorage) genutzt, um Ihre Sprachauswahl (PT, EN oder DE) zu speichern.',
-      'terms.kicker': 'Impressum · Nutzung', 'terms.title': 'Nutzungsbedingungen & Impressum',
+      'terms.title': 'Nutzungsbedingungen & Impressum',
       'terms.lead': 'Diese Nutzungsbedingungen regeln den Zugang und die Nutzung der Website der Marco Paulo Ribeiro Unipessoal, Lda. (MR Construções) sowie die gesetzlichen Pflichtangaben.',
       'terms.s1.title': 'Unternehmensangaben', 'terms.s1.body': 'Marco Paulo Ribeiro Unipessoal, Lda., Geschäftsbezeichnung MR Construções, Steuernummer (NIF/NIPC) 516590022, IMPIC-Bauzulassung Nr. 113987, Sitz: Rua do Casino n.º 94 E, 4765-063 Bairro, Vila Nova de Famalicão, Portugal. Kontakt: +351 915 680 947 und geral@marcoribeiroconstrucoes.pt.',
       'terms.s2.title': 'Inhalte und Angebotsanfragen', 'terms.s2.body': 'Alle Texte, Fotos und Videos auf dieser Website dienen ausschließlich Informations- und Referenzzwecken. Das Absenden einer Anfrage stellt kein verbindliches Angebot und keinen Vertragsschluss dar; Bauleistungen bedürfen stets einer technischen Prüfung und schriftlichen Vereinbarung.',
@@ -285,7 +273,6 @@
       'terms.s7.title': 'Anwendbares Recht und Änderungen', 'terms.s7.body': 'Diese Bedingungen unterliegen portugiesischem Recht. MR Construções behält sich vor, dieses Dokument bei Bedarf anzupassen; Änderungen gelten ab Veröffentlichung auf dieser Seite.'
     }
   };
-
   var CITY_COORDS = {
     dortmund: '51.51° N · 7.46° E',
     munich: '48.14° N · 11.58° E',
@@ -304,27 +291,19 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
   var t = function (k) { return (T[lang] && T[lang][k]) || T.pt[k] || ''; };
 
-  root.classList.remove('no-js'); root.classList.add('js');
-
   /* ------------------------------ Comparador Antes / Depois (arrasto fluido com inércia) ------------------------------ */
   $$('[data-ba]').forEach(function (box) {
     var range = $('.ba-range', box);
     if (!range) return;
     var cur = parseFloat(range.value) || 50;
     var target = cur;
-    var raf = 0, demoRaf = 0, demoTimer = 0;
-    var userMoved = false;
+    var raf = 0;
     var dragging = false;
     var pid = null, sx = 0, sy = 0, locked = null;
 
     function setPos(p) {
       box.style.setProperty('--pos', p.toFixed(3) + '%');
       range.value = p.toFixed(1);
-    }
-    function stopDemo() {
-      userMoved = true;
-      if (demoTimer) { clearTimeout(demoTimer); demoTimer = 0; }
-      if (demoRaf) { cancelAnimationFrame(demoRaf); demoRaf = 0; }
     }
     function tick() {
       raf = 0;
@@ -334,7 +313,6 @@
       setPos(cur);
     }
     function moveTo(pct) {
-      stopDemo();
       target = Math.max(2, Math.min(98, pct));
       if (reduce) { cur = target; setPos(cur); return; }
       if (!raf) raf = requestAnimationFrame(tick);
@@ -343,24 +321,6 @@
       var r = box.getBoundingClientRect();
       return r.width ? ((clientX - r.left) / r.width) * 100 : 50;
     }
-
-    box._playBaDemo = function () {
-      if (userMoved || reduce || demoRaf || demoTimer) return;
-      demoTimer = setTimeout(function () {
-        if (userMoved) return;
-        var start = 0, dur = 1450;
-        function sway(ts) {
-          if (userMoved) { demoRaf = 0; return; }
-          if (!start) start = ts;
-          var p = Math.min(1, (ts - start) / dur);
-          cur = target = 50 - Math.sin(p * Math.PI * 2) * 7 * Math.sin(p * Math.PI);
-          setPos(cur);
-          if (p < 1) demoRaf = requestAnimationFrame(sway);
-          else { cur = target = 50; setPos(50); demoRaf = 0; }
-        }
-        demoRaf = requestAnimationFrame(sway);
-      }, 180);
-    };
 
     box.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -404,9 +364,9 @@
   });
 
   /* ------------------------------ Carrossel contínuo de projetos (auto + rato + dedo + trackpad) ------------------------------ */
-  var wall = $('[data-prj-wall]');
+  var walls = $$('[data-prj-wall]');
   var wallDragged = false;
-  if (wall) {
+  walls.forEach(function (wall) {
     var rowStates = [];
     var wallVisible = true;
 
@@ -560,7 +520,7 @@
       }, { rootMargin: '140px 0px' });
       wallIo.observe(wall);
     }
-  }
+  });
 
   /* ------------------------------ Ponte com o Mapa 3D/2D (React Three Fiber) ------------------------------ */
   var cityBtns = $$('[data-city]');
@@ -583,6 +543,23 @@
   window.addEventListener('mr:map-city', function (e) {
     if (e && e.detail) setCity(e.detail, true);
   });
+
+  /* O mapa pesa ~280 KB: só carrega quando a secção se aproxima do ecrã */
+  var mapRoot = $('#germany-map-root');
+  if (mapRoot) {
+    var loadMap = function () {
+      var s = doc.createElement('script');
+      s.src = 'js/germany-map.js';
+      s.onerror = function () { mapRoot.parentNode.hidden = true; };
+      doc.head.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) {
+      var mapIo = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { mapIo.disconnect(); loadMap(); }
+      }, { rootMargin: '900px 0px' });
+      mapIo.observe(mapRoot.parentNode);
+    } else loadMap();
+  }
 
   /* ------------------------------ i18n ------------------------------ */
   var metaDesc = $('meta[name="description"]');
@@ -633,129 +610,27 @@
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
 
-  /* ------------------------------ Revelação ------------------------------ */
-  var revealEls = $$('.rv, .clip');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
-
-  /* ------------------------------ Scroll: nav, parallax, spy ------------------------------ */
-  var nav = $('.nav'), heroImg = $('.hero-img');
-  var frames = $$('.frame[data-par]');
-  var openPano = $('.pano[data-scroll-open]');
-  var openTarget = 1, openCur = 1, openRaf = 0;
-  var scrubItems = $$('.ba.clip, .svc').map(function (el) {
-    return { el: el, box: el.classList.contains('svc') ? ($('.frame', el) || el) : el, cur: 0, dst: 0, demoed: false };
-  });
-  var scrubRaf = 0;
-  var secs = $$('main section[id]');
+  /* ------------------------------ Scroll: cabeçalho e secção ativa ------------------------------ */
+  var nav = $('.nav');
+  var secs = $$('main > section[id]');
   var links = $$('[data-sec]');
   var ticking = false;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function stepScrubs() {
-    scrubRaf = 0;
-    var active = false;
-    scrubItems.forEach(function (it) {
-      it.cur += (it.dst - it.cur) * 0.14;
-      if (Math.abs(it.dst - it.cur) < 0.001) it.cur = it.dst;
-      else active = true;
-      it.el.style.setProperty('--reveal', it.cur.toFixed(4));
-      if (!it.demoed && it.cur >= 0.96 && it.el._playBaDemo) {
-        it.demoed = true;
-        it.el._playBaDemo();
-      }
-    });
-    if (active) scrubRaf = requestAnimationFrame(stepScrubs);
-  }
-  function syncScrubs(immediate) {
-    if (!scrubItems.length) return;
-    var vh = window.innerHeight;
-    var startTop = vh * 0.94;
-    var endTop = vh * 0.26;
-    var span = Math.max(220, startTop - endTop);
-    scrubItems.forEach(function (it) {
-      if (reduce) {
-        it.cur = it.dst = 1;
-        it.el.style.setProperty('--reveal', '1');
-        return;
-      }
-      var r = it.box.getBoundingClientRect();
-      var p = clamp((startTop - r.top) / span, 0, 1);
-      it.dst = 1 - Math.pow(1 - p, 1.35);
-      if (immediate) {
-        it.cur = it.dst;
-        it.el.style.setProperty('--reveal', it.cur.toFixed(4));
-      }
-    });
-    if (!immediate && !reduce && !scrubRaf) scrubRaf = requestAnimationFrame(stepScrubs);
-  }
-  if (scrubItems.length) syncScrubs(true);
-  function stepOpenPano() {
-    openRaf = 0;
-    if (!openPano) return;
-    openCur += (openTarget - openCur) * 0.14;
-    if (Math.abs(openTarget - openCur) < 0.001) openCur = openTarget;
-    else openRaf = requestAnimationFrame(stepOpenPano);
-    openPano.style.setProperty('--open', openCur.toFixed(4));
-  }
-  function syncOpenPano(immediate) {
-    if (!openPano) return;
-    if (reduce) { openPano.style.setProperty('--open', '1'); return; }
-    var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
-    var r = openPano.getBoundingClientRect();
-    var docTop = r.top + y;
-    var travel = Math.max(220, Math.min(vh * 0.58, docTop - vh * 0.14));
-    var p = clamp(y / travel, 0, 1);
-    openTarget = p * p * (3 - 2 * p);
-    if (immediate) {
-      openCur = openTarget;
-      openPano.style.setProperty('--open', openCur.toFixed(4));
-    } else if (!openRaf) {
-      openRaf = requestAnimationFrame(stepOpenPano);
-    }
-  }
-  if (openPano) syncOpenPano(true);
-
   function frame() {
     ticking = false;
-    var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
-    if (nav) nav.classList.toggle('solid', page !== 'home' || y > 60);
-
-    if (heroImg && !reduce && y < vh * 1.2) {
-      heroImg.style.setProperty('--hy', (y * 0.22).toFixed(1) + 'px');
-    }
-    if (!reduce) {
-      syncOpenPano(false);
-      syncScrubs(false);
-      frames.forEach(function (f) {
-        var r = f.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) return;
-        var v = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
-        f.style.setProperty('--r', clamp(v, -1, 1).toFixed(3));
-      });
-    }
-
-    if (links.length && secs.length) {
-      var cur = secs[0].id;
-      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= vh * 0.42) cur = s.id; });
-      links.forEach(function (a) {
-        if (a.getAttribute('data-sec') === cur) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    }
+    if (nav) nav.classList.toggle('solid', page !== 'home' || window.scrollY > 60);
+    if (!links.length || !secs.length) return;
+    var cur = secs[0].id;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= window.innerHeight * 0.42) cur = s.id; });
+    links.forEach(function (a) {
+      if (a.getAttribute('data-sec') === cur) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req);
   frame();
-
-  /* Entrada do hero */
-  window.addEventListener('load', function () { requestAnimationFrame(function () { root.classList.add('ready'); }); });
-  setTimeout(function () { root.classList.add('ready'); }, 1200);
 
   /* ------------------------------ Vídeos em obra (reprodução inteligente no viewport) ------------------------------ */
   var autoVids = $$('video[data-auto-video]');
@@ -783,15 +658,19 @@
       lbImg.style.removeProperty('height');
     }
     clearLbImgDims();
-    var seen = {};
-    var projects = $$('a.prj-card:not(.prj-clone), a.de-photo-card:not(.prj-clone)').filter(function (el) {
-      var id = el.getAttribute('data-idx');
-      if (seen[id]) return false;
-      seen[id] = true;
-      return true;
-    }).sort(function (a, b) {
-      return Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx'));
-    });
+    var projects = [];
+    /* Cada galeria tem a sua sequência: data-idx só é único dentro dela */
+    function photosOf(wall) {
+      var seen = {};
+      return $$('a.prj-card:not(.prj-clone)', wall).filter(function (el) {
+        var id = el.getAttribute('data-idx');
+        if (seen[id]) return false;
+        seen[id] = true;
+        return true;
+      }).sort(function (a, b) {
+        return Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx'));
+      });
+    }
     var lbIdx = 0;
 
     function renderLb(i) {
@@ -807,21 +686,22 @@
       if (lbCount) lbCount.textContent = String(lbIdx + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0');
     }
 
-    function openCard(card) {
+    function openCard(card, wall) {
+      projects = photosOf(wall);
       renderLb(Number(card.getAttribute('data-idx')) || 0);
       lb.showModal();
       body.classList.add('dlg-open');
     }
 
-    if (wall) {
+    walls.forEach(function (wall) {
       wall.addEventListener('click', function (e) {
         var card = e.target.closest('a.prj-card');
         if (!card) return;
         e.preventDefault();
         if (wallDragged) return;
-        openCard(card);
+        openCard(card, wall);
       });
-    }
+    });
 
     var prevBtn = $('[data-lb-prev]', lb), nextBtn = $('[data-lb-next]', lb), closeBtn = $('[data-lb-close]', lb);
     if (prevBtn) prevBtn.addEventListener('click', function (e) { e.stopPropagation(); renderLb(lbIdx - 1); });
@@ -898,7 +778,12 @@
       });
     });
 
+    /* Estado inicial sem animação: a altura não pode mudar depois de o browser saltar para uma âncora */
+    var skBodies = $$('.sk-row-body', skillsStage);
+    skBodies.forEach(function (el) { el.style.transition = 'none'; });
     setSkill(isMobileSkills() ? -1 : 0);
+    void skillsStage.offsetHeight;
+    skBodies.forEach(function (el) { el.style.transition = ''; });
   }
 
   /* ------------------------------ Submissão genérica (Formspree + fallback) ------------------------------ */
