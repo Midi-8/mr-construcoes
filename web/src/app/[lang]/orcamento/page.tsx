@@ -3,7 +3,7 @@ import { Field, formLabels, PrivacyNote } from '@/components/fields';
 import { Form } from '@/components/Form';
 import { Opener } from '@/components/ui';
 import { translate, type Lang } from '@/lib/i18n';
-import { EMAIL, EMAIL_2, FACEBOOK, INSTAGRAM, pageMeta, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
+import { EMAIL, EMAIL_2, FACEBOOK, INSTAGRAM, MAPS, pageMeta, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: Lang }> };
 
@@ -35,7 +35,7 @@ export default async function Orcamento({ params }: Props) {
             <div><dt>{t('c.tel')}</dt><dd><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a><a href={whatsapp(t('wa.text'))} {...out}>{t('c.wa')}</a></dd></div>
             <div><dt>{t('c.mail')}</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a></dd></div>
             <div><dt>{t('c.soc')}</dt><dd><a href={INSTAGRAM} {...out}>Instagram</a><a href={FACEBOOK} {...out}>Facebook</a></dd></div>
-            <div><dt>{t('c.loc')}</dt><dd><address>{t('c.addr')}</address></dd></div>
+            <div><dt>{t('c.loc')}</dt><dd><address><a href={MAPS} {...out}>{t('c.addr')}</a></address></dd></div>
           </dl>
         }
       >
