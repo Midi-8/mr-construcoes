@@ -41,13 +41,18 @@ const company = {
   sameAs: [INSTAGRAM, FACEBOOK]
 };
 
+const EXT_CLEANUP = `(function(){var R=/^(bis_|__processed_)/;function c(e){if(!e||!e.attributes)return;for(var i=e.attributes.length-1;i>=0;i--){var n=e.attributes[i].name;if(R.test(n))e.removeAttribute(n)}}function s(){c(document.documentElement);c(document.body);var a=document.querySelectorAll('[bis_skin_checked],[bis_register]');for(var i=0;i<a.length;i++)c(a[i])}s();var m=new MutationObserver(function(l){for(var i=0;i<l.length;i++){var x=l[i];if(x.type==='attributes'&&x.attributeName&&R.test(x.attributeName))x.target.removeAttribute(x.attributeName);else if(x.type==='childList'){for(var j=0;j<x.addedNodes.length;j++){var d=x.addedNodes[j];if(d.nodeType===1){c(d);if(d.querySelectorAll){var q=d.querySelectorAll('[bis_skin_checked],[bis_register]');for(var k=0;k<q.length;k++)c(q[k])}}}}}});m.observe(document.documentElement,{attributes:true,childList:true,subtree:true});document.addEventListener('DOMContentLoaded',s,{once:true});window.addEventListener('load',function(){setTimeout(function(){m.disconnect()},2500)},{once:true})})();`;
+
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const t = translate(lang);
   const names = { ...Object.fromEntries(MENU.map((m) => [m.page, t(m.label)])), privacidade: t('f.priv'), termos: t('f.terms') };
   return (
-    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={sans.variable}>
-      <body>
+    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: EXT_CLEANUP }} />
+      </head>
+      <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(company) }} />
         <Header lang={lang} menu={MENU.map((m) => ({ page: m.page, label: t(m.label) }))} open={t('burger')} close={t('burger.x')} nav={t('menu.aria')} />
         {children}
