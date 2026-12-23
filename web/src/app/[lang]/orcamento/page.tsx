@@ -32,7 +32,7 @@ export default async function Orcamento({ params }: Props) {
         lead={t('c.lead')}
         actions={
           <dl className="contacts">
-            <div><dt>{t('c.tel')}</dt><dd><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a><a href={whatsapp(t('wa.text'))} {...out}>{t('c.wa')}</a></dd></div>
+            <div><dt>{t('c.tel')}</dt><dd><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a><a href={whatsapp(t('wa.orc.text'))} {...out}>{t('c.wa')}</a></dd></div>
             <div><dt>{t('c.mail')}</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a></dd></div>
             <div><dt>{t('c.soc')}</dt><dd><a href={INSTAGRAM} {...out}>Instagram</a><a href={FACEBOOK} {...out}>Facebook</a></dd></div>
             <div><dt>{t('c.loc')}</dt><dd><address><a href={MAPS} {...out}>{t('c.addr')}</a></address></dd></div>

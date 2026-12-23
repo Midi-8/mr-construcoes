@@ -29,12 +29,11 @@ export default async function Empresa({ params }: Props) {
   const { props: tall } = getImageProps({ src: coverTall, alt: '', sizes: '100vw' });
   const services = (['1', '2', '3', '4', '5', '6'] as const).map((n) => [t(`s${n}.n`), t(`s${n}.d`)]);
   const works = {
-    stone: { src: stone, name: t('p1.n'), place: 'Vila Nova de Famalicão, Portugal', desc: t('p1.d'), scope: t('p1.s') },
-    pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão, Portugal', desc: t('p5.d'), scope: t('p5.s') },
-    white: { src: white, name: t('p2.n'), place: 'Santo Tirso, Portugal', desc: t('p2.d'), scope: t('p2.s') },
-    bath: { src: bathMarble, name: t('p4.n'), place: 'Porto, Portugal', desc: t('p4.d'), scope: t('p4.s') },
-    facade: { src: facade, name: t('p6.n'), place: 'Portugal', desc: t('p6.d'), scope: t('p6.s') },
-    house: { src: house, name: t('p8.n'), place: 'Vila Nova de Famalicão, Portugal', desc: t('p8.d'), scope: t('p8.s') }
+    stone: { src: stone, name: t('p1.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '490 m²', desc: t('p1.d'), scope: t('p1.s') },
+    white: { src: white, name: t('p2.n'), place: 'Santo Tirso', category: t('s4.n'), year: '2025', area: '190 m²', desc: t('p2.d'), scope: t('p2.s') },
+    house: { src: house, name: t('p3.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '205 m²', desc: t('p3.d'), scope: t('p3.s') },
+    bath: { src: bathMarble, name: t('p4.n'), place: 'Porto', category: t('p.cat.rehab'), year: '2026', area: '12 m²', desc: t('p4.d'), scope: t('p4.s') },
+    pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.ext'), year: '2025', area: '84 m²', desc: t('p5.d'), scope: t('p5.s') }
   };
 
   return (
@@ -48,6 +47,7 @@ export default async function Empresa({ params }: Props) {
         </div>
         <div className="cover-text">
           <Title as="h1" enter>{t('h.title')}</Title>
+          <p className="cover-sub">{t('h.sub')}</p>
           <Link className="btn btn--bright" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
         </div>
       </section>
@@ -65,9 +65,9 @@ export default async function Empresa({ params }: Props) {
           <p className="lead">{t('ab.lead')}</p>
           <div className="cols"><p>{t('ab.p1')}</p><p>{t('ab.p2')}</p></div>
           <dl className="facts">
-            <div><dt>{t('e.id1')}</dt><dd>2021</dd></div>
-            <div><dt>{t('e.id3')}</dt><dd>113987</dd></div>
+            <div><dt>{t('e.id1')}</dt><dd>{t('e.id1v')}</dd></div>
             <div><dt>{t('e.id2')}</dt><dd>{t('e.id2v')}</dd></div>
+            <div><dt>{t('e.id4')}</dt><dd>+100</dd></div>
           </dl>
           <Link className="link a-alemanha" href={href(lang, 'alemanha')}>{t('e.de')}</Link>
         </div>
@@ -95,22 +95,26 @@ export default async function Empresa({ params }: Props) {
             location: t('p.loc'),
             sectorLabel: t('p.sector.l'),
             sector: t('p.sector.v'),
-            workLabel: t('p.type.l'),
+            categoryLabel: t('p.cat.l'),
             scopeLabel: t('p.scope.l'),
-            stageLabel: t('p.stage.l'),
-            stage: t('p.stage.v')
+            yearLabel: t('p.year.l'),
+            areaLabel: t('p.area.l')
           }}
           rows={[
-            [works.stone, works.pool, works.white, works.bath, works.facade, works.house],
-            [works.house, works.bath, works.facade, works.white, works.stone, works.pool]
+            [works.stone, works.white, works.house, works.bath, works.pool],
+            [works.house, works.pool, works.stone, works.bath, works.white]
           ]}
         />
       </section>
 
-      <section className="cta a-orcamento">
-        <Title>{t('c.title')}</Title>
-        <p className="lead">{t('c.lead')}</p>
-        <Link className="btn btn--bright" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
+      <section className="cta cta--strip a-orcamento">
+        <div className="cta-copy">
+          <Title>{t('c.title')}</Title>
+          <p>{t('c.lead')}</p>
+        </div>
+        <div className="btns">
+          <Link className="btn btn--bright" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
+        </div>
       </section>
     </main>
   );

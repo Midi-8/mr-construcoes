@@ -7,6 +7,9 @@ export type Work = {
   src: StaticImageData;
   name: string;
   place: string;
+  category: string;
+  year: string;
+  area: string;
   desc: string;
   scope: string;
 };
@@ -19,10 +22,10 @@ type Labels = {
   location: string;
   sectorLabel: string;
   sector: string;
-  workLabel: string;
+  categoryLabel: string;
   scopeLabel: string;
-  stageLabel: string;
-  stage: string;
+  yearLabel: string;
+  areaLabel: string;
 };
 
 /** Faixa contínua: anda sozinha, para com o rato ou o teclado em cima, arrasta-se com rato, dedo ou trackpad. */
@@ -262,11 +265,12 @@ export function Works({ rows, labels }: { rows: [Work[], Work[]]; labels: Labels
                 <div className="lb-cols">
                   <p className="lb-desc">{current.desc}</p>
                   <dl className="lb-meta">
-                    <div><dt>{labels.location}:</dt> <dd>{current.place}</dd></div>
                     <div><dt>{labels.sectorLabel}:</dt> <dd>{labels.sector}</dd></div>
-                    <div><dt>{labels.workLabel}:</dt> <dd>{current.name}</dd></div>
+                    <div><dt>{labels.location}:</dt> <dd>{current.place}</dd></div>
+                    <div><dt>{labels.categoryLabel}:</dt> <dd>{current.category}</dd></div>
                     <div><dt>{labels.scopeLabel}:</dt> <dd>{current.scope}</dd></div>
-                    <div><dt>{labels.stageLabel}:</dt> <dd>{labels.stage}</dd></div>
+                    <div><dt>{labels.yearLabel}:</dt> <dd>{current.year}</dd></div>
+                    <div><dt>{labels.areaLabel}:</dt> <dd>{current.area}</dd></div>
                   </dl>
                 </div>
               </div>

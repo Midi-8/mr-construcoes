@@ -47,7 +47,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="foot-bot">
         <span className="foot-copy">© {new Date().getFullYear()} MR Construções. {t('f.rights')}</span>
         <span className="foot-credit">{t('f.credit')} <a href="https://midi8.pt" {...out}>midi8</a></span>
-        <LangSwitch lang={lang} foot />
+        <LangSwitch lang={lang} foot top={{ label: t('f.top'), aria: t('f.top.aria') }} />
       </div>
     </footer>
   );
