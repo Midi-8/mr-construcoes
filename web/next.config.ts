@@ -50,7 +50,8 @@ const vercel: NextConfig = {
       headers: [
         { key: 'Content-Security-Policy', value: CSP },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'X-Content-Type-Options', value: 'nosniff' }
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' }
       ]
     }
   ]
