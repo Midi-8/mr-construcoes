@@ -13,6 +13,9 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 
+/** Pasta onde o site está publicado: vazia na Vercel, /mr-construcoes no GitHub Pages. O Link do Next.js já a acrescenta. */
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export type Page = '' | 'alemanha' | 'recrutamento' | 'orcamento' | 'privacidade' | 'termos';
 export const PAGES: Page[] = ['', 'alemanha', 'recrutamento', 'orcamento', 'privacidade', 'termos'];
 export const MENU: { page: Page; label: Key }[] = [

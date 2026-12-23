@@ -1,6 +1,6 @@
 # Guia de Configuração — Formspree e Emails (MR Construções)
 
-Este guia descreve os passos manuais necessários para ativar o envio real dos dois formulários do website (**Orçamento** em `index.html` e **Candidatura** em `index.html#recrutamento`) e validar as caixas de email da empresa.
+Este guia descreve os passos manuais necessários para ativar o envio real dos dois formulários do website (**Orçamento** em `/orcamento` e **Candidatura** em `/recrutamento`) e validar as caixas de email da empresa.
 
 ---
 
@@ -23,14 +23,14 @@ Em **cada um dos dois formulários**, abra o separador **Settings**:
 
 1. **Formshield / Honeypot (`_gotcha`):**
    - Mantenha a proteção anti-spam nativa (Formshield) ativa.
-   - O código em `js/site.js` já protege os formulários com honeypot invisível (`_honey` no HTML + `_gotcha` injetado e enviado no pedido para o Formspree).
+   - O código em `web/src/components/Form.tsx` já protege os formulários com um campo invisível (`_gotcha`): se vier preenchido, o pedido não é enviado.
 2. **Domínio permitido (*Allowed Domains*):**
    - Se o plano Formspree o permitir, restrinja o envio aos domínios autorizados:
      - `marcoribeiroconstrucoes.pt`
      - `www.marcoribeiroconstrucoes.pt`
-     - *(Opcional durante testes em GitHub Pages: `midi-8.github.io`; remover quando estiver só em domínio próprio).*
+     - `mr-construcoes-site.vercel.app` *(remover quando estiver só em domínio próprio)*
 3. **Nota importante sobre reCAPTCHA / hCaptcha:**
-   - Os formulários enviam por AJAX (`fetch` com `Accept: application/json`) e o site tem uma política **CSP** estrita (`script-src 'self'`).
+   - Os formulários enviam por AJAX (`fetch` com `Accept: application/json`) e o site tem uma política **CSP** estrita, definida em `web/next.config.ts` (`script-src 'self' 'unsafe-inline'`).
    - **Não ative um reCAPTCHA/hCaptcha customizado sem widget no HTML**, caso contrário o Formspree rejeitará as submissões AJAX por falta do token. Use o **Formshield nativo + `_gotcha` + Domínio Permitido**. Caso no futuro queiram adicionar widget visual reCAPTCHA ou hCaptcha, será necessário atualizar também o HTML e a diretiva `script-src` da CSP.
 
 ---
@@ -43,11 +43,13 @@ Em cada formulário do Formspree, no separador **Integration**, copie o endpoint
 https://formspree.io/f/<ID>
 ```
 
-Substitua apenas os dois valores `SEU_ID_AQUI` em `js/site.js` (linhas 14–15):
+Substitua apenas os dois valores `SEU_ID_AQUI` em `web/src/lib/form.ts`:
 
-```js
-var FORM_ENDPOINT_ORCAMENTO = 'https://formspree.io/f/<ID_ORCAMENTO>';
-var FORM_ENDPOINT_CANDIDATURA = 'https://formspree.io/f/<ID_CANDIDATURA>';
+```ts
+export const ENDPOINT: Record<FormKind, string> = {
+  orcamento: 'https://formspree.io/f/<ID_ORCAMENTO>',
+  candidatura: 'https://formspree.io/f/<ID_CANDIDATURA>'
+};
 ```
 
 > **Segurança:** os IDs de endpoint do Formspree são públicos por natureza (equivalentes a um URL de submissão). Nunca coloque chaves privadas nem API keys de conta no código front-end.
@@ -56,7 +58,7 @@ var FORM_ENDPOINT_CANDIDATURA = 'https://formspree.io/f/<ID_CANDIDATURA>';
 
 ## 4. Nota sobre anexos (CV) no formulário de Candidatura
 
-- O formulário de candidatura (`#apply-form` em `index.html`) **não inclui atualmente campo de upload de ficheiro (`<input type="file">`)** — recolhe os dados estruturados (nome, telefone/WhatsApp, residência, especialidade, experiência, disponibilidade, mercado e notas opcionais).
+- O formulário de candidatura (`/recrutamento`) **não inclui atualmente campo de upload de ficheiro (`<input type="file">`)** — recolhe os dados estruturados (nome, telefone/WhatsApp, residência, especialidade, experiência, disponibilidade, mercado e notas opcionais).
 - Esta estrutura funciona perfeitamente no **plano gratuito do Formspree**.
 - **Limitação do Formspree:** o envio de anexos (PDF/DOCX de CV) só é suportado em planos pagos do Formspree e exige envio em `multipart/form-data` (em vez de JSON).
 - **Alternativa recomendada sem custos:** caso pretendam receber CVs, basta indicar aos candidatos (na resposta automática ou futuramente no texto de apoio) que podem enviar o CV diretamente para `geral@marcoribeiroconstrucoes.pt` ou via WhatsApp, ou colar uma ligação (LinkedIn / Google Drive) no campo *Notas / Experiência*.
@@ -65,11 +67,11 @@ var FORM_ENDPOINT_CANDIDATURA = 'https://formspree.io/f/<ID_CANDIDATURA>';
 
 ## 5. Testar os formulários após colocar os IDs
 
-1. Abra a página principal (`index.html#orcamento`), preencha o formulário **Orçamento** com dados de teste e clique em **Pedir orçamento**:
+1. Abra a página `/orcamento`, preencha o formulário **Orçamento** com dados de teste e clique em **Pedir orçamento**:
    - Confirme que o botão fica desativado com *"A enviar…"* durante o pedido.
    - Confirme a mensagem verde: *"Pedido enviado. Entraremos em contacto brevemente."*
    - Confirme a receção do email em `geral@marcoribeiroconstrucoes.pt` com assunto `Pedido de orçamento - site: ...` e verifique se clicar em **Responder** aponta para o email do cliente (`_replyto`).
-2. Abra a página principal no capítulo de recrutamento (`index.html#candidatura`), preencha o formulário **Candidatura** com dados de teste e clique em **Enviar candidatura**:
+2. Abra a página `/recrutamento`, preencha o formulário **Candidatura** com dados de teste e clique em **Enviar candidatura**:
    - Confirme a mensagem verde: *"Candidatura enviada. Entraremos em contacto brevemente."*
    - Confirme a receção do email em `geral@marcoribeiroconstrucoes.pt` com assunto `Candidatura - site: ...`.
 3. Teste ainda a validação sem preencher campos obrigatórios (deve focar o primeiro campo em falta e mostrar *"Preencha todos os campos obrigatórios."*).

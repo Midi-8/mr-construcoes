@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/mr-construcoes NEXT_PUBLIC_SITE_URL=https://mr-construcoes-site.vercel.app next build && cp -R out/pt/. out && for p in alemanha recrutamento privacidade termos; do cp out/$p/index.html out/$p.html; done",
     "test": "node --test src/lib/*.test.ts"
   },
   "dependencies": {
