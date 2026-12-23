@@ -4,7 +4,7 @@ import logo from '@/img/logo-mr-completo.webp';
 import { LangSwitch } from './LangSwitch';
 import { Title } from './ui';
 import { translate, type Lang } from '@/lib/i18n';
-import { EMAIL, EMAIL_2, FACEBOOK, href, INSTAGRAM, MENU, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
+import { EMAIL, EMAIL_2, FACEBOOK, href, INSTAGRAM, MAPS, MENU, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = translate(lang);
@@ -13,7 +13,7 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="foot">
       <div className="foot-top">
         <div>
-          <Image src={logo} alt="MR Construções" width={220} height={55} />
+          <Image src={logo} alt="MR Construções" width={190} height={48} />
           <Title as="p" className="foot-tag">{t('h.tag')}</Title>
         </div>
         <div>
@@ -37,17 +37,17 @@ export function Footer({ lang }: { lang: Lang }) {
             <li>Marco Paulo Ribeiro Unipessoal, Lda.</li>
             <li>NIF / NIPC 516590022</li>
             <li>{t('e.id3')} 113987</li>
-            <li>{t('f.seat')}</li>
-            <li><Link href={href(lang, 'privacidade')}>{t('f.priv')}</Link></li>
+            <li><a href={MAPS} {...out}>{t('f.seat')}</a></li>
+            <li className="foot-gap"><Link href={href(lang, 'privacidade')}>{t('f.priv')}</Link></li>
             <li><Link href={href(lang, 'termos')}>{t('f.terms')}</Link></li>
             <li><a href="https://www.livroreclamacoes.pt" {...out}>{t('f.compl')}</a></li>
           </ul>
         </div>
       </div>
       <div className="foot-bot">
+        <span className="foot-copy">© {new Date().getFullYear()} MR Construções. {t('f.rights')}</span>
+        <span className="foot-credit">{t('f.credit')} <a href="https://midi8.pt" {...out}>midi8</a></span>
         <LangSwitch lang={lang} foot />
-        <span>© {new Date().getFullYear()} MR Construções. {t('f.rights')}</span>
-        <span>{t('f.credit')} <a href="https://midi8.pt" {...out}>midi8</a></span>
       </div>
     </footer>
   );

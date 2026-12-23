@@ -42,7 +42,7 @@ export default async function Empresa({ params }: Props) {
       <section className="cover">
         <div className="cover-img">
           <picture>
-            <source media="(orientation: portrait)" srcSet={tall.srcSet} sizes="100vw" />
+            <source media="(orientation: portrait)" srcSet={tall.srcSet ?? tall.src} sizes="100vw" />
             <img {...wide} alt="" loading="eager" fetchPriority="high" />
           </picture>
         </div>

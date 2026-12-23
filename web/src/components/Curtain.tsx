@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
-import { areaOf } from '@/lib/site';
+import { areaOf, BASE } from '@/lib/site';
 import type { Lang } from '@/lib/i18n';
 import { SKETCHES } from './sketches';
 
@@ -10,7 +10,7 @@ const EASE = 'cubic-bezier(.7,0,.2,1)';
 /** Tempo desde o clique até o desenho estar completo. */
 const DRAWN = 1000;
 
-const pageOf = (pathname: string) => pathname.replace(/^\/(en|de)(?=\/|$)/, '').replace(/\//g, '');
+const pageOf = (pathname: string) => pathname.slice(BASE.length).replace(/^\/(en|de)(?=\/|$)/, '').replace(/\//g, '');
 const sketchOf = (page: string) =>
   page === '' ? SKETCHES.empresa : page in SKETCHES ? SKETCHES[page as keyof typeof SKETCHES] : SKETCHES.documento;
 
@@ -46,14 +46,14 @@ export function Curtain({ lang, names }: { lang: Lang; names: Record<string, str
       e.preventDefault();
       if (started.current) return;
       started.current = performance.now();
-      const url = link.pathname + link.hash;
+      const url = (link.pathname.slice(BASE.length) || '/') + link.hash;
       setTo(page);
       router.prefetch(url);
       el.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], {
         duration: 480, easing: EASE, fill: 'both'
       }).finished.then(() => {
         router.push(url);
-        guard.current = window.setTimeout(() => location.assign(url), 6000);
+        guard.current = window.setTimeout(() => location.assign(BASE + url), 6000);
       });
     };
     addEventListener('click', onClick, true);

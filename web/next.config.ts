@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const PAGES = 'alemanha|recrutamento|orcamento|privacidade|termos';
 const dev = process.env.NODE_ENV === 'development';
+// Definido só no build do GitHub Pages (npm run build:pages).
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 
 const CSP = [
   "default-src 'self'",
@@ -17,10 +19,14 @@ const CSP = [
   "frame-ancestors 'none'"
 ].join('; ');
 
-const config: NextConfig = {
+const common: NextConfig = {
   experimental: { globalNotFound: true },
-  // Sem isto o build usa o lockfile e o Tailwind do site antigo, na pasta acima.
-  turbopack: { root: import.meta.dirname },
+  // Sem isto o Next.js pode escolher como raiz uma pasta acima que tenha um lockfile.
+  turbopack: { root: import.meta.dirname }
+};
+
+const vercel: NextConfig = {
+  ...common,
   images: { qualities: [85] },
   // Português na raiz: /alemanha mostra /pt/alemanha.
   rewrites: async () => ({
@@ -44,10 +50,21 @@ const config: NextConfig = {
       headers: [
         { key: 'Content-Security-Policy', value: CSP },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'X-Content-Type-Options', value: 'nosniff' }
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' }
       ]
     }
   ]
 };
 
-export default config;
+// O GitHub Pages só serve ficheiros: sem rewrites, redirects, headers nem otimização de imagens.
+const pages: NextConfig = {
+  ...common,
+  output: 'export',
+  basePath,
+  // Sem a barra final, o Next.js pede /mr-construcoes.txt ao voltar à página inicial, fora da pasta do site.
+  trailingSlash: true,
+  images: { unoptimized: true }
+};
+
+export default basePath ? pages : vercel;

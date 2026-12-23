@@ -5,7 +5,7 @@ import type { CityId } from '@/lib/geo';
 import { maquete, type Part } from '@/lib/maquetes';
 import { path, tilt, type Point } from '@/lib/tilt';
 
-export type City = { id: CityId; name: string; region?: string; at: Point; side: 1 | -1; labelWidth: number };
+export type City = { id: CityId; name: string; at: Point; side: 1 | -1; labelWidth: number };
 
 /** Espessura da laje, nas unidades do mapa, e tamanho das maquetes. */
 const THICK = 30;
@@ -66,7 +66,7 @@ export function CityMap({ cities, land }: { cities: City[]; land: Point[] }) {
         {cities.map((c) => (
           <li key={c.id}>
             <button type="button" aria-pressed={c.id === active} onClick={() => setActive(c.id)} onMouseEnter={() => setActive(c.id)}>
-              <b>{c.name}</b>{c.region && <span>{c.region}</span>}
+              <b>{c.name}</b>
             </button>
           </li>
         ))}

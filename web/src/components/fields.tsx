@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes } from 'react';
 import { translate, type Lang } from '@/lib/i18n';
-import { href } from '@/lib/site';
+import { BASE, href } from '@/lib/site';
 
 export const Field = ({ label, ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) => (
   <label className="fld"><span>{label}</span><input type="text" required {...input} /></label>
@@ -18,7 +18,7 @@ export const Choice = ({ label, name, empty, options, required = true }: { label
 
 export function PrivacyNote({ lang }: { lang: Lang }) {
   const t = translate(lang);
-  return <p className="note">{t('a.c1')} <a href={href(lang, 'privacidade')} target="_blank" rel="noopener">{t('f.priv')}</a>{t('a.c2')}</p>;
+  return <p className="note">{t('a.c1')} <a href={BASE + href(lang, 'privacidade')} target="_blank" rel="noopener">{t('f.priv')}</a>{t('a.c2')}</p>;
 }
 
 export function formLabels(lang: Lang, send: 'a.send' | 'c.send', ok: 'a.ok' | 'c.ok') {

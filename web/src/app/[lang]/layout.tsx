@@ -8,13 +8,13 @@ import { Header } from '@/components/Header';
 import { Reveal } from '@/components/Reveal';
 import { WhatsApp } from '@/components/WhatsApp';
 import { LANGS, translate, type Lang } from '@/lib/i18n';
-import { EMAIL, FACEBOOK, INSTAGRAM, MENU, PHONE, SITE_URL, whatsapp } from '@/lib/site';
+import { BASE, EMAIL, FACEBOOK, INSTAGRAM, MENU, PHONE, SITE_URL, whatsapp } from '@/lib/site';
 
 const sans = Albert_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], variable: '--font' });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL), manifest: '/site.webmanifest' };
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL), manifest: `${BASE}/site.webmanifest` };
 export const viewport: Viewport = { themeColor: '#FFFFFF' };
 
 const company = {
