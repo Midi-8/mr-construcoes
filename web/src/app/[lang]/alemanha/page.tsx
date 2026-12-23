@@ -6,15 +6,13 @@ import aerial1 from '@/img/alemanha-obra-aerea-1.webp';
 import aerial2 from '@/img/alemanha-obra-aerea-2.webp';
 import site from '@/img/hero.webp';
 import { CITIES, GERMANY, labelWidth } from '@/lib/geo';
-import { translate, type Key, type Lang } from '@/lib/i18n';
+import { translate, type Lang } from '@/lib/i18n';
 import { EMAIL, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: Lang }> };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
   pageMeta((await params).lang, 'alemanha', 'n.alemanha', 'd1.lead', '/imagens/og-alemanha.jpg');
-
-const REGION: Record<string, Key> = { munich: 'reg.bavaria', dusseldorf: 'reg.nrw', dortmund: 'reg.nrw' };
 
 const service = {
   '@context': 'https://schema.org',
@@ -31,7 +29,6 @@ export default async function Alemanha({ params }: Props) {
   const cities = CITIES.map((c) => ({
     id: c.id,
     name: c.names[lang],
-    region: REGION[c.id] && t(REGION[c.id]),
     at: c.at,
     side: c.side,
     labelWidth: labelWidth(c.names[lang])
@@ -50,7 +47,7 @@ export default async function Alemanha({ params }: Props) {
           <p>{t('d2.lead')}</p>
         </div>
         <ul className="rows rows--big">
-          {(['d1.1', 'd1.2', 'd1.3', 'd1.4'] as const).map((k) => <li key={k}>{t(k)}</li>)}
+          {(['d1.1', 'd1.2', 'd1.3', 'd1.4', 'd1.5'] as const).map((k) => <li key={k}>{t(k)}</li>)}
         </ul>
       </section>
 
@@ -62,16 +59,21 @@ export default async function Alemanha({ params }: Props) {
       </section>
 
       <section className="crews">
-        <Title>{t('de.gal.title')}</Title>
-        <div className="grid">
-          <Film src="/videos/alemanha-drone.mp4" poster="/videos/alemanha-drone.jpg" caption={t('de.gal.p5')} play={t('v.play')} pause={t('v.pause')} />
-          <Photo className="crews-photo" src={aerial2} alt={t('p9.n')} ratio="1 / 1" sizes="(max-width: 900px) 180vw, 84vw" caption={t('p9.n')} />
+        <div className="crews-head grid">
+          <Title>{t('de.gal.title')}</Title>
+          <p>{t('de.team.body')}</p>
+        </div>
+        <div className="crews-media grid">
+          <Film src="/videos/alemanha-drone.mp4" poster="/videos/alemanha-drone.jpg" label={t('de.gal.p5')} play={t('v.play')} pause={t('v.pause')} />
+          <Photo className="crews-photo" src={aerial2} alt={t('p9.n')} ratio="1 / 1" sizes="(max-width: 900px) 180vw, 84vw" />
         </div>
       </section>
 
-      <section className="cta" id="empresas">
-        <Title>{t('d1.b2b')}</Title>
-        <p className="lead">{t('de.b2b.desc')}</p>
+      <section className="cta cta--strip" id="empresas">
+        <div className="cta-copy">
+          <Title>{t('d1.b2b')}</Title>
+          <p>{t('de.b2b.desc')}</p>
+        </div>
         <div className="btns">
           <a className="btn btn--bright" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t('b2b.subj'))}`}>{t('de.b2b.email')}</a>
           <a className="btn btn--white" href={whatsapp(t('wa.b2b.text'))} target="_blank" rel="noopener noreferrer">{t('c.wa')}</a>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BASE } from '@/lib/site';
 
 /** Vídeo sem som que toca só enquanto está visível. Não arranca sozinho com movimento reduzido. */
-export function Film({ src, poster, caption, play, pause }: { src: string; poster: string; caption: string; play: string; pause: string }) {
+export function Film({ src, poster, label, caption, play, pause }: { src: string; poster: string; label?: string; caption?: string; play: string; pause: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -30,12 +30,12 @@ export function Film({ src, poster, caption, play, pause }: { src: string; poste
   return (
     <figure className="photo film">
       <div className="frame" data-rv="">
-        <video ref={ref} src={BASE + src} poster={BASE + poster} width={640} height={364} muted loop playsInline preload="none" aria-label={caption} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <video ref={ref} src={BASE + src} poster={BASE + poster} width={640} height={364} muted loop playsInline preload="none" aria-label={label ?? caption} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
         <button type="button" onClick={toggle} aria-label={playing ? pause : play}>
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={playing ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8z'} /></svg>
         </button>
       </div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

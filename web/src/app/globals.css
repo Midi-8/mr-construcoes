@@ -222,6 +222,11 @@ div.services-title p { max-width: 34ch; }
 .cta { display: grid; gap: 28px; justify-items: start; margin-top: var(--space); padding: clamp(72px, 9vw, 150px) var(--pad); color: #fff; background: var(--accent); }
 .cta .title { color: #fff; font-size: clamp(2.1rem, 4.6vw, 4.4rem); max-width: 14em; }
 .cta .lead { max-width: 44ch; }
+.cta--strip { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: 28px clamp(32px, 4vw, 64px); padding-block: clamp(52px, 5.8vw, 88px); }
+.cta-copy { display: grid; gap: 14px; }
+.cta--strip .title { font-size: clamp(2rem, 3.4vw, 3.1rem); max-width: none; }
+.cta--strip p { font-size: clamp(1.08rem, 1.35vw, 1.3rem); line-height: 1.45; max-width: 50ch; opacity: .94; }
+.cta--strip .btns { flex-shrink: 0; }
 .cta :focus-visible, .opener > .opener-text :focus-visible, .cover :focus-visible { outline-color: #fff; }
 
 /* ---------- Alemanha ---------- */
@@ -262,7 +267,10 @@ div.services-title p { max-width: 34ch; }
 .pin--on text { fill: #fff; }
 
 .crews { margin-top: var(--space); padding: clamp(72px, 8vw, 136px) var(--pad) 0; background: linear-gradient(var(--tint), var(--tint)) 0 0 / 100% 74% no-repeat; }
-.crews .grid { margin-top: clamp(32px, 4vw, 56px); align-items: end; }
+.crews-head { align-items: start; }
+.crews-head .title { grid-column: 1 / 6; }
+.crews-head p { grid-column: 6 / 13; max-width: 58ch; font-size: clamp(1.04rem, 1.25vw, 1.2rem); line-height: 1.55; }
+.crews-media { margin-top: clamp(36px, 4.5vw, 64px); align-items: end; }
 .film { grid-column: 1 / 8; }
 .film .frame { aspect-ratio: 640 / 364; }
 .film button { position: absolute; left: 0; bottom: 0; display: grid; place-items: center; width: 60px; height: 60px; color: #fff; background: var(--accent); transition: background-color .25s; }
@@ -430,8 +438,11 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
   .rail li { width: clamp(230px, 64vw, 360px); }
   .rail--big li { width: clamp(300px, 92vw, 540px); }
   .rail button { aspect-ratio: 4 / 3; }
+  .cta--strip { grid-template-columns: 1fr; justify-items: start; }
   .map { grid-template-columns: 1fr; }
   .map-svg { order: -1; }
+  .crews-head { row-gap: 20px; }
+  .crews-head .title, .crews-head p { grid-column: 1 / -1; }
   .film { grid-column: 1 / -1; margin-inline: calc(var(--pad) * -1); }
   .film figcaption { padding-inline: var(--pad); }
   .crews-photo { grid-column: 3 / -1; margin-top: 40px; }
