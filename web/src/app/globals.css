@@ -247,16 +247,13 @@ div.services-title p { max-width: 34ch; }
 .cta { display: grid; gap: 28px; justify-items: start; margin-top: var(--space); padding: clamp(72px, 9vw, 150px) var(--pad); color: #fff; background: var(--accent); }
 .cta .title { color: #fff; font-size: clamp(2.1rem, 4.6vw, 4.4rem); max-width: 14em; }
 .cta .lead { max-width: 44ch; }
-<<<<<<< HEAD
 .cta.a-orcamento { gap: 18px; padding: clamp(44px, 5.6vw, 92px) var(--pad); }
 .cta.a-orcamento .title { font-size: clamp(1.85rem, 3.6vw, 3.2rem); }
-=======
 .cta--strip { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: 28px clamp(32px, 4vw, 64px); padding-block: clamp(52px, 5.8vw, 88px); }
 .cta-copy { display: grid; gap: 14px; }
 .cta--strip .title { font-size: clamp(2rem, 3.4vw, 3.1rem); max-width: none; }
 .cta--strip p { font-size: clamp(1.08rem, 1.35vw, 1.3rem); line-height: 1.45; max-width: 50ch; opacity: .94; }
 .cta--strip .btns { flex-shrink: 0; }
->>>>>>> 6fb5091b565b220f4e7c380c30606fd5b9bae970
 .cta :focus-visible, .opener > .opener-text :focus-visible, .cover :focus-visible { outline-color: #fff; }
 
 /* ---------- Alemanha ---------- */
@@ -468,13 +465,10 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
   .rail li { width: clamp(230px, 64vw, 360px); }
   .rail--big li { width: clamp(300px, 92vw, 540px); }
   .rail button { aspect-ratio: 4 / 3; }
-<<<<<<< HEAD
   .lb-split { grid-template-columns: 1fr; }
   .lb-media { order: -1; margin-inline: calc(var(--pad) * -1); }
   .lb-media img { height: auto; max-height: 54dvh; }
-=======
   .cta--strip { grid-template-columns: 1fr; justify-items: start; }
->>>>>>> 6fb5091b565b220f4e7c380c30606fd5b9bae970
   .map { grid-template-columns: 1fr; }
   .map-svg { order: -1; }
   .crews-head { row-gap: 20px; }
