@@ -5,7 +5,7 @@ import { Opener, Photo, Title } from '@/components/ui';
 import aerial1 from '@/img/alemanha-obra-aerea-1.webp';
 import aerial2 from '@/img/alemanha-obra-aerea-2.webp';
 import site from '@/img/hero.webp';
-import { buildGeodesicArc, CITIES, GERMANY_SVG_PATH, labelWidth, MAP_H, MAP_W } from '@/lib/geo';
+import { CITIES, GERMANY, labelWidth } from '@/lib/geo';
 import { translate, type Key, type Lang } from '@/lib/i18n';
 import { EMAIL, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
 
@@ -32,12 +32,9 @@ export default async function Alemanha({ params }: Props) {
     id: c.id,
     name: c.names[lang],
     region: REGION[c.id] && t(REGION[c.id]),
-    x: c.x,
-    y: c.y,
-    dx: c.offset[0],
-    dy: c.offset[1],
-    labelWidth: labelWidth(c.names[lang]),
-    arcs: CITIES.filter((other) => other.id !== c.id).map((other) => buildGeodesicArc(c, other))
+    at: c.at,
+    side: c.side,
+    labelWidth: labelWidth(c.names[lang])
   }));
 
   return (
@@ -61,7 +58,7 @@ export default async function Alemanha({ params }: Props) {
 
       <section className="sec">
         <div className="head"><Title>{t('de.map.title')}</Title><p>{t('de.map.desc')}</p></div>
-        <CityMap cities={cities} outline={GERMANY_SVG_PATH} width={MAP_W} height={MAP_H} />
+        <CityMap cities={cities} land={GERMANY} />
       </section>
 
       <section className="crews">

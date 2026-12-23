@@ -7,7 +7,7 @@ export type Work = { src: StaticImageData; name: string; place: string };
 type Labels = { dialog: string; close: string; prev: string; next: string };
 
 /** Faixa contínua: anda sozinha, para com o rato ou o teclado em cima, arrasta-se com rato, dedo ou trackpad. */
-function Rail({ items, speed, big, near, open }: { items: Work[]; speed: number; big?: boolean; near: boolean; open: (work: Work) => void }) {
+function Rail({ items, speed, big, open }: { items: Work[]; speed: number; big?: boolean; open: (work: Work) => void }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -102,7 +102,7 @@ function Rail({ items, speed, big, near, open }: { items: Work[]; speed: number;
         {[...items, ...items].map((work, i) => (
           <li key={i} aria-hidden={i >= items.length || undefined}>
             <button type="button" tabIndex={i >= items.length ? -1 : undefined} onClick={() => open(work)}>
-              <Image src={work.src} alt="" sizes={big ? '(max-width: 900px) 94vw, 69vw' : '(max-width: 900px) 72vw, 36vw'} loading={near ? 'eager' : 'lazy'} draggable={false} />
+              <Image src={work.src} alt="" sizes={big ? '(max-width: 900px) 94vw, 69vw' : '(max-width: 900px) 72vw, 36vw'} draggable={false} />
               <span className="rail-cap"><b>{work.name}</b> <span>{work.place}</span></span>
             </button>
           </li>
@@ -113,27 +113,18 @@ function Rail({ items, speed, big, near, open }: { items: Work[]; speed: number;
 }
 
 export function Works({ rows, labels }: { rows: [Work[], Work[]]; labels: Labels }) {
-  const wall = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [near, setNear] = useState(false);
   const [at, setAt] = useState<number | null>(null);
   const items = rows.flat();
   const go = (step: number) => setAt((i) => ((i ?? 0) + step + items.length) % items.length);
   const open = (work: Work) => { setAt(items.indexOf(work)); dialog.current?.showModal(); };
   const current = at === null ? null : items[at];
 
-  // As fotografias fora do ecrã têm de estar prontas antes de a faixa as trazer.
-  useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '900px 0px' });
-    io.observe(wall.current!);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <>
-      <div ref={wall} className="wall">
-        <Rail items={rows[0]} speed={0.44} big near={near} open={open} />
-        <Rail items={rows[1]} speed={-0.4} near={near} open={open} />
+      <div className="wall">
+        <Rail items={rows[0]} speed={0.44} big open={open} />
+        <Rail items={rows[1]} speed={-0.4} open={open} />
       </div>
       <dialog
         ref={dialog}

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import logo from '@/img/logo-mr-completo.webp';
+import { LangSwitch } from './LangSwitch';
+import { Title } from './ui';
 import { translate, type Lang } from '@/lib/i18n';
 import { EMAIL, EMAIL_2, FACEBOOK, href, INSTAGRAM, MENU, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
 
@@ -12,7 +14,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="foot-top">
         <div>
           <Image src={logo} alt="MR Construções" width={220} height={55} />
-          <p className="foot-tag">{t('h.tag')}</p>
+          <Title as="p" className="foot-tag">{t('h.tag')}</Title>
         </div>
         <div>
           <h2>{t('f.nav')}</h2>
@@ -43,6 +45,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
       <div className="foot-bot">
+        <LangSwitch lang={lang} foot />
         <span>© {new Date().getFullYear()} MR Construções. {t('f.rights')}</span>
         <span>{t('f.credit')} <a href="https://midi8.pt" {...out}>midi8</a></span>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Albert_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import '../globals.css';
 import { Curtain } from '@/components/Curtain';
@@ -10,7 +10,7 @@ import { WhatsApp } from '@/components/WhatsApp';
 import { LANGS, translate, type Lang } from '@/lib/i18n';
 import { EMAIL, FACEBOOK, INSTAGRAM, MENU, PHONE, SITE_URL, whatsapp } from '@/lib/site';
 
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font' });
+const sans = Albert_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], variable: '--font' });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
@@ -46,7 +46,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   const t = translate(lang);
   const names = { ...Object.fromEntries(MENU.map((m) => [m.page, t(m.label)])), privacidade: t('f.priv'), termos: t('f.terms') };
   return (
-    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={archivo.variable}>
+    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={sans.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(company) }} />
         <Header lang={lang} menu={MENU.map((m) => ({ page: m.page, label: t(m.label) }))} open={t('burger')} close={t('burger.x')} nav={t('menu.aria')} />
@@ -54,7 +54,7 @@ export default async function Layout({ children, params }: { children: ReactNode
         <Footer lang={lang} />
         <WhatsApp href={whatsapp(t('wa.text'))} label={t('wa.float.aria')} />
         <Curtain lang={lang} names={names} />
-        <Reveal />
+        <Reveal lang={lang} />
       </body>
     </html>
   );

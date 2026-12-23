@@ -1,5 +1,6 @@
 import { geoMercator } from 'd3-geo';
 import type { Lang } from './i18n';
+import type { Point } from './tilt';
 
 export type CityId = 'hamburg' | 'berlin' | 'munich' | 'dusseldorf' | 'dortmund' | 'bremen';
 
@@ -8,17 +9,11 @@ export interface CityDef {
   lon: number;
   lat: number;
   names: Record<Lang, string>;
-  /** Exact projected SVG coordinates in 600x680 viewBox */
-  x: number;
-  y: number;
-  /** Label placement direction relative to pin */
-  align: 'left' | 'right';
-  /** Offset [dx, dy] in SVG units from city pin to label anchor */
-  offset: [number, number];
+  /** Position on the map, centred on zero. */
+  at: Point;
+  /** Side of the pin where the label sits: 1 right, -1 left. */
+  side: 1 | -1;
 }
-
-export const MAP_W = 600;
-export const MAP_H = 680;
 
 /** Simplified, faithful GeoJSON polygon ring of Germany ([longitude, latitude]), North up. */
 const GERMANY_BORDER_LONLAT: [number, number][] = [
@@ -39,80 +34,55 @@ const GERMANY_BORDER_LONLAT: [number, number][] = [
   [8.66, 54.36], [8.42, 54.92]
 ];
 
-const PROJECTION = geoMercator().fitExtent(
-  [
-    [82, 52],
-    [MAP_W - 82, MAP_H - 52]
-  ],
-  {
-    type: 'Feature' as const,
-    properties: {},
-    geometry: {
-      type: 'Polygon' as const,
-      coordinates: [GERMANY_BORDER_LONLAT]
-    }
-  }
-);
+const PROJECTION = geoMercator().fitExtent([[-218, -288], [218, 288]], {
+  type: 'Polygon',
+  coordinates: [GERMANY_BORDER_LONLAT]
+});
 
-function projectToSVG(lon: number, lat: number): [number, number] {
-  const pt = PROJECTION([lon, lat]);
-  return pt ? [pt[0], pt[1]] : [MAP_W / 2, MAP_H / 2];
-}
+export const GERMANY: Point[] = GERMANY_BORDER_LONLAT.map((point) => PROJECTION(point)!);
 
-export const GERMANY_SVG_PATH =
-  GERMANY_BORDER_LONLAT.map(([lon, lat], i) => {
-    const [x, y] = projectToSVG(lon, lat);
-    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ') + ' Z';
-
-const RAW_CITIES: Omit<CityDef, 'x' | 'y'>[] = [
+const RAW_CITIES: Omit<CityDef, 'at'>[] = [
   {
     id: 'hamburg',
     lon: 9.9937,
     lat: 53.5511,
     names: { pt: 'Hamburgo', en: 'Hamburg', de: 'Hamburg' },
-    align: 'right',
-    offset: [18, -14]
+    side: 1
   },
   {
     id: 'berlin',
     lon: 13.4050,
     lat: 52.5200,
     names: { pt: 'Berlim', en: 'Berlin', de: 'Berlin' },
-    align: 'left',
-    offset: [-18, -14]
+    side: 1
   },
   {
     id: 'munich',
     lon: 11.5820,
     lat: 48.1351,
     names: { pt: 'Munique', en: 'Munich', de: 'München' },
-    align: 'right',
-    offset: [18, -8]
+    side: 1
   },
   {
     id: 'dusseldorf',
     lon: 6.7735,
     lat: 51.2277,
     names: { pt: 'Düsseldorf', en: 'Düsseldorf', de: 'Düsseldorf' },
-    align: 'left',
-    offset: [-18, 22]
+    side: -1
   },
   {
     id: 'dortmund',
     lon: 7.4653,
     lat: 51.5136,
     names: { pt: 'Dortmund', en: 'Dortmund', de: 'Dortmund' },
-    align: 'right',
-    offset: [20, -10]
+    side: 1
   },
   {
     id: 'bremen',
     lon: 8.8017,
     lat: 53.0793,
     names: { pt: 'Brémen', en: 'Bremen', de: 'Bremen' },
-    align: 'left',
-    offset: [-18, -8]
+    side: -1
   }
 ];
 
@@ -125,18 +95,4 @@ export function labelWidth(label: string): number {
   return Math.round(text) + 24;
 }
 
-export const CITIES: CityDef[] = RAW_CITIES.map((c) => {
-  const [x, y] = projectToSVG(c.lon, c.lat);
-  return { ...c, x, y };
-});
-
-/** Builds a gentle curved geodesic SVG arc between two projected cities */
-export function buildGeodesicArc(from: CityDef, to: CityDef): string {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const bow = Math.min(48, len * 0.16);
-  const cx = (from.x + to.x) * 0.5 - (dy / len) * bow;
-  const cy = (from.y + to.y) * 0.5 + (dx / len) * bow;
-  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
-}
+export const CITIES: CityDef[] = RAW_CITIES.map((c) => ({ ...c, at: PROJECTION([c.lon, c.lat])! }));

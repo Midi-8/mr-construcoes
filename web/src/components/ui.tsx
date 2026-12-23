@@ -1,12 +1,13 @@
 import Image, { type StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 
-/** Título em que cada palavra sobe de trás de uma máscara. */
-export function Title({ as: Tag = 'h2', className = '', enter = false, children }: { as?: 'h1' | 'h2'; className?: string; enter?: boolean; children: string }) {
+/** Título em que cada palavra sobe de trás de uma máscara. As palavras entre *asteriscos* ficam em itálico e chegam depois, a inclinar-se. */
+export function Title({ as: Tag = 'h2', className = '', enter = false, children }: { as?: 'h1' | 'h2' | 'p'; className?: string; enter?: boolean; children: string }) {
+  const words = children.split(/\*(.+?)\*/).flatMap((part, i) => part.split(' ').filter(Boolean).map((text) => ({ text, Word: i % 2 ? 'em' as const : 'span' as const })));
   return (
-    <Tag className={`title ${className}${enter ? ' enter' : ''}`} data-rv={enter ? undefined : ''}>
-      {children.split(' ').map((word, i) => (
-        <span key={i}><span className="w"><span style={{ '--i': i } as React.CSSProperties}>{word}</span></span>{' '}</span>
+    <Tag className={`title ${className}${enter ? ' enter' : ''}`} data-rv={enter ? undefined : ''} style={{ '--n': words.length } as React.CSSProperties}>
+      {words.map(({ text, Word }, i) => (
+        <span key={i + text}><span className="w"><Word style={{ '--i': i } as React.CSSProperties}>{text}</Word></span>{' '}</span>
       ))}
     </Tag>
   );
