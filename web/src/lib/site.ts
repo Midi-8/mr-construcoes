@@ -17,8 +17,8 @@ export const SITE_URL =
 /** Pasta onde o site está publicado: vazia na Vercel, /mr-construcoes no GitHub Pages. O Link do Next.js já a acrescenta. */
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-export type Page = '' | 'alemanha' | 'recrutamento' | 'orcamento' | 'privacidade' | 'termos';
-export const PAGES: Page[] = ['', 'alemanha', 'recrutamento', 'orcamento', 'privacidade', 'termos'];
+export type Page = '' | 'sobre-nos' | 'alemanha' | 'recrutamento' | 'orcamento' | 'privacidade' | 'termos';
+export const PAGES: Page[] = ['', 'sobre-nos', 'alemanha', 'recrutamento', 'orcamento', 'privacidade', 'termos'];
 export const MENU: { page: Page; label: Key }[] = [
   { page: '', label: 'n.empresa' },
   { page: 'alemanha', label: 'n.alemanha' },

@@ -16,9 +16,9 @@ export type Work = {
 
 type Size = 'big' | 'mid' | 'small';
 const RAIL: Record<Size, { cls: string; sizes: string }> = {
-  big: { cls: 'rail rail--big', sizes: '(max-width: 900px) 94vw, 69vw' },
-  mid: { cls: 'rail rail--mid', sizes: '(max-width: 900px) 80vw, 46vw' },
-  small: { cls: 'rail', sizes: '(max-width: 900px) 72vw, 36vw' }
+  big: { cls: 'rail rail--big', sizes: '(max-width: 900px) 88vw, 56vw' },
+  mid: { cls: 'rail rail--mid', sizes: '(max-width: 900px) 74vw, 38vw' },
+  small: { cls: 'rail', sizes: '(max-width: 900px) 66vw, 30vw' }
 };
 
 type Labels = {

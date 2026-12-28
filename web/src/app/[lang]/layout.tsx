@@ -47,7 +47,7 @@ const EXT_CLEANUP = `(function(){var R=/^(bis_|__processed_)/;function c(e){if(!
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const t = translate(lang);
-  const names = { ...Object.fromEntries(MENU.map((m) => [m.page, t(m.label)])), privacidade: t('f.priv'), termos: t('f.terms') };
+  const names = { ...Object.fromEntries(MENU.map((m) => [m.page, t(m.label)])), 'sobre-nos': t('ab.nav'), privacidade: t('f.priv'), termos: t('f.terms') };
   return (
     <html lang={lang === 'pt' ? 'pt-PT' : lang} className={`${sans.variable} ${editorial.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>

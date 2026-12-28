@@ -54,34 +54,53 @@ export default async function Empresa({ params }: Props) {
       </section>
 
       <section>
-        <Opener title={t('e.title')} lead={t('e.sub')}>
-          <Photo src={facade} alt={t('p6.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 60%" />
+        <Opener className="opener--compact" title={t('e.title')} lead={t('e.sub')}>
+          <Photo src={facade} alt={t('p6.n')} ratio="16 / 9" sizes="(max-width: 900px) 100vw, 64vw" position="50% 60%" />
         </Opener>
       </section>
 
       <section className="about grid">
-        <Photo className="about-photo" src={crew} alt={t('de.gal.p4')} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 48vw" position="50% 35%" />
+        <Photo className="about-photo" src={crew} alt={t('de.gal.p4')} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 44vw" position="50% 35%" />
         <div className="about-text">
           <Title>{t('ab.title')}</Title>
           <p className="lead">{t('ab.lead')}</p>
-          <div className="cols"><p>{t('ab.p1')}</p><p>{t('ab.p2')}</p></div>
-          <dl className="facts">
-            <div><dt>{t('e.id1')}</dt><dd>{t('e.id1v')}</dd></div>
-            <div><dt>{t('e.id2')}</dt><dd>{t('e.id2v')}</dd></div>
-            <div><dt>{t('e.id4')}</dt><dd>+100</dd></div>
-          </dl>
-          <Link className="link a-alemanha" href={href(lang, 'alemanha')}>{t('e.de')}</Link>
+          <div className="about-links">
+            <Link className="link" href={href(lang, 'sobre-nos')}>{t('ab.more')}</Link>
+            <Link className="link a-alemanha" href={href(lang, 'alemanha')}>{t('e.de')}</Link>
+          </div>
         </div>
       </section>
 
+      <section className="stats-band" aria-label={t('ab.nav')}>
+        <dl className="stats-grid">
+          <div>
+            <dd>{t('e.stat1.v')}</dd>
+            <dt>{t('e.stat1.l')}</dt>
+          </div>
+          <div>
+            <dd>{t('e.stat2.v')}</dd>
+            <dt>{t('e.stat2.l')}</dt>
+          </div>
+          <div>
+            <dd>{t('e.stat3.v')}</dd>
+            <dt>{t('e.stat3.l')}</dt>
+          </div>
+        </dl>
+      </section>
+
       <section className="ba-sec">
-        <BeforeAfter label={t('ba.aria')} caption={t('ba.cap')} />
+        <BeforeAfter label={t('ba.aria')} />
       </section>
 
       <section className="services grid">
         <Title className="services-title">{t('s.title')}</Title>
         <dl className="rows">
-          {services.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+          {services.map(([name, text], i) => (
+            <div key={name} className={i === 0 ? 'row-featured' : undefined}>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
