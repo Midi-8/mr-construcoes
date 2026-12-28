@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Opener, Title } from '@/components/ui';
+import { Opener, Photo, Title } from '@/components/ui';
+import siteCranes from '@/img/alemanha-estaleiro-gruas.webp';
+import slabPour from '@/img/betonagem-laje-obra.webp';
+import scaffoldWork from '@/img/moradia-granito-andaimes-obra.webp';
+import graniteSteps from '@/img/moradia-granito-etics-escadas.webp';
+import interiorStruct from '@/img/reabilitacao-estrutura-interior.webp';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta } from '@/lib/site';
 
@@ -9,27 +14,14 @@ type Props = { params: Promise<{ lang: Lang }> };
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
   pageMeta((await params).lang, 'sobre-nos', 'ab.meta.desc');
 
-function PhotoSlot({ ratio, className = '' }: { ratio: string; className?: string }) {
-  return (
-    <div className={`photo-slot ${className}`} style={{ aspectRatio: ratio }} aria-hidden="true">
-      <svg className="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
-    </div>
-  );
-}
-
 export default async function SobreNos({ params }: Props) {
   const { lang } = await params;
   const t = translate(lang);
 
   const ongoing = [
     {
-      type: t('about.ongoing.c2.type'),
-      location: t('about.ongoing.c2.loc'),
-      status: t('about.ongoing.status'),
-      title: t('about.ongoing.c2.title'),
-      desc: t('about.ongoing.c2.desc')
-    },
-    {
+      src: scaffoldWork,
+      position: '50% 45%',
       type: t('about.ongoing.c1.type'),
       location: t('about.ongoing.c1.loc'),
       status: t('about.ongoing.status'),
@@ -37,6 +29,17 @@ export default async function SobreNos({ params }: Props) {
       desc: t('about.ongoing.c1.desc')
     },
     {
+      src: slabPour,
+      position: '50% 42%',
+      type: t('about.ongoing.c2.type'),
+      location: t('about.ongoing.c2.loc'),
+      status: t('about.ongoing.status'),
+      title: t('about.ongoing.c2.title'),
+      desc: t('about.ongoing.c2.desc')
+    },
+    {
+      src: siteCranes,
+      position: '50% 48%',
       type: t('about.ongoing.c3.type'),
       location: t('about.ongoing.c3.loc'),
       status: t('about.ongoing.status'),
@@ -63,7 +66,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s1.p1')}</p>
             <p>{t('about.s1.p2')}</p>
           </div>
-          <PhotoSlot ratio="4 / 3" className="story-media" />
+          <Photo src={interiorStruct} alt={t('about.s1.title')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 48vw" className="story-media" />
         </article>
 
         <article className="story-row story-row--flip grid">
@@ -74,7 +77,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s2.p2')}</p>
             <p>{t('about.s2.p3')}</p>
           </div>
-          <PhotoSlot ratio="16 / 10" className="story-media" />
+          <Photo src={graniteSteps} alt={t('about.s2.title')} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 48vw" className="story-media" />
         </article>
 
         <article className="story-row story-row--wide grid">
@@ -97,7 +100,7 @@ export default async function SobreNos({ params }: Props) {
         <div className="ongoing-grid">
           {ongoing.map((item) => (
             <article key={item.title} className="ongoing-card">
-              <PhotoSlot ratio="16 / 10" className="ongoing-photo" />
+              <Photo src={item.src} alt={item.title} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 32vw" position={item.position} className="ongoing-photo" />
               <div className="ongoing-body">
                 <div className="ongoing-meta">
                   <span className="ongoing-type">{item.type}</span>

@@ -26,6 +26,15 @@ export function Photo({ src, alt, ratio, sizes, className = '', priority, positi
   );
 }
 
+/** Espaço reservado para fotografia ainda por escolher. */
+export function PhotoSlot({ ratio, className = '' }: { ratio: string; className?: string }) {
+  return (
+    <div className={`photo-slot ${className}`} style={{ aspectRatio: ratio }} aria-hidden="true">
+      <svg className="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+    </div>
+  );
+}
+
 /** Abertura de página: faixa na cor da área, com fotografia ou painel a sobrepor o fundo. */
 export function Opener({ as, title, lead, actions, children, className = '' }: { as?: 'h1' | 'h2'; title: string; lead?: string; actions?: ReactNode; children?: ReactNode; className?: string }) {
   return (

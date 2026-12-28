@@ -4,12 +4,20 @@ import Link from 'next/link';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { Opener, Photo, Title } from '@/components/ui';
 import { Works } from '@/components/Works';
+import bathDarkShower from '@/img/casa-banho-duche-pedra-escura.webp';
+import bathGoldMirror from '@/img/casa-banho-espelho-dourado.webp';
 import bathMarble from '@/img/casa-banho-marmore.webp';
-import house from '@/img/casa-famalicao-depois.webp';
+import bathMarbleShower from '@/img/casa-banho-marmore-duche.webp';
+import bathMarbleVanity from '@/img/casa-banho-marmore-lavatorio.webp';
+import bathDarkWide from '@/img/casa-banho-pedra-escura-geral.webp';
 import crew from '@/img/equipa-mr-cofragem.webp';
 import cover from '@/img/hero-obra-alemanha.webp';
 import coverTall from '@/img/hero-obra-alemanha-mobile.webp';
+import roofCoating from '@/img/impermeabilizacao-cobertura-terracota.webp';
+import slabSunset from '@/img/laje-aligeirada-armadura-por-do-sol.webp';
 import facade from '@/img/moradia-fachada-verde.webp';
+import granitePorch from '@/img/moradia-granito-etics-alpendre.webp';
+import graniteFacade from '@/img/moradia-granito-etics-fachada.webp';
 import white from '@/img/moradia-minimalista.webp';
 import stone from '@/img/moradia-pedra-natural.webp';
 import pool from '@/img/piscina-famalicao.webp';
@@ -31,10 +39,17 @@ export default async function Empresa({ params }: Props) {
   const works = {
     stone: { src: stone, name: t('p1.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '490 m²', desc: t('p1.d'), scope: t('p1.s') },
     white: { src: white, name: t('p2.n'), place: 'Santo Tirso', category: t('s4.n'), year: '2025', area: '190 m²', desc: t('p2.d'), scope: t('p2.s') },
-    house: { src: house, name: t('p3.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '205 m²', desc: t('p3.d'), scope: t('p3.s') },
     bath: { src: bathMarble, name: t('p4.n'), place: 'Porto', category: t('p.cat.rehab'), year: '2026', area: '12 m²', desc: t('p4.d'), scope: t('p4.s') },
     pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.ext'), year: '2025', area: '84 m²', desc: t('p5.d'), scope: t('p5.s') },
-    facade: { src: facade, name: t('p6.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '240 m²', desc: t('p6.d'), scope: t('p6.s') }
+    facade: { src: facade, name: t('p6.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '240 m²', desc: t('p6.d'), scope: t('p6.s') },
+    darkShower: { src: bathDarkShower, name: t('p7.n'), place: 'Vila Nova de Famalicão', category: t('s5.n'), year: '2025', area: '10 m²', desc: t('p7.d'), scope: t('p7.s') },
+    marbleShower: { src: bathMarbleShower, name: t('p8.n'), place: 'Porto', category: t('p.cat.rehab'), year: '2026', area: '14 m²', desc: t('p8.d'), scope: t('p8.s') },
+    darkWide: { src: bathDarkWide, name: t('p10.n'), place: 'Vila Nova de Famalicão', category: t('s5.n'), year: '2025', area: '11 m²', desc: t('p10.d'), scope: t('p10.s') },
+    goldMirror: { src: bathGoldMirror, name: t('p15.n'), place: 'Vila Nova de Famalicão', category: t('s5.n'), year: '2025', area: '9 m²', desc: t('p15.d'), scope: t('p15.s'), position: '50% 62%' },
+    granite: { src: graniteFacade, name: t('p11.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '260 m²', desc: t('p11.d'), scope: t('p11.s') },
+    slab: { src: slabSunset, name: t('p12.n'), place: 'Vila Nova de Famalicão', category: t('s3.n'), year: '2025', area: '220 m²', desc: t('p12.d'), scope: t('p12.s') },
+    marbleVanity: { src: bathMarbleVanity, name: t('p13.n'), place: 'Porto', category: t('s5.n'), year: '2026', area: '12 m²', desc: t('p13.d'), scope: t('p13.s') },
+    roof: { src: roofCoating, name: t('p14.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2025', area: '140 m²', desc: t('p14.d'), scope: t('p14.s') }
   };
 
   return (
@@ -55,7 +70,7 @@ export default async function Empresa({ params }: Props) {
 
       <section>
         <Opener className="opener--compact" title={t('e.title')} lead={t('e.sub')}>
-          <Photo src={facade} alt={t('p6.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 60%" />
+          <Photo src={granitePorch} alt={t('p11.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 45%" />
         </Opener>
       </section>
 
@@ -121,9 +136,9 @@ export default async function Empresa({ params }: Props) {
             areaLabel: t('p.area.l')
           }}
           rows={[
-            [works.stone, null, works.white, null],
-            [null, works.house, null, works.pool],
-            [works.bath, null, works.facade, null]
+            [works.stone, works.white, works.facade, works.pool],
+            [works.bath, works.darkShower, works.marbleShower, works.darkWide, works.goldMirror],
+            [works.granite, works.slab, works.marbleVanity, works.roof]
           ]}
         />
       </section>

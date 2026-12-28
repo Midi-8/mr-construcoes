@@ -12,13 +12,14 @@ export type Work = {
   area: string;
   desc: string;
   scope: string;
+  position?: string;
 };
 
 type Size = 'big' | 'mid' | 'small';
 const RAIL: Record<Size, { cls: string; sizes: string }> = {
-  big: { cls: 'rail rail--big', sizes: '(max-width: 900px) 88vw, 56vw' },
-  mid: { cls: 'rail rail--mid', sizes: '(max-width: 900px) 74vw, 38vw' },
-  small: { cls: 'rail', sizes: '(max-width: 900px) 66vw, 30vw' }
+  big: { cls: 'rail rail--big', sizes: '(max-width: 900px) 92vw, 78vw' },
+  mid: { cls: 'rail rail--mid', sizes: '(max-width: 900px) 78vw, 44vw' },
+  small: { cls: 'rail', sizes: '(max-width: 900px) 64vw, 33vw' }
 };
 
 type Labels = {
@@ -209,8 +210,11 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
                 aria-label={`${work.name} — ${work.place}`}
                 onClick={() => open(work)}
               >
-                <Image src={work.src} alt="" sizes={RAIL[size].sizes} draggable={false} />
-                <span className="rail-cap" aria-hidden="true"><span>{work.name}</span></span>
+                <Image src={work.src} alt="" sizes={RAIL[size].sizes} draggable={false} style={work.position ? { objectPosition: work.position } : undefined} />
+                <span className="rail-cap" aria-hidden="true">
+                  <span className="rail-cap-name">{work.name}</span>
+                  <span className="rail-cap-sub">{work.category} · {work.place}</span>
+                </span>
               </button>
             ) : (
               <div className="rail-slot">
