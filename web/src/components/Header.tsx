@@ -17,17 +17,28 @@ export function Header({ lang, menu, open: openLabel, close: closeLabel, nav }: 
   const [top, setTop] = useState(true);
   const [end, setEnd] = useState(false);
 
-  // Antes de pintar: a mudança de língua volta a montar o cabeçalho a meio da página.
+  // Antes de pintar: reavalia ao mudar de rota, no scroll e no redimensionamento.
   useLayoutEffect(() => {
-    const footLang = document.querySelector('.foot .lang');
     const onScroll = () => {
-      setTop(scrollY < 40);
+      const footLang = document.querySelector('.foot .lang');
+      const cover = page === '' ? document.querySelector('.cover') : null;
+      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 60;
+      const overCover = cover ? cover.getBoundingClientRect().bottom > navH + 24 : scrollY < 40;
+      setTop(page === '' && overCover);
       setEnd(!!footLang && footLang.getBoundingClientRect().bottom < innerHeight);
     };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
-  }, []);
+    addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+    };
+  }, [page]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [page]);
 
   useEffect(() => {
     if (!open) return;
