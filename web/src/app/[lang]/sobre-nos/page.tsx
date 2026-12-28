@@ -5,7 +5,7 @@ import siteCranes from '@/img/alemanha-estaleiro-gruas.webp';
 import slabPour from '@/img/betonagem-laje-obra.webp';
 import scaffoldWork from '@/img/moradia-granito-andaimes-obra.webp';
 import graniteSteps from '@/img/moradia-granito-etics-escadas.webp';
-import interiorStruct from '@/img/reabilitacao-estrutura-interior.webp';
+import porchCraft from '@/img/moradia-fachada-verde-alpendre.webp';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta } from '@/lib/site';
 
@@ -52,26 +52,24 @@ export default async function SobreNos({ params }: Props) {
     <main className="a-empresa page">
       <Opener
         as="h1"
-        className="opener--plain"
+        className="opener--plain opener--about"
         title={t('ab.title')}
         lead={t('about.lead')}
         actions={<Link className="link link--light" href={href(lang)}>{t('priv.back')}</Link>}
       />
 
       <section className="story">
-        <article className="story-row grid">
+        <article className="story-row story-row--first grid">
           <div className="story-copy">
-            <span className="story-num">01</span>
             <Title>{t('about.s1.title')}</Title>
             <p>{t('about.s1.p1')}</p>
             <p>{t('about.s1.p2')}</p>
           </div>
-          <Photo src={interiorStruct} alt={t('about.s1.title')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 48vw" className="story-media" />
+          <Photo src={porchCraft} alt={t('about.s1.title')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 48vw" position="50% 60%" className="story-media story-media--overlap" priority />
         </article>
 
         <article className="story-row story-row--flip grid">
           <div className="story-copy">
-            <span className="story-num">02</span>
             <Title>{t('about.s2.title')}</Title>
             <p>{t('about.s2.p1')}</p>
             <p>{t('about.s2.p2')}</p>
@@ -82,7 +80,6 @@ export default async function SobreNos({ params }: Props) {
 
         <article className="story-row story-row--wide grid">
           <div className="story-copy">
-            <span className="story-num">03</span>
             <Title>{t('about.s3.title')}</Title>
           </div>
           <div className="story-body">

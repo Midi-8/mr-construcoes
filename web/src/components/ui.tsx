@@ -1,13 +1,23 @@
 import Image, { type StaticImageData } from 'next/image';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
-/** Título em que cada palavra sobe de trás de uma máscara. As palavras entre *asteriscos* ficam em itálico e chegam depois, a inclinar-se. */
+/** Título em que cada palavra sobe de trás de uma máscara. As palavras entre *asteriscos* ficam em itálico e chegam depois, a inclinar-se. Quebras `\n` criam uma nova linha no mesmo título. */
 export function Title({ as: Tag = 'h2', className = '', enter = false, children }: { as?: 'h1' | 'h2' | 'p'; className?: string; enter?: boolean; children: string }) {
-  const words = children.split(/\*(.+?)\*/).flatMap((part, i) => part.split(' ').filter(Boolean).map((text) => ({ text, Word: i % 2 ? 'em' as const : 'span' as const })));
+  let idx = 0;
+  const lines = children.split('\n').map((line) =>
+    line
+      .split(/\*(.+?)\*/)
+      .flatMap((part, i) => part.split(' ').filter(Boolean).map((text) => ({ text, Word: i % 2 ? ('em' as const) : ('span' as const), i: idx++ })))
+  );
   return (
-    <Tag className={`title ${className}${enter ? ' enter' : ''}`} data-rv={enter ? undefined : ''} style={{ '--n': words.length } as React.CSSProperties}>
-      {words.map(({ text, Word }, i) => (
-        <span key={i + text}><span className="w"><Word style={{ '--i': i } as React.CSSProperties}>{text}</Word></span>{' '}</span>
+    <Tag className={`title ${className}${enter ? ' enter' : ''}`} data-rv={enter ? undefined : ''} style={{ '--n': idx } as React.CSSProperties}>
+      {lines.map((words, li) => (
+        <Fragment key={li}>
+          {li > 0 && <br />}
+          {words.map(({ text, Word, i }) => (
+            <span key={i + text}><span className="w"><Word style={{ '--i': i } as React.CSSProperties}>{text}</Word></span>{' '}</span>
+          ))}
+        </Fragment>
       ))}
     </Tag>
   );

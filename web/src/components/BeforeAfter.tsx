@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type PointerEvent } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import before from '@/img/casa-famalicao-antes.webp';
 import after from '@/img/casa-famalicao-depois.webp';
 
@@ -15,6 +15,19 @@ type Props = {
 export function BeforeAfter({ label, beforeLabel, afterLabel, caption }: Props) {
   const [pos, setPos] = useState(50);
   const [dragging, setDragging] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const beforeTagRef = useRef<HTMLSpanElement>(null);
+  const afterTagRef = useRef<HTMLSpanElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const currentRef = useRef(50);
+
+  const paint = (next: number) => {
+    currentRef.current = next;
+    boxRef.current?.style.setProperty('--pos', `${next}%`);
+    beforeTagRef.current?.classList.toggle('is-hidden', next < 18);
+    afterTagRef.current?.classList.toggle('is-hidden', next > 82);
+    if (inputRef.current) inputRef.current.value = String(Math.round(next));
+  };
 
   const follow = (e: PointerEvent<HTMLDivElement>) => {
     if (e.type === 'pointerdown') {
@@ -24,14 +37,19 @@ export function BeforeAfter({ label, beforeLabel, afterLabel, caption }: Props) 
       return;
     }
     const box = e.currentTarget.getBoundingClientRect();
-    setPos(Math.min(98, Math.max(2, ((e.clientX - box.left) / box.width) * 100)));
+    const next = Math.min(98, Math.max(2, ((e.clientX - box.left) / box.width) * 100));
+    paint(next);
   };
 
-  const release = () => setDragging(false);
+  const release = () => {
+    setDragging(false);
+    setPos(Math.round(currentRef.current));
+  };
 
   return (
     <figure className="ba-fig">
       <div
+        ref={boxRef}
         className={`ba${dragging ? ' is-dragging' : ''}`}
         data-rv=""
         style={{ '--pos': `${pos}%` } as React.CSSProperties}
@@ -42,9 +60,21 @@ export function BeforeAfter({ label, beforeLabel, afterLabel, caption }: Props) 
       >
         <Image src={after} alt="" sizes="(max-width: 900px) 170vw, 90vw" draggable={false} />
         <Image className="ba-before" src={before} alt="" sizes="(max-width: 900px) 170vw, 90vw" draggable={false} />
-        <span className={`ba-tag ba-tag--before${pos < 18 ? ' is-hidden' : ''}`} aria-hidden="true">{beforeLabel}</span>
-        <span className={`ba-tag ba-tag--after${pos > 82 ? ' is-hidden' : ''}`} aria-hidden="true">{afterLabel}</span>
-        <input type="range" min={2} max={98} value={Math.round(pos)} aria-label={label} onChange={(e) => setPos(Number(e.target.value))} />
+        <span ref={beforeTagRef} className={`ba-tag ba-tag--before${pos < 18 ? ' is-hidden' : ''}`} aria-hidden="true">{beforeLabel}</span>
+        <span ref={afterTagRef} className={`ba-tag ba-tag--after${pos > 82 ? ' is-hidden' : ''}`} aria-hidden="true">{afterLabel}</span>
+        <input
+          ref={inputRef}
+          type="range"
+          min={2}
+          max={98}
+          defaultValue={Math.round(pos)}
+          aria-label={label}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            paint(next);
+            setPos(next);
+          }}
+        />
         <span className="ba-line" aria-hidden="true">
           <span className="ba-handle">
             <svg className="ico" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></svg>

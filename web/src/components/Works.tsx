@@ -46,7 +46,7 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
     const row = ref.current!;
     const track = row.firstElementChild as HTMLElement;
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : speed;
-    let x = 0, half = 0, pace = auto, push = 0, hover = false, frame = 0, last = 0, lastY = scrollY;
+    let x = 0, half = 0, pace = auto, push = 0, hover = false, frame = 0, last = 0;
     let drag: { id: number; startX: number; lastX: number; vel: number } | null = null;
     let moved = false;
     let hoveredBtn: HTMLButtonElement | null = null;
@@ -89,7 +89,6 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
       if (!half) return;
       x = (((x + dx) % half) + half) % half;
       track.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`;
-      if (hasPointer) syncHover();
     };
     const tick = (now: number) => {
       const dt = Math.min(36, now - (last || now)) / 16.667;
@@ -181,12 +180,6 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
       push += delta;
       syncHover();
     }, { passive: false, ...on });
-    addEventListener('scroll', () => {
-      const dy = scrollY - lastY;
-      lastY = scrollY;
-      if (auto && !hover && !drag && Math.abs(dy) < 220) push += dy * 0.16 * Math.sign(auto);
-      if (hasPointer) syncHover();
-    }, { passive: true, ...on });
 
     return () => {
       cancelAnimationFrame(frame);

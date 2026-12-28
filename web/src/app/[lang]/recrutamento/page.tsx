@@ -10,7 +10,7 @@ import {
 } from '@/components/fields';
 import { Form } from '@/components/Form';
 import { Opener, Photo, Title } from '@/components/ui';
-import wall from '@/img/alemanha-cofragem-muro.webp';
+import heroRecrut from '@/img/moradia-contemporanea-obra.webp';
 import { FORM_FEATURES } from '@/lib/form';
 import { translate, type Key, type Lang } from '@/lib/i18n';
 import { pageMeta } from '@/lib/site';
@@ -55,12 +55,15 @@ export default async function Recrutamento({ params }: Props) {
         lead={t('j.lead')}
         actions={<a className="btn btn--bright" href="#candidatura">{t('a.send')}</a>}
       >
-        <Photo src={wall} alt={t('de.gal.p1')} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 54vw" position="50% 78%" priority />
+        <Photo src={heroRecrut} alt={t('o.title')} ratio="16 / 9" sizes="(max-width: 900px) 100vw, 58vw" position="50% 50%" priority />
       </Opener>
 
-      <section className="services values-sec grid">
-        <Title className="services-title">{t('j.sk.kicker')}</Title>
-        <dl className="values-grid">
+      <section className="services grid">
+        <div className="services-title">
+          <Title>{t('j.sk.kicker')}</Title>
+          <p>{t('j.sk.sub')}</p>
+        </div>
+        <dl className="rows">
           {skills.map(([name, text]) => (
             <div key={name}>
               <dt>{name}</dt>

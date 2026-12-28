@@ -8,13 +8,13 @@ import bathDarkShower from '@/img/casa-banho-duche-pedra-escura.webp';
 import bathGoldMirror from '@/img/casa-banho-espelho-dourado.webp';
 import bathMarble from '@/img/casa-banho-marmore.webp';
 import bathMarbleShower from '@/img/casa-banho-marmore-duche.webp';
-import bathMarbleVanity from '@/img/casa-banho-marmore-lavatorio.webp';
 import bathDarkWide from '@/img/casa-banho-pedra-escura-geral.webp';
 import crew from '@/img/equipa-mr-cofragem.webp';
 import cover from '@/img/hero-obra-alemanha.webp';
 import coverTall from '@/img/hero-obra-alemanha-mobile.webp';
 import roofCoating from '@/img/impermeabilizacao-cobertura-terracota.webp';
 import slabSunset from '@/img/laje-aligeirada-armadura-por-do-sol.webp';
+import whiteBuild from '@/img/moradia-branca-obra-frente.webp';
 import facade from '@/img/moradia-fachada-verde.webp';
 import granitePorch from '@/img/moradia-granito-etics-alpendre.webp';
 import graniteFacade from '@/img/moradia-granito-etics-fachada.webp';
@@ -48,7 +48,7 @@ export default async function Empresa({ params }: Props) {
     goldMirror: { src: bathGoldMirror, name: t('p15.n'), place: 'Vila Nova de Famalicão', category: t('s5.n'), year: '2025', area: '9 m²', desc: t('p15.d'), scope: t('p15.s'), position: '50% 62%' },
     granite: { src: graniteFacade, name: t('p11.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '260 m²', desc: t('p11.d'), scope: t('p11.s') },
     slab: { src: slabSunset, name: t('p12.n'), place: 'Vila Nova de Famalicão', category: t('s3.n'), year: '2025', area: '220 m²', desc: t('p12.d'), scope: t('p12.s') },
-    marbleVanity: { src: bathMarbleVanity, name: t('p13.n'), place: 'Porto', category: t('s5.n'), year: '2026', area: '12 m²', desc: t('p13.d'), scope: t('p13.s') },
+    whiteBuild: { src: whiteBuild, name: t('p13.n'), place: 'Vila Nova de Famalicão', category: t('s1.n'), year: '2025', area: '280 m²', desc: t('p13.d'), scope: t('p13.s'), position: '50% 48%' },
     roof: { src: roofCoating, name: t('p14.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2025', area: '140 m²', desc: t('p14.d'), scope: t('p14.s') }
   };
 
@@ -114,7 +114,10 @@ export default async function Empresa({ params }: Props) {
       </section>
 
       <section className="services grid">
-        <Title className="services-title">{t('s.title')}</Title>
+        <div className="services-title">
+          <Title>{t('s.title')}</Title>
+          <p>{t('s.sub')}</p>
+        </div>
         <dl className="rows">
           {services.map(([name, text], i) => (
             <div key={name} className={i === 0 ? 'row-featured' : undefined}>
@@ -144,7 +147,7 @@ export default async function Empresa({ params }: Props) {
           rows={[
             [works.stone, works.white, works.facade, works.pool],
             [works.bath, works.darkShower, works.marbleShower, works.darkWide, works.goldMirror],
-            [works.granite, works.slab, works.marbleVanity, works.roof]
+            [works.granite, works.slab, works.whiteBuild, works.roof]
           ]}
         />
       </section>

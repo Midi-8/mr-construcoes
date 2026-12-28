@@ -4,8 +4,8 @@ import { CityMap } from '@/components/CityMap';
 import { Film } from '@/components/Film';
 import { Opener, Photo, Title } from '@/components/ui';
 import wall from '@/img/alemanha-cofragem-muro.webp';
-import crew from '@/img/equipa-mr-cofragem.webp';
 import site from '@/img/hero.webp';
+import structure from '@/img/reabilitacao-estrutura-interior.webp';
 import { CITIES, GERMANY, labelWidth } from '@/lib/geo';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
@@ -63,8 +63,8 @@ export default async function Alemanha({ params }: Props) {
           <p>{t('de.team.body')}</p>
         </div>
         <div className="crews-media grid">
-          <Photo className="crews-wall" src={wall} alt={t('de.gal.p1')} ratio="4 / 3" sizes="(max-width: 900px) 58vw, 34vw" />
-          <Photo className="crews-detail" src={crew} alt={t('de.gal.p4')} sizes="(max-width: 560px) 100vw, (max-width: 900px) 42vw, 26vw" position="50% 35%" />
+          <Photo className="crews-wall" src={wall} alt={t('de.gal.p1')} ratio="4 / 3" sizes="(max-width: 900px) 64vw, 44vw" position="50% 55%" />
+          <Photo className="crews-detail" src={structure} alt={t('de.gal.p3')} sizes="(max-width: 560px) 100vw, (max-width: 900px) 56vw, 42vw" position="50% 50%" />
           <Film src="/videos/alemanha-drone.mp4" poster="/videos/alemanha-drone.jpg" label={t('de.gal.p5')} play={t('v.play')} pause={t('v.pause')} />
         </div>
       </section>
