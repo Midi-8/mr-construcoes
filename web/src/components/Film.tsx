@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BASE } from '@/lib/site';
 
 /** Vídeo sem som que toca só enquanto está visível. Não arranca sozinho com movimento reduzido. */
-export function Film({ src, poster, label, play, pause }: { src: string; poster: string; label: string; play: string; pause: string }) {
+export function Film({ src, poster, label, play, pause, className = '' }: { src: string; poster: string; label: string; play: string; pause: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -28,7 +28,7 @@ export function Film({ src, poster, label, play, pause }: { src: string; poster:
   };
 
   return (
-    <figure className="photo film">
+    <figure className={`photo film ${className}`.trim()}>
       <div className="frame" data-rv="">
         <video ref={ref} src={BASE + src} poster={BASE + poster} width={640} height={364} muted loop playsInline preload="none" aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
         <button type="button" onClick={toggle} aria-label={playing ? pause : play}>

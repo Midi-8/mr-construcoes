@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CityMap } from '@/components/CityMap';
 import { Film } from '@/components/Film';
 import { Opener, Photo, Title } from '@/components/ui';
-import aerial1 from '@/img/alemanha-obra-aerea-1.webp';
-import aerial2 from '@/img/alemanha-obra-aerea-2.webp';
+import wall from '@/img/alemanha-cofragem-muro.webp';
+import crew from '@/img/equipa-mr-cofragem.webp';
 import site from '@/img/hero.webp';
 import { CITIES, GERMANY, labelWidth } from '@/lib/geo';
 import { translate, type Lang } from '@/lib/i18n';
-import { EMAIL, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
+import { href, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: Lang }> };
 
@@ -37,8 +38,8 @@ export default async function Alemanha({ params }: Props) {
   return (
     <main className="a-alemanha page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
-      <Opener as="h1" title={t('d1.title')} lead={t('d1.lead')} actions={<a className="btn btn--bright" href="#empresas">{t('d1.b2bl')}</a>}>
-        <Photo src={site} alt={t('de.gal.p3')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" priority />
+      <Opener as="h1" className="opener--de" title={t('d1.title')} lead={t('d1.lead')}>
+        <Photo src={site} alt={t('de.gal.p3')} ratio="16 / 9" sizes="(max-width: 900px) 100vw, 54vw" position="50% 65%" priority />
       </Opener>
 
       <section className="services grid">
@@ -47,11 +48,9 @@ export default async function Alemanha({ params }: Props) {
           <p>{t('d2.lead')}</p>
         </div>
         <ul className="rows rows--big">
-          {(['d1.1', 'd1.2', 'd1.3', 'd1.4', 'd1.5'] as const).map((k) => <li key={k}>{t(k)}</li>)}
+          {(['d1.1', 'd1.2', 'd1.3'] as const).map((k) => <li key={k}>{t(k)}</li>)}
         </ul>
       </section>
-
-      <Photo className="grow" src={aerial1} alt={t('de.gal.p2')} ratio="16 / 9" sizes="112vw" />
 
       <section className="sec">
         <div className="head"><Title>{t('de.map.title')}</Title><p>{t('de.map.desc')}</p></div>
@@ -64,19 +63,21 @@ export default async function Alemanha({ params }: Props) {
           <p>{t('de.team.body')}</p>
         </div>
         <div className="crews-media grid">
+          <Photo className="crews-wall" src={wall} alt={t('de.gal.p1')} ratio="4 / 3" sizes="(max-width: 900px) 58vw, 34vw" />
+          <Photo className="crews-detail" src={crew} alt={t('de.gal.p4')} sizes="(max-width: 560px) 100vw, (max-width: 900px) 42vw, 26vw" position="50% 35%" />
           <Film src="/videos/alemanha-drone.mp4" poster="/videos/alemanha-drone.jpg" label={t('de.gal.p5')} play={t('v.play')} pause={t('v.pause')} />
-          <Photo className="crews-photo" src={aerial2} alt={t('p9.n')} ratio="1 / 1" sizes="(max-width: 900px) 180vw, 84vw" />
         </div>
       </section>
 
-      <section className="cta" id="empresas">
+      <section className="cta" id="equipa">
         <div className="cta-copy">
-          <Title>{t('d1.b2b')}</Title>
-          <p>{t('de.b2b.desc')}</p>
+          <Title>{t('de.cta.title')}</Title>
+          <p>{t('de.cta.desc')}</p>
+          <Link className="link link--light cta-link" href={href(lang, 'recrutamento')}>{t('de.cta.more')}</Link>
         </div>
         <div className="btns">
-          <a className="btn btn--bright" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t('b2b.subj'))}`}>{t('de.b2b.email')}</a>
-          <a className="btn btn--white" href={whatsapp(t('wa.b2b.text'))} target="_blank" rel="noopener noreferrer">{t('c.wa')}</a>
+          <Link className="btn btn--bright" href={`${href(lang, 'recrutamento')}#candidatura`}>{t('a.send')}</Link>
+          <a className="btn btn--white" href={whatsapp(t('wa.jobs.text'))} target="_blank" rel="noopener noreferrer">{t('c.wa')}</a>
         </div>
       </section>
     </main>
