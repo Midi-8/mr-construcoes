@@ -305,7 +305,7 @@ div.services-title p { max-width: 34ch; }
 .lb :focus-visible { outline-color: var(--accent); outline-offset: 3px; }
 
 /* ---------- Chamada final ---------- */
-.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(28px, 3.5vw, 56px); margin-top: var(--space); padding: clamp(40px, 4.5vw, 68px) var(--pad); color: #fff; background: var(--accent); }
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(28px, 3.5vw, 56px); margin-top: clamp(36px, 4.5vw, 68px); padding: clamp(40px, 4.5vw, 68px) var(--pad); color: #fff; background: var(--accent); }
 .cta-copy { display: grid; gap: 12px; }
 .cta .title { color: #fff; font-size: clamp(1.75rem, 2.75vw, 2.625rem); }
 .cta p { font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.48; max-width: 54ch; opacity: .94; }
@@ -445,8 +445,6 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
   text-align: center;
   gap: 18px;
   padding: clamp(48px, 6.5vw, 88px) clamp(20px, 4vw, 64px);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   background: radial-gradient(70% 80% at 50% 0%, var(--surface) 0%, #fff 100%);
 }
 .closing-bars { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -470,7 +468,7 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
 
 /* ---------- Rodapé ---------- */
 .foot { padding: clamp(36px, 4vw, 56px) var(--pad) 22px; color: #fff; background: #1a1a1a; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
-.a-empresa.page + .foot, .a-orcamento.page + .foot { margin-top: var(--space); }
+.a-empresa.page:not(:has(> .cta:last-child)) + .foot, .a-orcamento.page + .foot { margin-top: var(--space); }
 .foot-top { display: grid; grid-template-columns: 1.45fr .85fr 1.25fr 1.35fr; gap: 28px var(--gap); align-items: start; }
 .foot-brand img { width: 176px; height: auto; }
 .foot .foot-tag { margin-top: 16px; max-width: 13em; font-size: 1.25rem; line-height: 1.28; color: #fff; }
@@ -483,8 +481,8 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
 .foot-copy { justify-self: start; }
 .foot-credit { justify-self: center; text-align: center; }
 .foot-end { justify-self: end; display: flex; align-items: center; gap: 14px; margin-right: max(0px, calc(104px - var(--pad))); }
-.foot-bot .lang { font-size: 15.5px; color: #fff; }
-.to-top { display: inline-flex; align-items: center; gap: 5px; padding: 8px 4px; font-size: 14.5px; line-height: 1; color: rgba(255, 255, 255, .74); transition: color .2s; }
+.foot-bot .lang { font-size: inherit; color: #fff; }
+.to-top { display: inline-flex; align-items: center; gap: 5px; padding: 8px 4px; font-size: inherit; line-height: 1; color: rgba(255, 255, 255, .74); transition: color .2s; }
 .to-top .ico { width: 15px; height: 15px; transition: transform .25s var(--ease); }
 .to-top:hover, .to-top:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .to-top:hover .ico, .to-top:focus-visible .ico { transform: translateY(-2px); }
