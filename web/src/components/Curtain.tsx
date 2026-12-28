@@ -12,7 +12,7 @@ const DRAWN = 1000;
 
 const pageOf = (pathname: string) => pathname.slice(BASE.length).replace(/^\/(en|de)(?=\/|$)/, '').replace(/\//g, '');
 const sketchOf = (page: string) =>
-  page === '' ? SKETCHES.empresa : page in SKETCHES ? SKETCHES[page as keyof typeof SKETCHES] : SKETCHES.documento;
+  page === '' || page === 'sobre-nos' ? SKETCHES.empresa : page in SKETCHES ? SKETCHES[page as keyof typeof SKETCHES] : SKETCHES.documento;
 
 /** Mudança de página: um retângulo na cor da área sobe, o desenho dessa área é riscado, o conteúdo troca, o retângulo sai. */
 export function Curtain({ lang, names }: { lang: Lang; names: Record<string, string> }) {

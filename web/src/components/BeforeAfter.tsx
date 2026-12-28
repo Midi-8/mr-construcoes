@@ -5,7 +5,7 @@ import { useState, type PointerEvent } from 'react';
 import before from '@/img/casa-famalicao-antes.webp';
 import after from '@/img/casa-famalicao-depois.webp';
 
-export function BeforeAfter({ label, caption }: { label: string; caption: string }) {
+export function BeforeAfter({ label, caption }: { label: string; caption?: string }) {
   const [pos, setPos] = useState(50);
 
   const follow = (e: PointerEvent<HTMLDivElement>) => {
@@ -23,7 +23,7 @@ export function BeforeAfter({ label, caption }: { label: string; caption: string
         <input type="range" min={2} max={98} value={Math.round(pos)} aria-label={label} onChange={(e) => setPos(Number(e.target.value))} />
         <span className="ba-line" aria-hidden="true"><svg className="ico" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg></span>
       </div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

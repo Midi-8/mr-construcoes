@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-const PAGES = 'alemanha|recrutamento|orcamento|privacidade|termos';
+const PAGES = 'sobre-nos|alemanha|recrutamento|orcamento|privacidade|termos';
 const dev = process.env.NODE_ENV === 'development';
 // Definido só no build do GitHub Pages (npm run build:pages).
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
