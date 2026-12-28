@@ -104,7 +104,13 @@ export default async function Empresa({ params }: Props) {
       </section>
 
       <section className="ba-sec">
-        <BeforeAfter label={t('ba.aria')} caption={t('ba.cap')} />
+        <div className="ba-wrap">
+          <div className="ba-head">
+            <Title>{t('ba.title')}</Title>
+            <p className="ba-meta">{t('ba.meta')}</p>
+          </div>
+          <BeforeAfter label={t('ba.aria')} beforeLabel={t('ba.before')} afterLabel={t('ba.after')} />
+        </div>
       </section>
 
       <section className="services grid">
