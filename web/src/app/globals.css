@@ -68,6 +68,7 @@ p { text-wrap: pretty; }
   font-weight: 400;
   letter-spacing: -.01em;
   font-size: 1.08em;
+  line-height: 1;
 }
 .title em { color: var(--accent); }
 .cover .title em, .opener .title em, .cta .title em, .foot .foot-tag em { color: inherit; }
@@ -422,7 +423,7 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
 .curtain path { stroke-dasharray: 1 1.2; animation: sketch .45s cubic-bezier(.4, 0, .3, 1) both; }
 .curtain span { font-size: clamp(2rem, 5.2vw, 4.6rem); font-weight: 500; line-height: 1; }
 
-.w { display: inline-block; overflow: clip; padding: .16em .04em .2em; margin: -.16em -.04em -.2em; vertical-align: top; }
+.w { display: inline-block; overflow: clip; padding: .16em .04em .2em; margin: -.16em -.04em -.2em; vertical-align: baseline; }
 .w > * { display: inline-block; }
 .w:has(em) { overflow: visible; }
 .w, .w > * { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
