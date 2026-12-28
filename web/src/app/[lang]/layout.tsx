@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Albert_Sans } from 'next/font/google';
+import { Albert_Sans, Instrument_Serif } from 'next/font/google';
 import type { ReactNode } from 'react';
 import '../globals.css';
 import { Curtain } from '@/components/Curtain';
@@ -10,7 +10,8 @@ import { WhatsApp } from '@/components/WhatsApp';
 import { LANGS, translate, type Lang } from '@/lib/i18n';
 import { BASE, EMAIL, FACEBOOK, INSTAGRAM, MENU, PHONE, SITE_URL, whatsapp } from '@/lib/site';
 
-const sans = Albert_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], variable: '--font' });
+const sans = Albert_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--font' });
+const editorial = Instrument_Serif({ subsets: ['latin', 'latin-ext'], weight: '400', style: ['normal', 'italic'], variable: '--font-editorial' });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
@@ -48,7 +49,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   const t = translate(lang);
   const names = { ...Object.fromEntries(MENU.map((m) => [m.page, t(m.label)])), privacidade: t('f.priv'), termos: t('f.terms') };
   return (
-    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={sans.variable} suppressHydrationWarning>
+    <html lang={lang === 'pt' ? 'pt-PT' : lang} className={`${sans.variable} ${editorial.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: EXT_CLEANUP }} />
       </head>
@@ -57,7 +58,14 @@ export default async function Layout({ children, params }: { children: ReactNode
         <Header lang={lang} menu={MENU.map((m) => ({ page: m.page, label: t(m.label) }))} open={t('burger')} close={t('burger.x')} nav={t('menu.aria')} />
         {children}
         <Footer lang={lang} />
-        <WhatsApp href={whatsapp(t('wa.text'))} label={t('wa.float.aria')} />
+        <WhatsApp
+          hrefs={{
+            default: whatsapp(t('wa.text')),
+            recrutamento: whatsapp(t('wa.jobs.text')),
+            orcamento: whatsapp(t('wa.orc.text'))
+          }}
+          label={t('wa.float.aria')}
+        />
         <Curtain lang={lang} names={names} />
         <Reveal lang={lang} />
       </body>

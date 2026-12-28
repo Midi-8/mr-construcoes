@@ -12,14 +12,14 @@ export function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="foot">
       <div className="foot-top">
-        <div>
-          <Image src={logo} alt="MR Construções" width={190} height={48} />
+        <div className="foot-brand">
+          <Image src={logo} alt="MR Construções" width={176} height={44} />
           <Title as="p" className="foot-tag">{t('h.tag')}</Title>
         </div>
-        <div>
+        <nav aria-label={t('f.nav')}>
           <h2>{t('f.nav')}</h2>
           <ul>{MENU.map((m) => <li key={m.page}><Link href={href(lang, m.page)}>{t(m.label)}</Link></li>)}</ul>
-        </div>
+        </nav>
         <div>
           <h2>{t('f.ct')}</h2>
           <ul>
