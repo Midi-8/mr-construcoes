@@ -60,6 +60,14 @@ export default async function Empresa({ params }: Props) {
             <source media="(orientation: portrait)" srcSet={tall.srcSet ?? tall.src} sizes="100vw" />
             <img {...wide} alt="" loading="eager" fetchPriority="high" />
           </picture>
+          <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+            <filter id="hero-crisp">
+              <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.3 0 -0.3 2.2 -0.3 0 -0.3 0" />
+            </filter>
+          </svg>
+          <video className="cover-video" autoPlay muted loop playsInline preload="auto" poster={wide.src} aria-hidden="true">
+            <source src="/videos/hero-drone.mp4" type="video/mp4" />
+          </video>
         </div>
         <div className="cover-text">
           <Title as="h1" enter>{t('h.title')}</Title>
