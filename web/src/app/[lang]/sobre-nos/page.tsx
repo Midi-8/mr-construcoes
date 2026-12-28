@@ -1,12 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Opener, Photo, Title } from '@/components/ui';
-import aerial1 from '@/img/alemanha-obra-aerea-1.webp';
-import houseBefore from '@/img/casa-famalicao-antes.webp';
-import crew from '@/img/equipa-mr-cofragem.webp';
-import siteDe from '@/img/hero.webp';
-import facade from '@/img/moradia-fachada-verde.webp';
+import { Opener, Title } from '@/components/ui';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta } from '@/lib/site';
 
@@ -15,13 +9,20 @@ type Props = { params: Promise<{ lang: Lang }> };
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
   pageMeta((await params).lang, 'sobre-nos', 'ab.meta.desc');
 
+function PhotoSlot({ ratio, className = '' }: { ratio: string; className?: string }) {
+  return (
+    <div className={`photo-slot ${className}`} style={{ aspectRatio: ratio }} aria-hidden="true">
+      <svg className="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+    </div>
+  );
+}
+
 export default async function SobreNos({ params }: Props) {
   const { lang } = await params;
   const t = translate(lang);
 
   const ongoing = [
     {
-      src: facade,
       type: t('about.ongoing.c2.type'),
       location: t('about.ongoing.c2.loc'),
       status: t('about.ongoing.status'),
@@ -29,7 +30,6 @@ export default async function SobreNos({ params }: Props) {
       desc: t('about.ongoing.c2.desc')
     },
     {
-      src: houseBefore,
       type: t('about.ongoing.c1.type'),
       location: t('about.ongoing.c1.loc'),
       status: t('about.ongoing.status'),
@@ -37,7 +37,6 @@ export default async function SobreNos({ params }: Props) {
       desc: t('about.ongoing.c1.desc')
     },
     {
-      src: siteDe,
       type: t('about.ongoing.c3.type'),
       location: t('about.ongoing.c3.loc'),
       status: t('about.ongoing.status'),
@@ -64,14 +63,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s1.p1')}</p>
             <p>{t('about.s1.p2')}</p>
           </div>
-          <Photo
-            className="story-media"
-            src={crew}
-            alt={t('de.gal.p4')}
-            ratio="4 / 3"
-            sizes="(max-width: 900px) 100vw, 46vw"
-            position="50% 30%"
-          />
+          <PhotoSlot ratio="4 / 3" className="story-media" />
         </article>
 
         <article className="story-row story-row--flip grid">
@@ -82,13 +74,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s2.p2')}</p>
             <p>{t('about.s2.p3')}</p>
           </div>
-          <Photo
-            className="story-media"
-            src={aerial1}
-            alt={t('de.gal.p2')}
-            ratio="16 / 10"
-            sizes="(max-width: 900px) 100vw, 46vw"
-          />
+          <PhotoSlot ratio="16 / 10" className="story-media" />
         </article>
 
         <article className="story-row story-row--wide grid">
@@ -99,12 +85,6 @@ export default async function SobreNos({ params }: Props) {
           <div className="story-body">
             <p>{t('about.s3.p1')}</p>
             <p>{t('about.s3.p2')}</p>
-            <dl className="story-stats">
-              <div><dd>2021</dd><dt>{t('about.stat1')}</dt></div>
-              <div><dd>50+</dd><dt>{t('about.stat2')}</dt></div>
-              <div><dd>10+</dd><dt>{t('about.stat3')}</dt></div>
-              <div><dd>{t('e.stat2.v')}</dd><dt>{t('about.stat4')}</dt></div>
-            </dl>
           </div>
         </article>
       </section>
@@ -117,9 +97,7 @@ export default async function SobreNos({ params }: Props) {
         <div className="ongoing-grid">
           {ongoing.map((item) => (
             <article key={item.title} className="ongoing-card">
-              <div className="ongoing-photo">
-                <Image src={item.src} alt={item.title} sizes="(max-width: 900px) 100vw, 31vw" />
-              </div>
+              <PhotoSlot ratio="16 / 10" className="ongoing-photo" />
               <div className="ongoing-body">
                 <div className="ongoing-meta">
                   <span className="ongoing-type">{item.type}</span>
@@ -136,7 +114,10 @@ export default async function SobreNos({ params }: Props) {
 
       <section className="closing-sec">
         <div className="closing-box">
-          <Title>{t('h.tag')}</Title>
+          <div className="closing-bars" aria-hidden="true">
+            <span /><span /><span /><span />
+          </div>
+          <Title className="closing-title">{t('h.tag')}</Title>
           <p className="lead">{t('about.closing.sub')}</p>
           <p>{t('about.closing.p1')}</p>
         </div>

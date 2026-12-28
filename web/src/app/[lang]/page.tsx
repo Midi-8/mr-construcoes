@@ -55,7 +55,7 @@ export default async function Empresa({ params }: Props) {
 
       <section>
         <Opener className="opener--compact" title={t('e.title')} lead={t('e.sub')}>
-          <Photo src={facade} alt={t('p6.n')} ratio="16 / 9" sizes="(max-width: 900px) 100vw, 64vw" position="50% 60%" />
+          <Photo src={facade} alt={t('p6.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 60%" />
         </Opener>
       </section>
 
@@ -89,7 +89,7 @@ export default async function Empresa({ params }: Props) {
       </section>
 
       <section className="ba-sec">
-        <BeforeAfter label={t('ba.aria')} />
+        <BeforeAfter label={t('ba.aria')} caption={t('ba.cap')} />
       </section>
 
       <section className="services grid">
