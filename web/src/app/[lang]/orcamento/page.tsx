@@ -8,7 +8,7 @@ import { EMAIL, EMAIL_2, FACEBOOK, INSTAGRAM, MAPS, pageMeta, PHONE, PHONE_LABEL
 type Props = { params: Promise<{ lang: Lang }> };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
-  pageMeta((await params).lang, 'orcamento', 'n.orcamento', 'c.lead');
+  pageMeta((await params).lang, 'orcamento', 'c.lead');
 
 export default async function Orcamento({ params }: Props) {
   const { lang } = await params;

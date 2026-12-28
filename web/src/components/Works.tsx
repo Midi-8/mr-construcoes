@@ -14,6 +14,13 @@ export type Work = {
   scope: string;
 };
 
+type Size = 'big' | 'mid' | 'small';
+const RAIL: Record<Size, { cls: string; sizes: string }> = {
+  big: { cls: 'rail rail--big', sizes: '(max-width: 900px) 94vw, 69vw' },
+  mid: { cls: 'rail rail--mid', sizes: '(max-width: 900px) 80vw, 46vw' },
+  small: { cls: 'rail', sizes: '(max-width: 900px) 72vw, 36vw' }
+};
+
 type Labels = {
   dialog: string;
   close: string;
@@ -29,7 +36,9 @@ type Labels = {
 };
 
 /** Faixa contínua: anda sozinha, para com o rato ou o teclado em cima, arrasta-se com rato, dedo ou trackpad. */
-function Rail({ items, speed, big, open }: { items: Work[]; speed: number; big?: boolean; open: (work: Work) => void }) {
+type Slot = Work | null;
+
+function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size: Size; open: (work: Work) => void }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -188,20 +197,26 @@ function Rail({ items, speed, big, open }: { items: Work[]; speed: number; big?:
   }, [speed]);
 
   return (
-    <div ref={ref} className={big ? 'rail rail--big' : 'rail'}>
+    <div ref={ref} className={RAIL[size].cls}>
       <ul>
         {/* A segunda metade repete a primeira para a faixa não ter fim. */}
         {[...items, ...items].map((work, i) => (
-          <li key={i} aria-hidden={i >= items.length || undefined}>
-            <button
-              type="button"
-              tabIndex={i >= items.length ? -1 : undefined}
-              aria-label={`${work.name} — ${work.place}`}
-              onClick={() => open(work)}
-            >
-              <Image src={work.src} alt="" sizes={big ? '(max-width: 900px) 94vw, 69vw' : '(max-width: 900px) 72vw, 36vw'} draggable={false} />
-              <span className="rail-cap" aria-hidden="true"><span>{work.name}</span></span>
-            </button>
+          <li key={i} aria-hidden={!work || i >= items.length || undefined}>
+            {work ? (
+              <button
+                type="button"
+                tabIndex={i >= items.length ? -1 : undefined}
+                aria-label={`${work.name} — ${work.place}`}
+                onClick={() => open(work)}
+              >
+                <Image src={work.src} alt="" sizes={RAIL[size].sizes} draggable={false} />
+                <span className="rail-cap" aria-hidden="true"><span>{work.name}</span></span>
+              </button>
+            ) : (
+              <div className="rail-slot">
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -209,11 +224,11 @@ function Rail({ items, speed, big, open }: { items: Work[]; speed: number; big?:
   );
 }
 
-export function Works({ rows, labels }: { rows: [Work[], Work[]]; labels: Labels }) {
+export function Works({ rows, labels }: { rows: [Slot[], Slot[], Slot[]]; labels: Labels }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState<number | null>(null);
   const seen = new Set<string>();
-  const items = rows.flat().filter((w) => !seen.has(w.src.src) && seen.add(w.src.src));
+  const items = rows.flat().filter((w): w is Work => w !== null && !seen.has(w.src.src) && !!seen.add(w.src.src));
   const go = (step: number) => setAt((i) => ((i ?? 0) + step + items.length) % items.length);
   const open = (work: Work) => {
     setAt(items.findIndex((w) => w.src.src === work.src.src));
@@ -228,8 +243,9 @@ export function Works({ rows, labels }: { rows: [Work[], Work[]]; labels: Labels
   return (
     <>
       <div className="wall">
-        <Rail items={rows[0]} speed={0.68} big open={open} />
-        <Rail items={rows[1]} speed={-0.6} open={open} />
+        <Rail items={rows[0]} speed={0.68} size="big" open={open} />
+        <Rail items={rows[1]} speed={-0.6} size="small" open={open} />
+        <Rail items={rows[2]} speed={0.64} size="mid" open={open} />
       </div>
       <dialog
         ref={dialog}

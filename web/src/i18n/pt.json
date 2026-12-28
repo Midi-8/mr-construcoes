@@ -1,5 +1,4 @@
 {
-  "meta.home.title": "MR Construções",
   "meta.home.desc": "Construção e reabilitação de moradias em Portugal e carpintaria de cofragem na Alemanha. MR Construções, Vila Nova de Famalicão, alvará IMPIC n.º 113987.",
   "meta.privacy.desc": "Política de Privacidade e tratamento de dados pessoais da MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
   "meta.terms.desc": "Termos e Condições de utilização, aviso legal e Resolução Alternativa de Litígios (RAL) da MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
@@ -215,5 +214,7 @@
   "p4.d": "Intervenção de renovação de uma instalação sanitária, com trabalhos de reabilitação e atualização dos revestimentos e elementos funcionais do espaço.",
   "p4.s": "Trabalhos de reabilitação da casa de banho, execução de revestimentos e acabamentos",
   "p5.d": "Intervenção de construção de uma piscina, complementada pela execução do pavimento cerâmico na área exterior envolvente, estabelecendo continuidade entre a zona de lazer e o espaço exterior.",
-  "p5.s": "Construção de piscina, assentamento de revestimento cerâmico exterior, execução de pavimentação na zona envolvente"
+  "p5.s": "Construção de piscina, assentamento de revestimento cerâmico exterior, execução de pavimentação na zona envolvente",
+  "p6.d": "Intervenção na envolvente exterior de uma moradia, conjugando o revestimento e isolamento térmico contínuo da fachada com o enquadramento de vãos e a execução de pavimentação exterior em cubos de granito.",
+  "p6.s": "Revestimento e isolamento térmico de fachada, remate técnico de vãos, execução de pavimentação exterior em granito"
 }

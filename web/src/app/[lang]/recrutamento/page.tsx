@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/site';
 type Props = { params: Promise<{ lang: Lang }> };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
-  pageMeta((await params).lang, 'recrutamento', 'n.emprego', 'j.lead');
+  pageMeta((await params).lang, 'recrutamento', 'j.lead');
 
 export default async function Recrutamento({ params }: Props) {
   const { lang } = await params;

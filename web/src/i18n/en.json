@@ -1,5 +1,4 @@
 {
-  "meta.home.title": "MR Construções",
   "meta.home.desc": "Home building and renovation in Portugal, formwork carpentry in Germany. MR Construções, Vila Nova de Famalicão, IMPIC licence no. 113987.",
   "meta.privacy.desc": "Privacy Policy and personal data processing of MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
   "meta.terms.desc": "Terms and Conditions of use, legal notice and Alternative Dispute Resolution (ADR) of MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
@@ -215,5 +214,7 @@
   "p4.d": "Bathroom renovation featuring rehabilitation works and upgrading of coverings and functional elements of the space.",
   "p4.s": "Bathroom rehabilitation works, coverings and finishing works",
   "p5.d": "Swimming pool construction complemented by ceramic paving across the surrounding outdoor area, establishing continuity between the leisure zone and the exterior space.",
-  "p5.s": "Swimming pool construction, exterior ceramic tiling, surrounding area paving"
+  "p5.s": "Swimming pool construction, exterior ceramic tiling, surrounding area paving",
+  "p6.d": "Intervention on a single-family home's exterior envelope, combining continuous façade thermal insulation and coating with window framing trims and exterior granite setts paving.",
+  "p6.s": "Façade thermal insulation and coating, window opening trims, exterior granite paving"
 }

@@ -14,15 +14,14 @@ export function Title({ as: Tag = 'h2', className = '', enter = false, children 
 }
 
 // `sizes` conta com o corte e com a ampliação de 12% da deriva; menos do que isso deixa a fotografia desfocada.
-type PhotoProps = { src: StaticImageData; alt: string; ratio?: string; sizes: string; className?: string; caption?: string; priority?: boolean; position?: string };
+type PhotoProps = { src: StaticImageData; alt: string; ratio?: string; sizes: string; className?: string; priority?: boolean; position?: string };
 
-export function Photo({ src, alt, ratio, sizes, className = '', caption, priority, position }: PhotoProps) {
+export function Photo({ src, alt, ratio, sizes, className = '', priority, position }: PhotoProps) {
   return (
     <figure className={`photo ${className}`}>
       <div className={`frame drift${priority ? ' enter' : ''}`} data-rv={priority ? undefined : ''} style={{ aspectRatio: ratio }}>
         <Image src={src} alt={alt} sizes={sizes} preload={priority} style={{ objectPosition: position }} />
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

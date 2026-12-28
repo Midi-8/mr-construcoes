@@ -12,7 +12,7 @@ import { EMAIL, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
 type Props = { params: Promise<{ lang: Lang }> };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
-  pageMeta((await params).lang, 'alemanha', 'n.alemanha', 'd1.lead', '/imagens/og-alemanha.jpg');
+  pageMeta((await params).lang, 'alemanha', 'd1.lead', '/imagens/og-alemanha.jpg');
 
 const service = {
   '@context': 'https://schema.org',
@@ -69,7 +69,7 @@ export default async function Alemanha({ params }: Props) {
         </div>
       </section>
 
-      <section className="cta cta--strip" id="empresas">
+      <section className="cta" id="empresas">
         <div className="cta-copy">
           <Title>{t('d1.b2b')}</Title>
           <p>{t('de.b2b.desc')}</p>

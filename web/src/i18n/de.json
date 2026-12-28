@@ -1,5 +1,4 @@
 {
-  "meta.home.title": "MR Construções",
   "meta.home.desc": "Wohnhausbau und Sanierung in Portugal, Schalungsbau in Deutschland. MR Construções, Vila Nova de Famalicão, IMPIC-Zulassung Nr. 113987.",
   "meta.privacy.desc": "Datenschutzerklärung und Verarbeitung personenbezogener Daten von MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
   "meta.terms.desc": "Nutzungsbedingungen, rechtliche Hinweise und Streitbeilegung von MR Construções - Marco Paulo Ribeiro Unipessoal, Lda.",
@@ -215,5 +214,7 @@
   "p4.d": "Renovierung eines Badezimmers mit Sanierungsarbeiten sowie Erneuerung der Beläge und funktionalen Ausstattungselemente.",
   "p4.s": "Badsanierungsarbeiten, Ausführung von Belägen und Ausbauarbeiten",
   "p5.d": "Bau eines Swimmingpools, ergänzt durch Keramikbeläge im umliegenden Außenbereich für einen fließenden Übergang zwischen Freizeit- und Außenfläche.",
-  "p5.s": "Poolbau, Verlegung von Außenkeramik, Pflasterung der Umgebungsfläche"
+  "p5.s": "Poolbau, Verlegung von Außenkeramik, Pflasterung der Umgebungsfläche",
+  "p6.d": "Maßnahme an der Gebäudehülle eines Wohnhauses durch durchgehende Wärmedämmung und farbige Fassadenbeschichtung, ergänzt durch Laibungsabschlüsse und eine Außenpflasterung aus Granit.",
+  "p6.s": "Fassadendämmung und -beschichtung, technische Laibungsabschlüsse, Ausführung der Granitpflasterung"
 }

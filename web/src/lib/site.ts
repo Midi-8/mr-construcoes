@@ -34,9 +34,9 @@ export const href = (lang: Lang, page: Page = '') => `${lang === 'pt' ? '' : `/$
 
 export const whatsapp = (text: string) => `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(text)}`;
 
-export function pageMeta(lang: Lang, page: Page, title: Key, description: Key, image = '/imagens/og-share.jpg'): Metadata {
+export function pageMeta(lang: Lang, page: Page, description: Key, image = '/imagens/og-share.jpg'): Metadata {
   const t = translate(lang);
-  const name = page ? `${t(title)} | MR Construções` : t(title);
+  const name = 'MR Construções';
   return {
     title: name,
     description: t(description),

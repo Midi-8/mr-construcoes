@@ -19,7 +19,7 @@ import { href, pageMeta } from '@/lib/site';
 type Props = { params: Promise<{ lang: Lang }> };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> =>
-  pageMeta((await params).lang, '', 'meta.home.title', 'meta.home.desc');
+  pageMeta((await params).lang, '', 'meta.home.desc');
 
 export default async function Empresa({ params }: Props) {
   const { lang } = await params;
@@ -33,7 +33,8 @@ export default async function Empresa({ params }: Props) {
     white: { src: white, name: t('p2.n'), place: 'Santo Tirso', category: t('s4.n'), year: '2025', area: '190 m²', desc: t('p2.d'), scope: t('p2.s') },
     house: { src: house, name: t('p3.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '205 m²', desc: t('p3.d'), scope: t('p3.s') },
     bath: { src: bathMarble, name: t('p4.n'), place: 'Porto', category: t('p.cat.rehab'), year: '2026', area: '12 m²', desc: t('p4.d'), scope: t('p4.s') },
-    pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.ext'), year: '2025', area: '84 m²', desc: t('p5.d'), scope: t('p5.s') }
+    pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.ext'), year: '2025', area: '84 m²', desc: t('p5.d'), scope: t('p5.s') },
+    facade: { src: facade, name: t('p6.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '240 m²', desc: t('p6.d'), scope: t('p6.s') }
   };
 
   return (
@@ -101,13 +102,14 @@ export default async function Empresa({ params }: Props) {
             areaLabel: t('p.area.l')
           }}
           rows={[
-            [works.stone, works.white, works.house, works.bath, works.pool],
-            [works.house, works.pool, works.stone, works.bath, works.white]
+            [works.stone, null, works.white, null],
+            [null, works.house, null, works.pool],
+            [works.bath, null, works.facade, null]
           ]}
         />
       </section>
 
-      <section className="cta cta--strip a-orcamento">
+      <section className="cta a-orcamento">
         <div className="cta-copy">
           <Title>{t('c.title')}</Title>
           <p>{t('c.lead')}</p>
