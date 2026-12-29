@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { BeforeAfter } from '@/components/BeforeAfter';
+import { MobileCarousel } from '@/components/MobileCarousel';
 import { Opener, Photo, Title } from '@/components/ui';
 import { Works } from '@/components/Works';
 import bathDarkShower from '@/img/casa-banho-duche-pedra-escura.webp';
@@ -118,14 +119,22 @@ export default async function Empresa({ params }: Props) {
           <Title>{t('s.title')}</Title>
           <p>{t('s.sub')}</p>
         </div>
-        <dl className="rows">
-          {services.map(([name, text], i) => (
-            <div key={name} className={i === 0 ? 'row-featured' : undefined}>
-              <dt>{name}</dt>
-              <dd>{text}</dd>
+        <div className="services-body">
+          <dl className="rows rows--featured-only">
+            <div className="row-featured">
+              <dt>{services[0][0]}</dt>
+              <dd>{services[0][1]}</dd>
             </div>
-          ))}
-        </dl>
+          </dl>
+          <MobileCarousel as="dl" className="rows rows--carousel" count={services.length - 1} initialIndex={1}>
+            {services.slice(1).map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </MobileCarousel>
+        </div>
       </section>
 
       <section className="works">
