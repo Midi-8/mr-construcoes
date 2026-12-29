@@ -38,8 +38,11 @@ export function Footer({ lang }: { lang: Lang }) {
             <li>NIF / NIPC 516590022</li>
             <li>{t('e.id3')} 113987</li>
             <li><a href={MAPS} {...out}>{t('f.seat')}</a></li>
-            <li className="foot-gap"><Link href={href(lang, 'privacidade')}>{t('f.priv')}</Link></li>
-            <li><Link href={href(lang, 'termos')}>{t('f.terms')}</Link></li>
+            <li className="foot-gap foot-inline">
+              <Link href={href(lang, 'privacidade')}>{t('f.priv')}</Link>
+              <span className="foot-sep" aria-hidden="true">/</span>
+              <Link href={href(lang, 'termos')}>{t('f.terms')}</Link>
+            </li>
             <li><a href="https://www.livroreclamacoes.pt" {...out}>{t('f.compl')}</a></li>
           </ul>
         </div>

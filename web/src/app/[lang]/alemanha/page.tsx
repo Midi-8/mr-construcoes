@@ -5,7 +5,6 @@ import { Film } from '@/components/Film';
 import { Opener, Photo, Title } from '@/components/ui';
 import wall from '@/img/alemanha-cofragem-muro.webp';
 import site from '@/img/hero.webp';
-import structure from '@/img/reabilitacao-estrutura-interior.webp';
 import { CITIES, GERMANY, labelWidth } from '@/lib/geo';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta, SITE_URL, whatsapp } from '@/lib/site';
@@ -39,7 +38,7 @@ export default async function Alemanha({ params }: Props) {
     <main className="a-alemanha page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <Opener as="h1" className="opener--de" title={t('d1.title')} lead={t('d1.lead')}>
-        <Photo src={site} alt={t('de.gal.p3')} ratio="16 / 9" sizes="(max-width: 900px) 100vw, 54vw" position="50% 65%" priority />
+        <Photo src={site} alt={t('de.gal.p3')} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 58vw" position="50% 60%" priority />
       </Opener>
 
       <section className="services grid">
@@ -63,8 +62,7 @@ export default async function Alemanha({ params }: Props) {
           <p>{t('de.team.body')}</p>
         </div>
         <div className="crews-media grid">
-          <Photo className="crews-wall" src={wall} alt={t('de.gal.p1')} ratio="4 / 3" sizes="(max-width: 900px) 64vw, 44vw" position="50% 55%" />
-          <Photo className="crews-detail" src={structure} alt={t('de.gal.p3')} sizes="(max-width: 560px) 100vw, (max-width: 900px) 56vw, 42vw" position="50% 50%" />
+          <Photo className="crews-wall" src={wall} alt={t('de.gal.p1')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 44vw" position="50% 55%" />
           <Film src="/videos/alemanha-drone.mp4" poster="/videos/alemanha-drone.jpg" label={t('de.gal.p5')} play={t('v.play')} pause={t('v.pause')} />
         </div>
       </section>

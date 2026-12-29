@@ -38,7 +38,7 @@ export default async function Empresa({ params }: Props) {
   const services = (['1', '2', '3', '4', '5', '6'] as const).map((n) => [t(`s${n}.n`), t(`s${n}.d`)]);
   const works = {
     stone: { src: stone, name: t('p1.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2024', area: '490 m²', desc: t('p1.d'), scope: t('p1.s') },
-    white: { src: white, name: t('p2.n'), place: 'Santo Tirso', category: t('s4.n'), year: '2025', area: '190 m²', desc: t('p2.d'), scope: t('p2.s') },
+    white: { src: granitePorch, name: t('p2.n'), place: 'Santo Tirso', category: t('s4.n'), year: '2025', area: '190 m²', desc: t('p2.d'), scope: t('p2.s') },
     bath: { src: bathMarble, name: t('p4.n'), place: 'Porto', category: t('p.cat.rehab'), year: '2026', area: '12 m²', desc: t('p4.d'), scope: t('p4.s') },
     pool: { src: pool, name: t('p5.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.ext'), year: '2025', area: '84 m²', desc: t('p5.d'), scope: t('p5.s') },
     facade: { src: facade, name: t('p6.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '240 m²', desc: t('p6.d'), scope: t('p6.s') },
@@ -48,7 +48,7 @@ export default async function Empresa({ params }: Props) {
     goldMirror: { src: bathGoldMirror, name: t('p15.n'), place: 'Vila Nova de Famalicão', category: t('s5.n'), year: '2025', area: '9 m²', desc: t('p15.d'), scope: t('p15.s'), position: '50% 62%' },
     granite: { src: graniteFacade, name: t('p11.n'), place: 'Vila Nova de Famalicão', category: t('s4.n'), year: '2025', area: '260 m²', desc: t('p11.d'), scope: t('p11.s') },
     slab: { src: slabSunset, name: t('p12.n'), place: 'Vila Nova de Famalicão', category: t('s3.n'), year: '2025', area: '220 m²', desc: t('p12.d'), scope: t('p12.s') },
-    whiteBuild: { src: whiteBuild, name: t('p13.n'), place: 'Vila Nova de Famalicão', category: t('s1.n'), year: '2025', area: '280 m²', desc: t('p13.d'), scope: t('p13.s'), position: '50% 48%' },
+    whiteBuild: { src: whiteBuild, name: t('p13.n'), place: 'Vila Nova de Famalicão', category: t('s1.n'), year: '2025', area: '280 m²', desc: t('p13.d'), scope: t('p13.s'), position: '50% 38%' },
     roof: { src: roofCoating, name: t('p14.n'), place: 'Vila Nova de Famalicão', category: t('p.cat.rehab'), year: '2025', area: '140 m²', desc: t('p14.d'), scope: t('p14.s') }
   };
 
@@ -60,25 +60,17 @@ export default async function Empresa({ params }: Props) {
             <source media="(orientation: portrait)" srcSet={tall.srcSet ?? tall.src} sizes="100vw" />
             <img {...wide} alt="" loading="eager" fetchPriority="high" />
           </picture>
-          <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-            <filter id="hero-crisp">
-              <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.3 0 -0.3 2.2 -0.3 0 -0.3 0" />
-            </filter>
-          </svg>
-          <video className="cover-video" autoPlay muted loop playsInline preload="auto" poster={wide.src} aria-hidden="true">
-            <source src="/videos/hero-drone.mp4" type="video/mp4" />
-          </video>
         </div>
         <div className="cover-text">
           <Title as="h1" enter>{t('h.title')}</Title>
           <p className="cover-sub">{t('h.sub')}</p>
-          <Link className="btn btn--bright" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
+          <Link className="btn btn--bright a-orcamento" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
         </div>
       </section>
 
       <section>
         <Opener className="opener--compact" title={t('e.title')} lead={t('e.sub')}>
-          <Photo src={granitePorch} alt={t('p11.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 45%" />
+          <Photo src={white} alt={t('p2.n')} ratio="16 / 10" sizes="(max-width: 900px) 112vw, 72vw" position="50% 45%" />
         </Opener>
       </section>
 
@@ -153,7 +145,7 @@ export default async function Empresa({ params }: Props) {
             areaLabel: t('p.area.l')
           }}
           rows={[
-            [works.stone, works.white, works.facade, works.pool],
+            [works.white, works.stone, works.facade, works.pool],
             [works.bath, works.darkShower, works.marbleShower, works.darkWide, works.goldMirror],
             [works.granite, works.slab, works.whiteBuild, works.roof]
           ]}
@@ -166,7 +158,7 @@ export default async function Empresa({ params }: Props) {
           <p>{t('c.lead')}</p>
         </div>
         <div className="btns">
-          <Link className="btn btn--bright" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
+          <Link className="btn btn--bright a-orcamento" href={href(lang, 'orcamento')}>{t('c.send')}</Link>
         </div>
       </section>
     </main>

@@ -196,7 +196,7 @@
   "priv.s3.title": "Legal Basis",
   "priv.s3.body": "Data processing is based on pre-contractual steps taken at the request of the data subject (Article 6(1)(b) GDPR), our legitimate interest in answering inquiries, and freely given consent upon voluntarily submitting our forms (Article 6(1)(a) GDPR).",
   "priv.s4.title": "Personal Data Collected",
-  "priv.s4.body": "The quote form collects: name, email, phone, project location, type of work and description. The careers form collects: name, phone or WhatsApp, place of residence, trade specialty, years of experience, start availability, market of interest and optional notes.",
+  "priv.s4.body": "The quote form collects: name, email, phone, project location, type of work and description. The careers form collects: name, phone or WhatsApp, place of residence, trade specialty, years of experience, start availability, market of interest, prior experience in Germany (optional) and optional notes.",
   "priv.s5.title": "Data Recipients",
   "priv.s5.body": "Data are processed internally by MR Construções estimating and human resources staff. For technical routing of form submissions, the website uses Formspree as a technical data processor under appropriate GDPR safeguards. Personal data are never sold or shared with third parties for marketing.",
   "priv.s6.title": "Retention Period",

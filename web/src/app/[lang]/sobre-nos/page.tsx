@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Opener, Photo, Title } from '@/components/ui';
 import siteCranes from '@/img/alemanha-estaleiro-gruas.webp';
+import aerialGermany from '@/img/alemanha-obra-aerea-1.webp';
 import slabPour from '@/img/betonagem-laje-obra.webp';
+import graniteHouse from '@/img/moradia-granito-etics-vertical.webp';
 import scaffoldWork from '@/img/moradia-granito-andaimes-obra.webp';
-import graniteSteps from '@/img/moradia-granito-etics-escadas.webp';
-import porchCraft from '@/img/moradia-fachada-verde-alpendre.webp';
 import { translate, type Lang } from '@/lib/i18n';
 import { href, pageMeta } from '@/lib/site';
 
@@ -65,7 +65,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s1.p1')}</p>
             <p>{t('about.s1.p2')}</p>
           </div>
-          <Photo src={porchCraft} alt={t('about.s1.title')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 48vw" position="50% 60%" className="story-media story-media--overlap" priority />
+          <Photo src={graniteHouse} alt={t('about.s1.title')} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 48vw" position="50% 42%" className="story-media story-media--overlap" priority />
         </article>
 
         <article className="story-row story-row--flip grid">
@@ -75,7 +75,7 @@ export default async function SobreNos({ params }: Props) {
             <p>{t('about.s2.p2')}</p>
             <p>{t('about.s2.p3')}</p>
           </div>
-          <Photo src={graniteSteps} alt={t('about.s2.title')} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 48vw" className="story-media" />
+          <Photo src={aerialGermany} alt={t('about.s2.title')} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 48vw" position="50% 50%" className="story-media" />
         </article>
 
         <article className="story-row story-row--wide grid">
@@ -114,12 +114,20 @@ export default async function SobreNos({ params }: Props) {
 
       <section className="closing-sec">
         <div className="closing-box">
-          <div className="closing-bars" aria-hidden="true">
-            <span /><span /><span /><span />
+          <div className="closing-frame">
+            <svg className="closing-ring" viewBox="0 0 760 440" preserveAspectRatio="none" aria-hidden="true">
+              <path className="ring-1" pathLength={100} d="M 12.1 214 A 208 208 0 0 1 220 12 H 374" />
+              <path className="ring-2" pathLength={100} d="M 747.9 214 A 208 208 0 0 0 540 12 H 386" />
+              <path className="ring-3" pathLength={100} d="M 386 428 H 540 A 208 208 0 0 0 747.9 226" />
+              <path className="ring-4" pathLength={100} d="M 374 428 H 220 A 208 208 0 0 1 12.1 226" />
+            </svg>
+            <div className="closing-bars" aria-hidden="true">
+              <span /><span /><span /><span />
+            </div>
+            <Title className="closing-title">{t('h.tag')}</Title>
+            <p className="lead">{t('about.closing.sub')}</p>
+            <p>{t('about.closing.p1')}</p>
           </div>
-          <Title className="closing-title">{t('h.tag')}</Title>
-          <p className="lead">{t('about.closing.sub')}</p>
-          <p>{t('about.closing.p1')}</p>
         </div>
       </section>
 

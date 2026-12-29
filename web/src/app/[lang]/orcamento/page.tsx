@@ -50,8 +50,8 @@ export default async function Orcamento({ params }: Props) {
             </a>
             <p className="orc-hint">{t('c.wa.hint')}</p>
             <dl className="contacts orc-alt">
-              <div><dt>{t('c.tel')}</dt><dd><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a></dd></div>
               <div><dt>{t('c.mail')}</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+              <div><dt>{t('c.tel')}</dt><dd><a href={`tel:${PHONE}`}>{PHONE_LABEL}</a></dd></div>
             </dl>
           </div>
         }

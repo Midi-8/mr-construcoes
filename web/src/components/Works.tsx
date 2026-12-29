@@ -46,7 +46,7 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
     const row = ref.current!;
     const track = row.firstElementChild as HTMLElement;
     const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : speed;
-    let x = 0, half = 0, pace = auto, push = 0, hover = false, frame = 0, last = 0;
+    let x = 0, half = 0, pace = auto, push = 0, hover = false, focused = false, frame = 0, last = 0;
     let drag: { id: number; startX: number; lastX: number; vel: number } | null = null;
     let moved = false;
     let hoveredBtn: HTMLButtonElement | null = null;
@@ -94,10 +94,11 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
       const dt = Math.min(36, now - (last || now)) / 16.667;
       last = now;
       if (!drag) {
-        const paused = hover || row.querySelector(':focus-visible');
-        pace += ((paused ? 0 : auto) - pace) * Math.min(1, 0.08 * dt);
-        const pull = push * Math.min(1, 0.13 * dt);
+        const paused = hover || focused;
+        pace += ((paused ? 0 : auto) - pace) * (1 - Math.exp(-0.055 * dt));
+        const pull = push * (1 - Math.exp(-0.075 * dt));
         push -= pull;
+        if (Math.abs(push) < 0.01) push = 0;
         const step = pace * dt + pull;
         if (Math.abs(step) > 0.001) move(step);
       }
@@ -138,6 +139,8 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
       hover = false;
       setHoveredBtn(null);
     }, on);
+    row.addEventListener('focusin', () => { focused = row.matches(':has(:focus-visible)'); }, on);
+    row.addEventListener('focusout', () => { focused = false; }, on);
     row.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       moved = false;
@@ -153,11 +156,11 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
       }
       const dx = drag.lastX - e.clientX;
       drag.lastX = e.clientX;
-      drag.vel = drag.vel * 0.62 + dx * 0.38;
+      drag.vel = drag.vel * 0.72 + dx * 0.28;
       if (moved) move(dx);
     }, on);
     const drop = (e: PointerEvent) => {
-      if (drag && moved) push = drag.vel * 12;
+      if (drag && moved) push = drag.vel * 16;
       drag = null;
       if (e.pointerType === 'mouse') {
         pointerX = e.clientX;
@@ -171,14 +174,10 @@ function Rail({ items, speed, size, open }: { items: Slot[]; speed: number; size
     // Largar depois de arrastar não abre a fotografia.
     row.addEventListener('click', (e) => { if (moved && e.detail) e.stopPropagation(); }, { capture: true, ...on });
     row.addEventListener('wheel', (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      hasPointer = true;
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
       if (!delta) return;
       e.preventDefault();
-      push += delta;
-      syncHover();
+      push += Math.max(-180, Math.min(180, delta)) * 0.85;
     }, { passive: false, ...on });
 
     return () => {
