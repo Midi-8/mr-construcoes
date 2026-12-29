@@ -851,8 +851,9 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
   .ongoing-grid.mcar-track::-webkit-scrollbar { display: none; }
   .ongoing-card { scroll-snap-align: center; }
   .ongoing-body { padding: 14px 16px 16px; }
-  .services > .mcar, .services-body { grid-column: 1 / -1; }
-  .services-body { display: grid; gap: 14px; }
+  .services > .mcar, .services-body { grid-column: 1 / -1; min-width: 0; }
+  .services-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .services-body > .mcar { min-width: 0; }
   .rows--featured-only + .mcar .rows > :first-child { border-top: 2px solid var(--accent); }
   .mcar-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
   .mcar-btn {
