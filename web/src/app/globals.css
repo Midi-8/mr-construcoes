@@ -827,6 +827,8 @@ fieldset[aria-invalid="true"] .chip span { border-color: #b3261e; }
   .about-text { grid-column: 1 / -1; margin-top: 0; }
   .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .ba { aspect-ratio: 4 / 3; }
+  .ba-handle { width: 34px; height: 34px; margin: -17px; }
+  .ba-handle .ico { width: 15px; height: 15px; }
 
   .story-copy, .story-media, .story-body, .story-row--flip .story-copy, .story-row--flip .story-media { grid-column: 1 / -1; grid-row: auto; }
   .story-media--overlap { margin-top: 0; }
