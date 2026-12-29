@@ -114,12 +114,18 @@ export default async function SobreNos({ params }: Props) {
 
       <section className="closing-sec">
         <div className="closing-box">
-          <div className="closing-frame">
-            <svg className="closing-ring" viewBox="0 0 760 440" preserveAspectRatio="none" aria-hidden="true">
+          <div className="closing-frame" tabIndex={0}>
+            <svg className="closing-ring closing-ring--desk" viewBox="0 0 760 440" preserveAspectRatio="none" aria-hidden="true">
               <path className="ring-1" pathLength={100} d="M 12.1 214 A 208 208 0 0 1 220 12 H 374" />
               <path className="ring-2" pathLength={100} d="M 747.9 214 A 208 208 0 0 0 540 12 H 386" />
               <path className="ring-3" pathLength={100} d="M 386 428 H 540 A 208 208 0 0 0 747.9 226" />
               <path className="ring-4" pathLength={100} d="M 374 428 H 220 A 208 208 0 0 1 12.1 226" />
+            </svg>
+            <svg className="closing-ring closing-ring--mob" viewBox="0 0 360 360" preserveAspectRatio="none" aria-hidden="true">
+              <path className="ring-1" pathLength={100} d="M 10 174 V 38 A 28 28 0 0 1 38 10 H 174" />
+              <path className="ring-2" pathLength={100} d="M 350 174 V 38 A 28 28 0 0 0 322 10 H 186" />
+              <path className="ring-3" pathLength={100} d="M 186 350 H 322 A 28 28 0 0 0 350 322 V 186" />
+              <path className="ring-4" pathLength={100} d="M 174 350 H 38 A 28 28 0 0 1 10 322 V 186" />
             </svg>
             <div className="closing-bars" aria-hidden="true">
               <span /><span /><span /><span />

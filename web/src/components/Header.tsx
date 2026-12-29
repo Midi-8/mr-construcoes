@@ -61,17 +61,22 @@ export function Header({ lang, menu, open: openLabel, close: closeLabel, nav }: 
         <Image src={logo} alt="" width={144} height={36} loading="eager" />
       </Link>
       <nav id="menu" className="menu" aria-label={nav}>
-        {menu.map((item) => (
-          <Link
-            key={item.page}
-            className={areaOf(item.page)}
-            href={href(lang, item.page)}
-            aria-current={item.page === page ? 'page' : undefined}
-            onClick={() => setOpen(false)}
-          >
-            {item.label}
-          </Link>
-        ))}
+        <div className="menu-links">
+          {menu.map((item) => (
+            <Link
+              key={item.page}
+              className={areaOf(item.page)}
+              href={href(lang, item.page)}
+              aria-current={item.page === page ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        <div className="menu-lang" onClick={() => setOpen(false)}>
+          <LangSwitch lang={lang} />
+        </div>
       </nav>
       <LangSwitch lang={lang} />
       <button className="burger" type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? closeLabel : openLabel} onClick={() => setOpen(!open)}>
