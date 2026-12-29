@@ -1,4 +1,4 @@
-# MR Construções — Website Institucional
+# MR Construções - Website Institucional
 
 Website institucional da **MR Construções** (*Marco Paulo Ribeiro Unipessoal, Lda.*), empresa de construção e reabilitação de habitações unifamiliares em Portugal e de carpintaria de cofragem e estruturas em betão armado na Alemanha.
 
