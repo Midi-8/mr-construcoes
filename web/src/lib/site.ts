@@ -48,11 +48,11 @@ const OG_LOCALE: Record<Lang, string> = { pt: 'pt_PT', en: 'en_GB', de: 'de_DE' 
 
 export function pageMeta(lang: Lang, page: Page, description: Key, image = '/imagens/og-share.jpg'): Metadata {
   const t = translate(lang);
-  const title = t(PAGE_TITLE[page]);
+  const ogTitle = t(PAGE_TITLE[page]);
   const desc = t(description);
   const locale = OG_LOCALE[lang];
   return {
-    title,
+    title: 'MR Construções',
     description: desc,
     keywords: t('meta.keywords').split(', '),
     authors: [{ name: 'MR Construções' }],
@@ -78,11 +78,11 @@ export function pageMeta(lang: Lang, page: Page, description: Key, image = '/ima
       siteName: 'MR Construções',
       locale,
       alternateLocale: LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
-      title,
+      title: ogTitle,
       description: desc,
       url: href(lang, page),
-      images: [{ url: image, width: 1200, height: 630, alt: title }]
+      images: [{ url: image, width: 1200, height: 630, alt: ogTitle }]
     },
-    twitter: { card: 'summary_large_image', title, description: desc, images: [image] }
+    twitter: { card: 'summary_large_image', title: ogTitle, description: desc, images: [image] }
   };
 }
