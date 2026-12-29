@@ -9,6 +9,7 @@ import {
   TextArea
 } from '@/components/fields';
 import { Form } from '@/components/Form';
+import { MobileCarousel } from '@/components/MobileCarousel';
 import { Opener, Photo, Title } from '@/components/ui';
 import heroRecrut from '@/img/moradia-contemporanea-obra.webp';
 import { FORM_FEATURES } from '@/lib/form';
@@ -63,14 +64,14 @@ export default async function Recrutamento({ params }: Props) {
           <Title>{t('j.sk.kicker')}</Title>
           <p>{t('j.sk.sub')}</p>
         </div>
-        <dl className="rows">
+        <MobileCarousel as="dl" className="rows rows--carousel" count={skills.length} initialIndex={1}>
           {skills.map(([name, text]) => (
             <div key={name}>
               <dt>{name}</dt>
               <dd>{text}</dd>
             </div>
           ))}
-        </dl>
+        </MobileCarousel>
       </section>
 
       <section className="jobs-sec">

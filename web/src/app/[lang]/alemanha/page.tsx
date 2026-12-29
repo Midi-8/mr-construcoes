@@ -74,7 +74,7 @@ export default async function Alemanha({ params }: Props) {
           <Link className="link link--light cta-link" href={href(lang, 'recrutamento')}>{t('de.cta.more')}</Link>
         </div>
         <div className="btns">
-          <Link className="btn btn--bright" href={`${href(lang, 'recrutamento')}#candidatura`}>{t('a.send')}</Link>
+          <Link className="btn btn--bright a-recrutamento" href={`${href(lang, 'recrutamento')}#candidatura`}>{t('a.send')}</Link>
           <a className="btn btn--white" href={whatsapp(t('wa.jobs.text'))} target="_blank" rel="noopener noreferrer">{t('c.wa')}</a>
         </div>
       </section>

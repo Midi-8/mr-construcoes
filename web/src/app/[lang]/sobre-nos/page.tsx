@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MobileCarousel } from '@/components/MobileCarousel';
 import { Opener, Photo, Title } from '@/components/ui';
 import siteCranes from '@/img/alemanha-estaleiro-gruas.webp';
 import aerialGermany from '@/img/alemanha-obra-aerea-1.webp';
@@ -94,10 +95,10 @@ export default async function SobreNos({ params }: Props) {
           <Title>{t('about.ongoing.title')}</Title>
           <p className="lead">{t('about.ongoing.sub')}</p>
         </div>
-        <div className="ongoing-grid">
+        <MobileCarousel className="ongoing-grid" count={ongoing.length} initialIndex={1}>
           {ongoing.map((item) => (
             <article key={item.title} className="ongoing-card">
-              <Photo src={item.src} alt={item.title} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 32vw" position={item.position} className="ongoing-photo" />
+              <Photo src={item.src} alt={item.title} ratio="16 / 10" sizes="(max-width: 900px) 84vw, 32vw" position={item.position} className="ongoing-photo" />
               <div className="ongoing-body">
                 <div className="ongoing-meta">
                   <span className="ongoing-type">{item.type}</span>
@@ -109,7 +110,7 @@ export default async function SobreNos({ params }: Props) {
               </div>
             </article>
           ))}
-        </div>
+        </MobileCarousel>
       </section>
 
       <section className="closing-sec">

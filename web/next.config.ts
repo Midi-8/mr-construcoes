@@ -27,7 +27,7 @@ const common: NextConfig = {
 
 const vercel: NextConfig = {
   ...common,
-  images: { qualities: [85] },
+  images: { formats: ['image/avif', 'image/webp'], qualities: [85] },
   // Português na raiz: /alemanha mostra /pt/alemanha.
   rewrites: async () => ({
     beforeFiles: [
@@ -49,9 +49,17 @@ const vercel: NextConfig = {
       source: '/:path*',
       headers: [
         { key: 'Content-Security-Policy', value: CSP },
+        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+        { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' }
+      ]
+    },
+    {
+      source: '/(videos|imagens)/:path*',
+      headers: [
+        { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
       ]
     }
   ]

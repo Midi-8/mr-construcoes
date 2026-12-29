@@ -61,6 +61,9 @@ export function Header({ lang, menu, open: openLabel, close: closeLabel, nav }: 
         <Image src={logo} alt="" width={144} height={36} loading="eager" />
       </Link>
       <nav id="menu" className="menu" aria-label={nav}>
+        <Link className="menu-brand" href={href(lang)} aria-label="MR Construções" onClick={() => setOpen(false)}>
+          <Image src={logo} alt="" width={210} height={52} loading="eager" />
+        </Link>
         <div className="menu-links">
           {menu.map((item) => (
             <Link

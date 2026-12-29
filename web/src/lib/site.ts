@@ -34,12 +34,41 @@ export const href = (lang: Lang, page: Page = '') => `${lang === 'pt' ? '' : `/$
 
 export const whatsapp = (text: string) => `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(text)}`;
 
+const PAGE_TITLE: Record<Page, Key> = {
+  '': 'meta.home.title',
+  'sobre-nos': 'meta.about.title',
+  alemanha: 'meta.alemanha.title',
+  recrutamento: 'meta.recrutamento.title',
+  orcamento: 'meta.orcamento.title',
+  privacidade: 'meta.privacy.title',
+  termos: 'meta.terms.title'
+};
+
+const OG_LOCALE: Record<Lang, string> = { pt: 'pt_PT', en: 'en_GB', de: 'de_DE' };
+
 export function pageMeta(lang: Lang, page: Page, description: Key, image = '/imagens/og-share.jpg'): Metadata {
   const t = translate(lang);
-  const name = 'MR Construções';
+  const title = t(PAGE_TITLE[page]);
+  const desc = t(description);
+  const locale = OG_LOCALE[lang];
   return {
-    title: name,
-    description: t(description),
+    title,
+    description: desc,
+    keywords: t('meta.keywords').split(', '),
+    authors: [{ name: 'MR Construções' }],
+    creator: 'MR Construções',
+    publisher: 'Marco Paulo Ribeiro Unipessoal, Lda.',
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1
+      }
+    },
     alternates: {
       canonical: href(lang, page),
       languages: { ...Object.fromEntries(LANGS.map((l) => [l === 'pt' ? 'pt-PT' : l, href(l, page)])), 'x-default': href('pt', page) }
@@ -47,12 +76,13 @@ export function pageMeta(lang: Lang, page: Page, description: Key, image = '/ima
     openGraph: {
       type: 'website',
       siteName: 'MR Construções',
-      locale: { pt: 'pt_PT', en: 'en_GB', de: 'de_DE' }[lang],
-      title: name,
-      description: t(description),
+      locale,
+      alternateLocale: LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
+      title,
+      description: desc,
       url: href(lang, page),
-      images: [{ url: image, width: 1200, height: 630 }]
+      images: [{ url: image, width: 1200, height: 630, alt: title }]
     },
-    twitter: { card: 'summary_large_image' }
+    twitter: { card: 'summary_large_image', title, description: desc, images: [image] }
   };
 }

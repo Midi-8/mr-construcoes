@@ -239,8 +239,8 @@ export function Works({ rows, labels }: { rows: [Slot[], Slot[], Slot[]]; labels
   return (
     <>
       <div className="wall">
-        <Rail items={rows[0]} speed={0.68} size="big" open={open} />
-        <Rail items={rows[1]} speed={-0.6} size="small" open={open} />
+        <Rail items={rows[0]} speed={0.64} size="big" open={open} />
+        <Rail items={rows[1]} speed={-0.64} size="small" open={open} />
         <Rail items={rows[2]} speed={0.64} size="mid" open={open} />
       </div>
       <dialog
