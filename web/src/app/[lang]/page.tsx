@@ -126,7 +126,7 @@ export default async function Empresa({ params }: Props) {
               <dd>{services[0][1]}</dd>
             </div>
           </dl>
-          <MobileCarousel as="dl" className="rows rows--carousel" count={services.length - 1} initialIndex={1}>
+          <MobileCarousel as="dl" className="rows rows--carousel" count={services.length - 1}>
             {services.slice(1).map(([name, text]) => (
               <div key={name}>
                 <dt>{name}</dt>

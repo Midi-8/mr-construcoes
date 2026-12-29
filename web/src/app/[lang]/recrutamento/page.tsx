@@ -64,7 +64,7 @@ export default async function Recrutamento({ params }: Props) {
           <Title>{t('j.sk.kicker')}</Title>
           <p>{t('j.sk.sub')}</p>
         </div>
-        <MobileCarousel as="dl" className="rows rows--carousel" count={skills.length} initialIndex={1}>
+        <MobileCarousel as="dl" className="rows rows--carousel" count={skills.length}>
           {skills.map(([name, text]) => (
             <div key={name}>
               <dt>{name}</dt>

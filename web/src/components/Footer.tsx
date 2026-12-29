@@ -27,8 +27,10 @@ export function Footer({ lang }: { lang: Lang }) {
             <li><a href={whatsapp(t('wa.text'))} {...out}>{t('c.wa')}</a></li>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li><a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a></li>
-            <li><a href={INSTAGRAM} {...out}>Instagram</a></li>
-            <li><a href={FACEBOOK} {...out}>Facebook</a></li>
+            <li className="foot-social">
+              <a href={INSTAGRAM} {...out}>Instagram</a>
+              <a href={FACEBOOK} {...out}>Facebook</a>
+            </li>
           </ul>
         </div>
         <div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 type Props = {
   className: string;
@@ -14,9 +14,11 @@ type Props = {
  * Em desktop comporta-se exatamente como a grelha/lista original (`className`).
  * Em mobile (<= 900px) transforma-se num carrossel centrado com deslize e setas esquerda/direita.
  */
-export function MobileCarousel({ className, count, initialIndex = 0, as = 'div', children }: Props) {
+export function MobileCarousel({ className, count, initialIndex, as = 'div', children }: Props) {
   const trackRef = useRef<HTMLDivElement & HTMLDListElement>(null);
-  const start = Math.min(Math.max(0, initialIndex), Math.max(0, count - 1));
+  const lockRef = useRef(0);
+  const midIndex = Math.floor((Math.max(1, count) - 1) / 2);
+  const start = Math.min(Math.max(0, initialIndex ?? midIndex), Math.max(0, count - 1));
   const [active, setActive] = useState(start);
 
   const centerItem = (index: number, behavior: ScrollBehavior = 'smooth') => {
@@ -24,32 +26,53 @@ export function MobileCarousel({ className, count, initialIndex = 0, as = 'div',
     if (!track) return;
     const item = track.children[index] as HTMLElement | undefined;
     if (!item) return;
-    const left = item.offsetLeft - (track.clientWidth - item.clientWidth) / 2;
-    track.scrollTo({ left: Math.max(0, left), behavior });
+    const trackRect = track.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    const left = Math.max(0, track.scrollLeft + (itemRect.left - trackRect.left) - (trackRect.width - itemRect.width) / 2);
     setActive(index);
+    if (behavior === 'smooth') {
+      lockRef.current = performance.now() + 550;
+      track.scrollTo({ left, behavior: 'smooth' });
+    } else {
+      lockRef.current = performance.now() + 120;
+      track.scrollLeft = left;
+    }
   };
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (matchMedia('(max-width: 900px)').matches) {
+      centerItem(start, 'instant');
+    }
+  }, [start]);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
     const mq = matchMedia('(max-width: 900px)');
+    let initRaf = 0;
     const initCenter = () => {
-      if (mq.matches) centerItem(start, 'instant');
+      if (!mq.matches) return;
+      cancelAnimationFrame(initRaf);
+      initRaf = requestAnimationFrame(() => centerItem(start, 'instant'));
     };
     initCenter();
 
     let raf = 0;
     const onScroll = () => {
-      if (!mq.matches || raf) return;
+      if (!mq.matches || raf || performance.now() < lockRef.current) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const mid = track.scrollLeft + track.clientWidth / 2;
+        if (performance.now() < lockRef.current) return;
+        const trackRect = track.getBoundingClientRect();
+        const mid = trackRect.left + trackRect.width / 2;
         let best = 0;
         let bestDist = Infinity;
         for (let i = 0; i < track.children.length; i++) {
-          const el = track.children[i] as HTMLElement;
-          const dist = Math.abs(el.offsetLeft + el.clientWidth / 2 - mid);
+          const r = (track.children[i] as HTMLElement).getBoundingClientRect();
+          const dist = Math.abs(r.left + r.width / 2 - mid);
           if (dist < bestDist) {
             bestDist = dist;
             best = i;
@@ -59,10 +82,17 @@ export function MobileCarousel({ className, count, initialIndex = 0, as = 'div',
       });
     };
 
+    const onScrollEnd = () => {
+      lockRef.current = 0;
+    };
+
     track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('scrollend', onScrollEnd, { passive: true });
     mq.addEventListener('change', initCenter);
     return () => {
+      cancelAnimationFrame(initRaf);
       track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('scrollend', onScrollEnd);
       mq.removeEventListener('change', initCenter);
       if (raf) cancelAnimationFrame(raf);
     };

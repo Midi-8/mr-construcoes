@@ -95,7 +95,7 @@ export default async function SobreNos({ params }: Props) {
           <Title>{t('about.ongoing.title')}</Title>
           <p className="lead">{t('about.ongoing.sub')}</p>
         </div>
-        <MobileCarousel className="ongoing-grid" count={ongoing.length} initialIndex={1}>
+        <MobileCarousel className="ongoing-grid" count={ongoing.length}>
           {ongoing.map((item) => (
             <article key={item.title} className="ongoing-card">
               <Photo src={item.src} alt={item.title} ratio="16 / 10" sizes="(max-width: 900px) 84vw, 32vw" position={item.position} className="ongoing-photo" />
