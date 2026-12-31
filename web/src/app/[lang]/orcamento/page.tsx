@@ -8,7 +8,7 @@ import {
   TextArea
 } from '@/components/fields';
 import { Form } from '@/components/Form';
-import { Opener } from '@/components/ui';
+import { Opener, WhatsAppIcon } from '@/components/ui';
 import { FORM_FEATURES } from '@/lib/form';
 import { translate, type Lang } from '@/lib/i18n';
 import { EMAIL, pageMeta, PHONE, PHONE_LABEL, whatsapp } from '@/lib/site';
@@ -43,9 +43,7 @@ export default async function Orcamento({ params }: Props) {
         actions={
           <div className="orc-direct">
             <a className="btn btn--bright orc-wa" href={whatsapp(t('wa.orc.text'))} {...out}>
-              <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.5-.6-6.4-1.7l-.5-.3-4.3 1.1 1.2-4.2-.3-.5A11.5 11.5 0 1 1 27.5 16 11.5 11.5 0 0 1 16 27.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.2s-.9 1.1-1.1 1.3-.4.2-.7.1a9.2 9.2 0 0 1-5.4-4.7c-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.8-2-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1.1.5s-1.5 1.5-1.5 3.6 1.5 4.1 1.7 4.4c.2.3 3 4.6 7.4 6.4 1 .4 1.9.7 2.5.9 1.1.3 2 .3 2.8.2.8-.1 2.5-1 2.8-2 .4-.9.4-1.8.3-2 0-.2-.3-.3-.6-.5z" />
-              </svg>
+              <WhatsAppIcon size={20} />
               <span>{t('c.wa.cta')}</span>
             </a>
             <p className="orc-hint">{t('c.wa.hint')}</p>
